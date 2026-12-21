@@ -1,6 +1,13 @@
 # Deployment
 
 **Host:** Vercel (free Hobby plan) connected to a GitHub repository.
+
+- GitHub: `zainqasim20/zq-portfolio` (branch `main`). Created public; switch to
+  private in GitHub → Settings → General → Danger zone if preferred (Vercel
+  Hobby works with private repos).
+- Vercel project: `zainqasim` in team `zain6400qasim-1615's projects` →
+  expected URL `https://zainqasim.vercel.app` (set `NEXT_PUBLIC_SITE_URL` if the
+  final URL differs).
 Every push to `main` deploys automatically; other branches get preview URLs.
 
 ## First-time setup
