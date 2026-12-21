@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 — Round 3 feedback
+- Zain's photo (cinematic grade) on About, Contact and the homepage contact block; original kept in assets/originals/photos.
+- Device screens no longer trap page scrolling: "Scroll this site" turns inner scrolling on, "Done"/tap outside turns it off.
+- Services: bento grid with real visuals (phone screens, live site, agent network, playing video).
+- Videos: big player + thumbnails (hover/tap to switch), one video per brand.
+- AI Lab principles as stacking cards; About experience as a timeline; Contact info as icon cards.
+- Section buttons aligned right; "View case study" button labelled and animated.
+
 ## 2026-12-21 — Redesign v3 (Zain's feedback round 2)
 - New palette: true black + warm white + one lime accent (no more blue/violet/coral).
 - New fonts: Unbounded (headings) + Space Grotesk (text).

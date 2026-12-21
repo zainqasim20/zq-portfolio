@@ -74,30 +74,40 @@ export default function AboutPage() {
 
       <section className="wrap border-t border-line py-16 md:py-24">
         <SectionHead label="Experience" lines={["Four roles,", <span key="b" className="serif">one direction.</span>]} />
-        <ol className="mt-14">
-          {exp.map((e) => (
-            <li key={e.company + e.start} className="grid-12 gap-y-4 border-t border-line py-10" data-reveal>
-              <div className="col-span-12 md:col-span-4">
-                <p className="t-label text-fg-3">
-                  {formatMonth(e.start)} — {formatMonth(e.end)}
-                </p>
-                <h3 className="t-h2 mt-3">{e.company}</h3>
-                <p className="mt-2 text-fg-2">
-                  {e.role}
-                  <br />
-                  <span className="text-fg-3">{e.type}</span>
-                </p>
-              </div>
-              <ul className="col-span-12 space-y-3 text-fg-2 md:col-span-7 md:col-start-6">
-                {e.points.map((pt) => (
-                  <li key={pt.slice(0, 24)} className="flex gap-4">
-                    <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-lime" aria-hidden />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+        <ol className="relative mt-10 md:mt-14">
+          {/* timeline rail */}
+          <span aria-hidden className="absolute bottom-6 left-[7px] top-3 w-px bg-gradient-to-b from-lime via-line-strong to-transparent md:left-[calc(25%+7px)]" />
+          {exp.map((e) => {
+            const current = !e.end;
+            return (
+              <li key={e.company + e.start} className="relative grid gap-4 pb-10 pl-10 md:grid-cols-[25%_1fr] md:gap-0 md:pl-0 md:pb-14" data-reveal>
+                <div className="md:pr-12 md:pt-1 md:text-right">
+                  <p className="t-label text-fg-3">
+                    {formatMonth(e.start)} — {formatMonth(e.end)}
+                  </p>
+                  {current && <span className="mt-2 inline-flex rounded-full bg-lime/10 px-2.5 py-1 text-xs font-semibold text-lime">Now</span>}
+                </div>
+                <span aria-hidden className={`absolute left-0 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border md:left-[25%] ${current ? "border-lime bg-lime/20" : "border-line-strong bg-bg"}`}>
+                  <span className={`h-[5px] w-[5px] rounded-full ${current ? "bg-lime" : "bg-fg-3"}`} />
+                </span>
+                <div className="rounded-[22px] border border-line bg-bg-2 p-6 transition-colors duration-500 hover:border-lime/40 md:ml-12 md:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.3rem,2.2vw,2rem)] font-semibold tracking-[-0.03em]">{e.company}</h3>
+                    <p className="text-sm text-fg-3">{e.type}</p>
+                  </div>
+                  <p className="mt-1 text-lime">{e.role}</p>
+                  <ul className="mt-5 space-y-2.5 text-fg-2">
+                    {e.points.map((pt) => (
+                      <li key={pt.slice(0, 24)} className="flex gap-3">
+                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-lime" aria-hidden />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
 

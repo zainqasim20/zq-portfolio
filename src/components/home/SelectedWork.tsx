@@ -54,17 +54,17 @@ export default function SelectedWork({ projects, total }: { projects: Project[];
                     )}
                   </div>
                 </div>
-                <Link href={`/work/${p.slug}`} className="mt-5 flex items-start justify-between gap-6" data-reveal>
+                <Link href={`/work/${p.slug}`} className="group/cs mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-reveal>
                   <div>
                     <h3 className="t-h2 transition-colors duration-300 hover:text-lime">{p.name}</h3>
                     <p className="mt-2 text-fg-2">
                       {p.type}
                       {p.region ? ` · ${p.region}` : ""}
-                      <span className="hidden sm:inline"> · Scroll inside the screens to explore the live site</span>
+                      <span className="hidden sm:inline"> · Use “Scroll this site” to explore the live pages</span>
                     </p>
                   </div>
-                  <span className="btn btn-ghost shrink-0 max-sm:!px-4">
-                    <span className="max-sm:hidden">Case study</span> <span aria-hidden>→</span>
+                  <span className="btn btn-ghost w-fit shrink-0 group-hover/cs:border-lime group-hover/cs:bg-lime group-hover/cs:text-ink">
+                    View case study <span aria-hidden className="transition-transform duration-300 group-hover/cs:translate-x-1">→</span>
                   </span>
                 </Link>
               </li>

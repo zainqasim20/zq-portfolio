@@ -125,7 +125,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <BrandPlate name={p.name} accent={p.accent} label={p.type} />
             )}
           </div>
-          {desk[0] && <p className="t-label mt-3 text-fg-3">Real screenshots of the live site. Scroll inside the screens to explore.</p>}
+          {desk[0] && <p className="t-label mt-3 text-fg-3">Real screenshots of the live site. Use “Scroll this site” to explore each screen.</p>}
         </div>
       </header>
 
@@ -182,7 +182,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <PhoneFrame src={mob[0]} alt={`${p.name} on a phone, first screen`} className="sm:w-[240px]" sizes="240px" />
               {mobFull && <PhoneFrame src={mob[0]} full={mobFull} alt={`${p.name} full mobile page`} className="sm:w-[240px]" sizes="240px" />}
             </div>
-            {mobFull && <p className="t-label mt-6 text-fg-3">Right: scroll inside the phone to see the whole mobile page.</p>}
+            {mobFull && <p className="t-label mt-6 text-fg-3">Right: tap “Scroll this site” to see the whole mobile page.</p>}
           </Row>
         )}
 

@@ -21,7 +21,7 @@ export default function Home() {
       <Hero p={p} hasShowreel={videos.some((v) => v.id === "showreel")} />
       <SelectedWork projects={featured} total={projects.length} />
       <Band />
-      <Capabilities caps={getCapabilities()} />
+      <Capabilities caps={getCapabilities()} projects={featured} videos={videos} />
       <VideoStrip videos={videos} />
       <ContactCTA p={p} />
     </div>

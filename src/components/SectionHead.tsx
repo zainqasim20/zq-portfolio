@@ -25,7 +25,7 @@ export default function SectionHead({
         <SplitLines lines={lines} className="t-h1" />
       </div>
       {aside && (
-        <div className="col-span-12 text-fg-2 lg:col-span-4" data-reveal style={{ ["--d" as string]: 200 }}>
+        <div className="col-span-12 text-fg-2 lg:col-span-4 lg:flex lg:justify-end lg:text-right" data-reveal style={{ ["--d" as string]: 200 }}>
           {aside}
         </div>
       )}

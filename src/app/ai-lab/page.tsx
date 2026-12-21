@@ -34,12 +34,25 @@ export default function AILabPage() {
 
       <section className="wrap border-t border-line py-16 md:py-24">
         <SectionHead label="Principles" lines={["How I keep AI", <span key="b" className="serif">useful and honest.</span>]} />
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-2">
+        {/* Stacking cards: each principle pins and the next slides over it. */}
+        <ol className="mt-10 md:mt-14">
           {PRINCIPLES.map((p, i) => (
-            <li key={p.t} className="bg-bg p-8 md:p-10" data-reveal style={{ ["--d" as string]: i * 80 }}>
-              <p className="t-label text-lime">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="t-h3 mt-4">{p.t}</h3>
-              <p className="mt-3 text-fg-2">{p.d}</p>
+            <li key={p.t} className="sticky mb-6 md:mb-10" style={{ top: `calc(var(--header-h) + 16px + ${i * 22}px)` }}>
+              <div
+                className="relative grid min-h-[260px] overflow-hidden rounded-[28px] border border-line p-7 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.9)] md:min-h-[320px] md:grid-cols-[1fr_1.3fr] md:items-end md:gap-10 md:p-12"
+                style={{ background: i % 2 ? "#121212" : "#0e0e0e" }}
+              >
+                <span aria-hidden className="pointer-events-none absolute -right-6 -top-10 font-[family-name:var(--ff-display)] text-[clamp(9rem,22vw,18rem)] font-bold leading-none tracking-[-0.06em] text-white/[0.04]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="relative">
+                  <span className="inline-flex h-10 items-center rounded-full bg-lime px-4 font-[family-name:var(--ff-display)] text-sm font-semibold text-ink">
+                    {String(i + 1).padStart(2, "0")} / {String(PRINCIPLES.length).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.8rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.04em]">{p.t}</h3>
+                </div>
+                <p className="t-lead relative mt-6 text-fg-2 md:mt-0">{p.d}</p>
+              </div>
             </li>
           ))}
         </ol>

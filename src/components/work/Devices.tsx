@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import ScrollScreen from "./ScrollScreen";
 
 /*
  * Realistic device mockups. Both can show a full-length screenshot that the
@@ -53,9 +54,9 @@ export function BrowserFrame({
         <span className="w-[4cqw]" />
       </div>
       {full ? (
-        <div className="screen-scroll relative aspect-[16/10] overflow-y-auto bg-white" data-lenis-prevent tabIndex={0} aria-label={`${alt}. Scroll inside to explore the page.`}>
+        <ScrollScreen label="browser screen" className="aspect-[16/10] bg-white">
           <Image quality={90} src={full} alt={alt} width={1440} height={9000} sizes={sizes} priority={priority} className="block h-auto w-full" />
-        </div>
+        </ScrollScreen>
       ) : (
         <div className="relative aspect-[16/10] bg-white">
           <Image quality={90} src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
@@ -102,9 +103,9 @@ export function PhoneFrame({
             </span>
           </div>
           {full ? (
-            <div className="screen-scroll relative min-h-0 flex-1 overflow-y-auto" data-lenis-prevent tabIndex={0} aria-label={`${alt}. Scroll inside to explore.`}>
+            <ScrollScreen label="phone screen" compact className="min-h-0 flex-1">
               <Image quality={90} src={full} alt={alt} width={390} height={7000} sizes={sizes} className="block h-auto w-full" />
-            </div>
+            </ScrollScreen>
           ) : (
             <div className="relative min-h-0 flex-1">
               <Image quality={90} src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />

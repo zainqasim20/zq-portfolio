@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 import SplitLines from "@/components/motion/SplitLines";
@@ -9,7 +10,7 @@ export default function ContactCTA({ p }: { p: Profile }) {
       <div aria-hidden className="aurora pointer-events-none absolute inset-0">
         <span className="a1" />
       </div>
-      <div className="wrap grid-12 relative">
+      <div className="wrap grid-12 relative items-center">
         <div className="col-span-12 md:col-span-8 lg:col-span-7">
           <p className="t-label mb-4 flex items-center gap-3 text-fg-3" data-reveal>
             <span className="text-lime">04</span>
@@ -38,6 +39,20 @@ export default function ContactCTA({ p }: { p: Profile }) {
             </Magnetic>
           </div>
         </div>
+        {p.portrait && (
+          <div className="col-span-12 mt-12 md:col-span-4 md:col-start-9 md:mt-0" data-reveal style={{ ["--d" as string]: 200 }}>
+            <div className="relative mx-auto aspect-[4/5] max-w-[340px] overflow-hidden rounded-[24px] border border-line">
+              <Image quality={90} src={p.portrait} alt="Zain Qasim" fill sizes="(min-width:768px) 28vw, 80vw" className="object-cover object-[50%_20%]" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="font-[family-name:var(--ff-display)] text-lg font-semibold">Zain Qasim</p>
+                <p className="mt-1 flex items-center gap-2 text-sm text-fg-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-lime [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
+                  {p.availability}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

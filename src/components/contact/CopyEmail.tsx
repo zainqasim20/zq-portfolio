@@ -6,7 +6,7 @@ export default function CopyEmail({ email, className = "" }: { email: string; cl
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-      <a href={`mailto:${email}`} className={`link-u break-all ${className}`} data-cursor="Write">
+      <a href={`mailto:${email}`} className={`link-u [overflow-wrap:anywhere] ${className}`} data-cursor="Write">
         {email}
       </a>
       <button
