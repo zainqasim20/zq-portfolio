@@ -8,6 +8,7 @@
 - Tighter spacing everywhere; smoother blur-in reveals.
 - Screenshots recaptured: desktop at 2×, phones at a true 390×844 screen at 3×; images served at quality 90.
 - Video studio rebranded to match.
+- Later: logo v4 (clean merged outlines, no cuts, gap between letters, deeper 3D); hero uses the Blender render with mouse tilt. Normal cursor restored (label only on hover). Realistic iPhone/Safari mockups that scroll inside. Video strip: three different brands + hover zoom.
 
 ## 2026-12-21 — First build
 
