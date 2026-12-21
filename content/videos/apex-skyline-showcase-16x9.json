@@ -1,0 +1,14 @@
+{
+  "id": "apex-skyline-showcase-16x9",
+  "title": "Apex Skyline — website showcase",
+  "brand": "Apex Skyline",
+  "project": "apex-skyline",
+  "category": "Website walkthroughs",
+  "aspect": "16:9",
+  "src": "/media/videos/apex-skyline/apex-skyline-showcase-16x9.mp4",
+  "poster": "/media/videos/apex-skyline/apex-skyline-showcase-16x9.jpg",
+  "preview": "/media/videos/apex-skyline/apex-skyline-showcase-16x9-preview.mp4",
+  "kind": "portfolio-showcase",
+  "description": "A portfolio showcase video made from the live website. Not an original client campaign.",
+  "order": 111
+}

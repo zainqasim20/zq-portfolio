@@ -7,7 +7,7 @@
   "type": "Booking experience",
   "order": 4,
   "featured": true,
-  "accent": "#D4AF37",
+  "accent": "#00BA61",
   "categories": [
     "Product Design",
     "Mobile Applications",
@@ -20,10 +20,10 @@
     "Accessible interactions",
     "3D and 2D video ads"
   ],
-  "summary": "A mobile-first booking flow with accessible tap targets for a Dubai chauffeur service, and 12–14 second 3D and 2D ads that end on price and contact.",
+  "summary": "A mobile-first booking flow with accessible tap targets for a Dubai chauffeur service, and 12\u201314 second 3D and 2D ads that end on price and contact.",
   "contribution": [
     "Designed the mobile-first booking flow with accessible tap targets.",
-    "Produced 12–14 s 3D and 2D ads, including route-map animations, ending on price and contact CTAs."
+    "Produced 12\u201314 s 3D and 2D ads, including route-map animations, ending on price and contact CTAs."
   ],
   "year": null,
   "cover": "/media/projects/safer-driver/desktop-home.jpg",

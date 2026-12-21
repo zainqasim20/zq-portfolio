@@ -1,6 +1,6 @@
 {
   "url": "https://gozowo.com/",
-  "capturedAt": "2026-12-21T06:07:34.169Z",
+  "capturedAt": "2026-12-21T06:42:03.979Z",
   "title": "Gozowo",
   "description": "Web site created using create-react-app",
   "themeColor": "#000000",
@@ -17,7 +17,6 @@
     "https://gozowo.com/partners",
     "https://gozowo.com/investors",
     "https://gozowo.com/business",
-    "https://gozowo.com/careers",
     "https://gozowo.com/safety"
   ]
 }

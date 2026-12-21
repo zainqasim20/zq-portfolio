@@ -1,0 +1,23 @@
+{
+  "name": "The Florist",
+  "type": "E-commerce",
+  "region": "UAE",
+  "host": "theflorist.ae",
+  "accent": "#C99E43",
+  "role": "Product designer, end to end",
+  "services": [
+    "Information architecture",
+    "Product design"
+  ],
+  "desktopFull": "projects/the-florist/desktop-full.jpg",
+  "desktopHome": "projects/the-florist/desktop-home.jpg",
+  "desktopFullRatio": 5.480555555555555,
+  "desktopPages": [
+    "projects/the-florist/desktop-page-1.jpg",
+    "projects/the-florist/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/the-florist/mobile-full.jpg",
+  "mobileFullRatio": 17.94871794871795,
+  "mobileHome": "projects/the-florist/mobile-home.jpg",
+  "audio": true
+}

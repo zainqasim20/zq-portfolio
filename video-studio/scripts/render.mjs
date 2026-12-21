@@ -45,6 +45,67 @@ function jpegSize(file) {
 
 const ASPECT = { "16x9": "16:9", "9x16": "9:16", "1x1": "1:1" };
 
+
+const rel = (f) => "/" + path.relative(path.join(SITE, "public"), f).split(path.sep).join("/");
+/** Web MP4 + hover preview + poster from a master; returns public paths. */
+function derivatives(master, folder, id, fmt, posterAt = 5.5) {
+  const outDir = path.join(SITE, "public/media/videos", folder);
+  fs.mkdirSync(outDir, { recursive: true });
+  const web = path.join(outDir, `${id}.mp4`);
+  const preview = path.join(outDir, `${id}-preview.mp4`);
+  const poster = path.join(outDir, `${id}.jpg`);
+  const vf = fmt === "9x16" ? "scale=720:-2" : fmt === "1x1" ? "scale=900:-2" : "scale=1280:-2";
+  run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", master, "-vf", vf, "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", web]);
+  run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-ss", "3.2", "-t", "6", "-i", master, "-vf", fmt === "9x16" ? "scale=360:-2" : "scale=640:-2", "-an", "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", preview]);
+  run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-ss", String(posterAt), "-i", master, "-frames:v", "1", "-vf", fmt === "9x16" ? "scale=720:-2" : "scale=1280:-2", "-q:v", "3", poster]);
+  return { src: rel(web), preview: rel(preview), poster: rel(poster) };
+}
+const writeVideo = (entry) => {
+  fs.mkdirSync(path.join(SITE, "content/videos"), { recursive: true });
+  fs.writeFileSync(path.join(SITE, "content/videos", `${entry.id}.json`), JSON.stringify(entry, null, 2) + "\n");
+};
+
+// ── Showreel / AI workflow (not tied to one project) ──
+if (args.includes("--reel") || args.includes("--ai")) {
+  for (const fmt of formats) {
+    if (args.includes("--reel")) {
+      const picks = allProjects
+        .filter((p) => p.featured && fs.existsSync(path.join(SITE, "public/media/projects", p.slug, "desktop-home.jpg")))
+        .sort((a, b) => a.order - b.order);
+      const props = {
+        audio: true,
+        projects: picks.map((p) => {
+          const dst = path.join(STUDIO, "public/projects", p.slug);
+          fs.mkdirSync(dst, { recursive: true });
+          for (const f of ["desktop-home.jpg", "mobile-home.jpg"]) fs.copyFileSync(path.join(SITE, "public/media/projects", p.slug, f), path.join(dst, f));
+          return { name: p.name, type: p.type, accent: p.accent, host: new URL(p.url).hostname.replace(/^www\./, ""), desktop: `projects/${p.slug}/desktop-home.jpg`, mobile: `projects/${p.slug}/mobile-home.jpg` };
+        }),
+      };
+      const cfg = path.join(STUDIO, "configurations", "showreel.json");
+      fs.writeFileSync(cfg, JSON.stringify(props, null, 2) + "\n");
+      const id = `showreel-${fmt}`;
+      const master = path.join(STUDIO, "renders", `${id}.mp4`);
+      console.log(`
+▶ ${id}`);
+      run(npx, ["remotion", "render", "src/index.ts", `Showreel-${fmt}`, master, `--props=${cfg}`, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
+      const d = derivatives(master, "showreel", fmt === "16x9" ? "showreel" : id, fmt, 8);
+      writeVideo({ id: fmt === "16x9" ? "showreel" : id, title: `Showreel${fmt === "9x16" ? " (vertical)" : ""}`, brand: "Zain Qasim", category: "Showreel", aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Personal showreel built from screenshots of shipped websites.", order: 0 });
+      console.log(`✓ ${id}`);
+    }
+    if (args.includes("--ai")) {
+      const id = `ai-workflow-${fmt}`;
+      const master = path.join(STUDIO, "renders", `${id}.mp4`);
+      console.log(`
+▶ ${id}`);
+      run(npx, ["remotion", "render", "src/index.ts", `AIWorkflow-${fmt}`, master, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
+      const d = derivatives(master, "ai-workflow", id, fmt, 20);
+      writeVideo({ id, title: `How I work with AI agents${fmt === "9x16" ? " (vertical)" : ""}`, brand: "AI Lab", project: "ai-agents-automation", category: "AI workflow", aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Illustrative animation of my AI-assisted workflow. Not a screen recording.", order: 5 });
+      console.log(`✓ ${id}`);
+    }
+  }
+  process.exit(0);
+}
+
 for (const slug of slugs) {
   const p = allProjects.find((x) => x.slug === slug);
   if (!p) { console.log(`✗ ${slug}: no such project`); continue; }
@@ -99,21 +160,12 @@ for (const slug of slugs) {
     const master = path.join(STUDIO, "renders", `${id}.mp4`);
     console.log(`\n▶ ${id}`);
     // 3. master
-    run(npx, ["remotion", "render", "src/index.ts", `Showcase-${fmt}`, master, `--props=${cfgFile}`, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%"]);
+    run(npx, ["remotion", "render", "src/index.ts", `Showcase-${fmt}`, master, `--props=${cfgFile}`, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
 
     // 4. derivatives
-    const outDir = path.join(SITE, "public/media/videos", slug);
-    fs.mkdirSync(outDir, { recursive: true });
-    const web = path.join(outDir, `${id}.mp4`);
-    const preview = path.join(outDir, `${id}-preview.mp4`);
-    const poster = path.join(outDir, `${id}.jpg`);
-    const vf = fmt === "9x16" ? "scale=720:-2" : fmt === "1x1" ? "scale=900:-2" : "scale=1280:-2";
-    run(npx, ["remotion", "ffmpeg", "-y", "-i", master, "-vf", vf, "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", web]);
-    run(npx, ["remotion", "ffmpeg", "-y", "-ss", "3.2", "-t", "6", "-i", master, "-vf", fmt === "9x16" ? "scale=360:-2" : "scale=640:-2", "-an", "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", preview]);
-    run(npx, ["remotion", "ffmpeg", "-y", "-ss", "5.5", "-i", master, "-frames:v", "1", "-vf", fmt === "9x16" ? "scale=720:-2" : "scale=1280:-2", "-q:v", "3", poster]);
+    const d = derivatives(master, slug, id, fmt);
 
     // 5. register
-    const rel = (f) => "/" + path.relative(path.join(SITE, "public"), f).split(path.sep).join("/");
     const entry = {
       id,
       title: `${p.name} — website showcase${fmt === "9x16" ? " (vertical)" : ""}`,
@@ -121,9 +173,7 @@ for (const slug of slugs) {
       project: slug,
       category: "Website walkthroughs",
       aspect: ASPECT[fmt],
-      src: rel(web),
-      poster: rel(poster),
-      preview: rel(preview),
+      ...d,
       kind: "portfolio-showcase",
       description: "A portfolio showcase video made from the live website. Not an original client campaign.",
       order: 100 + (p.order ?? 50),
@@ -135,6 +185,6 @@ for (const slug of slugs) {
     pj.videos = (pj.videos || []).filter((v) => v.src !== entry.src);
     pj.videos.push({ src: entry.src, poster: entry.poster, preview: entry.preview, aspect: entry.aspect, title: entry.title, kind: entry.kind });
     fs.writeFileSync(pf, JSON.stringify(pj, null, 2) + "\n");
-    console.log(`✓ ${id}  →  ${rel(web)}`);
+    console.log(`✓ ${id}  →  ${d.src}`);
   }
 }

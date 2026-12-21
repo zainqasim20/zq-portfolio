@@ -2,7 +2,7 @@
   {
     "slug": "apex-skyline",
     "ok": true,
-    "seconds": 82,
+    "seconds": 102,
     "colors": [
       "#cc3366",
       "#448fc6",
@@ -20,7 +20,7 @@
   {
     "slug": "bikebox",
     "ok": true,
-    "seconds": 68,
+    "seconds": 65,
     "colors": [
       "#cc3366",
       "#ec0000",
@@ -33,7 +33,7 @@
   {
     "slug": "danyal-editx",
     "ok": true,
-    "seconds": 26,
+    "seconds": 23,
     "colors": [
       "#e63027",
       "#128a46"
@@ -46,7 +46,7 @@
   {
     "slug": "gozowo",
     "ok": true,
-    "seconds": 45,
+    "seconds": 42,
     "colors": [
       "#001871",
       "#0000ee"
@@ -75,7 +75,7 @@
   {
     "slug": "korric",
     "ok": true,
-    "seconds": 78,
+    "seconds": 80,
     "colors": [
       "#cc3366",
       "#871719"
@@ -89,7 +89,7 @@
   {
     "slug": "now-mobile",
     "ok": true,
-    "seconds": 47,
+    "seconds": 53,
     "colors": [
       "#1bb127",
       "#fdd900",
@@ -104,7 +104,7 @@
   {
     "slug": "perfect-food-industries",
     "ok": true,
-    "seconds": 35,
+    "seconds": 52,
     "colors": [
       "#b91c1c",
       "#c71f1f",
@@ -118,7 +118,7 @@
   {
     "slug": "safe-driver-uae",
     "ok": true,
-    "seconds": 41,
+    "seconds": 51,
     "colors": [
       "#ffc11c",
       "#00a310",
@@ -133,7 +133,7 @@
   {
     "slug": "safer-driver",
     "ok": true,
-    "seconds": 58,
+    "seconds": 87,
     "colors": [
       "#00ba61",
       "#61ce70",
@@ -150,7 +150,7 @@
   {
     "slug": "swiftmep",
     "ok": true,
-    "seconds": 38,
+    "seconds": 51,
     "colors": [
       "#000b47",
       "#cc3366",
@@ -167,7 +167,7 @@
   {
     "slug": "taskerz",
     "ok": true,
-    "seconds": 79,
+    "seconds": 74,
     "colors": [
       "#006b00",
       "#008000",
@@ -181,7 +181,7 @@
   {
     "slug": "the-florist",
     "ok": true,
-    "seconds": 94,
+    "seconds": 125,
     "colors": [
       "#93712a",
       "#c99e43",

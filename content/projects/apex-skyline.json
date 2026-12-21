@@ -7,7 +7,7 @@
   "type": "Corporate website",
   "order": 11,
   "featured": false,
-  "accent": "#4A90C2",
+  "accent": "#1E7FD0",
   "categories": [
     "Websites",
     "UI/UX Design"
@@ -39,7 +39,16 @@
       "/media/projects/apex-skyline/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/apex-skyline/apex-skyline-showcase-16x9.mp4",
+      "poster": "/media/videos/apex-skyline/apex-skyline-showcase-16x9.jpg",
+      "preview": "/media/videos/apex-skyline/apex-skyline-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "Apex Skyline — website showcase",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
   "status": "draft-needs-review"
 }
