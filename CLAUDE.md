@@ -30,15 +30,30 @@ reply in English, in simple words.**
 4. **Label made-for-portfolio videos.** Videos from the video studio are
    `"kind": "portfolio-showcase"` and must never be presented as an original
    paid client campaign.
-5. **Never delete or overwrite originals** in `assets/originals/` or
-   `assets/incoming/`. Processed copies go to `public/media/`.
+5. **Keep the folder lean (Zain, 2026-12-21).** When something is removed,
+   replaced or no longer used by the website, delete its files and code too —
+   don't let the folder grow. Keep only what the live site uses, plus the
+   sources needed to rebuild it (content JSON, scripts, `scripts/blender/`,
+   `assets/screenshots/*/meta.json`) and Zain's own uploads in
+   `assets/originals/` (his photo, CV). Screenshots are stored once, in
+   `public/media/projects/`. Video masters are deleted after their web copies
+   exist. `qa/` and `video-studio/renders/` are scratch: empty them when done.
 6. **Publish only when Zain explicitly says so** (push to GitHub / deploy).
    Don't spend money or API credits without asking.
 7. **Verify before claiming.** Build (`npm run build`), look at screenshots
    (`node scripts/qa-screens.mjs`), check rendered video frames. Never report
    untested work as done.
 8. After meaningful changes: update the relevant doc and add a line to
-   `CHANGELOG.md`. Commit with a clear message.
+   `CHANGELOG.md`. Commit with a clear message. **Keep this file and the docs
+   up to date** with every new instruction Zain gives.
+9. **Zain's feedback so far** (don't repeat these mistakes): no blue/orange;
+   no generic fonts; logo must be clean 3D with real depth (no cuts/overlap);
+   no wasted empty space; normal cursor always; real phone/browser mockups
+   that never cut content; scrolling inside screens only when the visitor
+   chooses; no outdated striped-row layouts; short homepage, page-to-page site.
+   Reference he likes: his own project danyaleditx.vercel.app (app-like tabs,
+   bold condensed headings with a highlight tag, clean card grids, phone
+   bottom tab bar).
 
 ## Commands
 

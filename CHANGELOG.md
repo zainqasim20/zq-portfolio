@@ -7,6 +7,8 @@
 - Videos: big player + thumbnails (hover/tap to switch), one video per brand.
 - AI Lab principles as stacking cards; About experience as a timeline; Contact info as icon cards.
 - Section buttons aligned right; "View case study" button labelled and animated.
+- Service cards split into text + checklist and a large visual (no empty space).
+- Cleanup: removed duplicate screenshots (assets/screenshots now keeps only meta.json), QA shots, render masters, unused three.js libraries. New rule in CLAUDE.md: keep the folder lean.
 
 ## 2026-12-21 — Redesign v3 (Zain's feedback round 2)
 - New palette: true black + warm white + one lime accent (no more blue/violet/coral).

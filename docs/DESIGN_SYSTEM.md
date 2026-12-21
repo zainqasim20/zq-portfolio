@@ -38,7 +38,7 @@ its card glow and case-study cover — that is where extra colour comes from.
 - 3D: Blender render `public/brand/zq-hero-3d.png` (hero on all devices, videos)
   and `public/brand/zq-icon-3d.png` (header). Deep extrude (~26% of height),
   round bevels, clear-coat materials, studio light. On desktop the hero image
-  tilts in 3D with the mouse (`three/HeroLogo.tsx`).
+  tilts in 3D with the mouse (`brand/HeroLogo.tsx`).
 - Re-render: `blender -b -P scripts/blender/render_logo.py -- scripts/blender/zq-clean.svg <out-dir> 160`,
   then trim into `public/brand/` under a NEW file name (image cache).
 

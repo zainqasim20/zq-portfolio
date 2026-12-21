@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HeroLogo from "@/components/three/HeroLogo";
+import HeroLogo from "@/components/brand/HeroLogo";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
 import type { Profile } from "@/lib/content";

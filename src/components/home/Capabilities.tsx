@@ -14,20 +14,31 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
   const clip = videos.find((v) => v.preview && v.aspect === "16:9" && v.brand !== site?.name) ?? videos.find((v) => v.preview);
   const s = Object.fromEntries(caps.services.map((x) => [x.id, x]));
 
-  const Head = ({ id }: { id: string }) => (
+  const Head = ({ id, list = false }: { id: string; list?: boolean }) => (
     <div className="relative z-10">
       <div className="flex items-center gap-3">
         <span className="grid h-8 min-w-8 place-items-center rounded-full bg-lime px-2 font-[family-name:var(--ff-display)] text-xs font-semibold text-ink">{s[id].number}</span>
         <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.2rem,1.8vw,1.7rem)] font-semibold tracking-[-0.03em]">{s[id].title}</h3>
       </div>
       <p className="mt-3 max-w-[46ch] text-[0.95rem] text-fg-2">{s[id].text}</p>
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {s[id].items.slice(0, 4).map((it) => (
-          <li key={it} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-fg-2">
-            {it}
-          </li>
-        ))}
-      </ul>
+      {list ? (
+        <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
+          {s[id].items.map((it) => (
+            <li key={it} className="flex items-center gap-3 text-[0.95rem]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime/15 text-[10px] text-lime" aria-hidden>✓</span>
+              {it}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {s[id].items.slice(0, 4).map((it) => (
+            <li key={it} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-fg-2">
+              {it}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 
@@ -51,27 +62,29 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-6 md:gap-5">
-          {/* Product & UX: fan of real phone screens */}
-          <article className={`${card} min-h-[440px] md:col-span-4`} data-reveal>
-            <Head id="design" />
-            <div aria-hidden className="pointer-events-none relative mt-8 h-[260px] md:absolute md:bottom-[-40px] md:right-6 md:mt-0 md:h-[380px] md:w-[46%]">
+          {/* Product & UX: text + checklist left, fan of real phone screens right */}
+          <article className={`${card} md:col-span-4 md:grid md:grid-cols-[1fr_1.05fr] md:gap-6`} data-reveal>
+            <Head id="design" list />
+            <div aria-hidden className="pointer-events-none relative mt-8 h-[300px] md:mt-0 md:h-auto md:min-h-[380px]">
               {phones.map((src, i) => (
                 <div
                   key={src}
-                  className="absolute bottom-0 w-[34%] overflow-hidden rounded-[18px] border-[3px] border-[#2c2c2e] bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:rounded-[22px]"
+                  className="fan absolute top-1/2 w-[36%] overflow-hidden rounded-[20px] border-[3px] border-[#2c2c2e] bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{
-                    left: `${8 + i * 29}%`,
+                    left: `${4 + i * 30}%`,
                     zIndex: i === 1 ? 3 : 1,
-                    transform: `translateY(${i === 1 ? -24 : 0}px) rotate(${(i - 1) * 7}deg)`,
+                    ["--r" as string]: `${(i - 1) * 8}deg`,
+                    ["--y" as string]: i === 1 ? "-58%" : "-46%",
+                    ["--hx" as string]: `${(i - 1) * 16}px`,
                   }}
                 >
                   <div className="relative aspect-[390/844]">
-                    <Image quality={90} src={src} alt="" fill sizes="(min-width:768px) 14vw, 30vw" className="object-cover object-top" />
+                    <Image quality={90} src={src} alt="" fill sizes="(min-width:768px) 13vw, 30vw" className="object-cover object-top" />
                   </div>
                 </div>
               ))}
             </div>
-            <style>{`.group:hover [style*="rotate(-7deg)"]{transform:translate(-14px,-8px) rotate(-12deg)!important}.group:hover [style*="rotate(7deg)"]{transform:translate(14px,-8px) rotate(12deg)!important}`}</style>
+            <style>{`.fan{transform:translateY(var(--y)) rotate(var(--r))}.group:hover .fan{transform:translate(var(--hx),calc(var(--y) - 10px)) rotate(calc(var(--r) * 1.5))}`}</style>
           </article>
 
           {/* Web dev: live site */}
@@ -120,16 +133,21 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
             </svg>
           </article>
 
-          {/* Motion: a real showcase video playing */}
-          <article className={`${card} min-h-[420px] md:col-span-4`} data-reveal style={{ ["--d" as string]: 90 }}>
+          {/* Motion: text + checklist left, a real showcase video playing right */}
+          <article className={`${card} md:col-span-4 md:grid md:grid-cols-[1fr_1.25fr] md:items-center md:gap-8`} data-reveal style={{ ["--d" as string]: 90 }}>
+            <Head id="motion" list />
             {clip && (
-              <div aria-hidden className="absolute inset-0">
-                <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="h-full w-full object-cover opacity-70 transition-[transform,opacity] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:opacity-90" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-transparent" />
+              <div className="relative mt-8 md:mt-0">
+                <div aria-hidden className="relative aspect-video overflow-hidden rounded-[18px] border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]">
+                  <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                    <span className="h-1.5 w-1.5 rounded-full bg-lime [animation:pulse-dot_1.6s_ease-in-out_infinite]" />
+                    Playing
+                  </span>
+                </div>
+                <p className="t-label mt-3 text-fg-3">{clip.brand} · portfolio showcase</p>
               </div>
             )}
-            <Head id="motion" />
-            {clip && <p className="t-label relative z-10 mt-8 text-white/60">Now playing · {clip.brand} showcase</p>}
           </article>
         </div>
       </div>

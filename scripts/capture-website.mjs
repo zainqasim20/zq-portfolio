@@ -4,8 +4,9 @@
 //   node scripts/capture-website.mjs the-florist     # one or more slugs
 //   node scripts/capture-website.mjs --url https://x.com --slug new-project
 //
-// Writes originals to assets/screenshots/<slug>/ and web copies to
-// public/media/projects/<slug>/, then records paths in the project JSON.
+// Writes screenshots ONCE, to public/media/projects/<slug>/ (no duplicate
+// copies), meta.json to assets/screenshots/<slug>/, then records paths in the
+// project JSON.
 // Read-only: it scrolls and looks, it never clicks buttons, submits forms,
 // accepts cookie banners or books anything. Overlays are hidden with CSS.
 import fs from "node:fs";
@@ -148,21 +149,19 @@ for (const t of targets) {
     await page.waitForTimeout(1500);
     await hideFloaters(page);
     // First screen exactly as a visitor lands on it (before any scrolling).
-    await page.screenshot({ path: path.join(orig, "desktop-home.jpg"), type: "jpeg", quality: 92 });
+    await page.screenshot({ path: path.join(pub, "desktop-home.jpg"), type: "jpeg", quality: 92 });
     await scrollThrough(page);
     await settle(page);
     await hideFloaters(page);
     const info = await brandInfo(page);
-    fs.copyFileSync(path.join(orig, "desktop-home.jpg"), path.join(pub, "desktop-home.jpg"));
     shots.desktop.push(`/media/projects/${t.slug}/desktop-home.jpg`);
 
     // Full page, capped so huge pages stay usable for scroll videos.
     const height = await page.evaluate(() => Math.min(document.documentElement.scrollHeight, 9000));
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.screenshot({ path: path.join(orig, "desktop-full.jpg"), type: "jpeg", quality: 85, fullPage: true, clip: { x: 0, y: 0, width: 1440, height } }).catch(async () => {
-      await page.screenshot({ path: path.join(orig, "desktop-full.jpg"), type: "jpeg", quality: 85, fullPage: true });
+    await page.screenshot({ path: path.join(pub, "desktop-full.jpg"), type: "jpeg", quality: 85, fullPage: true, clip: { x: 0, y: 0, width: 1440, height } }).catch(async () => {
+      await page.screenshot({ path: path.join(pub, "desktop-full.jpg"), type: "jpeg", quality: 85, fullPage: true });
     });
-    fs.copyFileSync(path.join(orig, "desktop-full.jpg"), path.join(pub, "desktop-full.jpg"));
     shots.full.push(`/media/projects/${t.slug}/desktop-full.jpg`);
 
     // Up to two internal pages.
@@ -175,8 +174,7 @@ for (const t of targets) {
         await scrollThrough(page);
         await hideFloaters(page);
         const name = `desktop-page-${i++}.jpg`;
-        await page.screenshot({ path: path.join(orig, name), type: "jpeg", quality: 90 });
-        fs.copyFileSync(path.join(orig, name), path.join(pub, name));
+        await page.screenshot({ path: path.join(pub, name), type: "jpeg", quality: 90 });
         shots.desktop.push(`/media/projects/${t.slug}/${name}`);
       } catch {}
     }
@@ -192,16 +190,14 @@ for (const t of targets) {
     await settle(mp);
     await mp.waitForTimeout(1500);
     await hideFloaters(mp);
-    await mp.screenshot({ path: path.join(orig, "mobile-home.jpg"), type: "jpeg", quality: 92 });
+    await mp.screenshot({ path: path.join(pub, "mobile-home.jpg"), type: "jpeg", quality: 92 });
     await scrollThrough(mp);
     await settle(mp);
     await hideFloaters(mp);
-    fs.copyFileSync(path.join(orig, "mobile-home.jpg"), path.join(pub, "mobile-home.jpg"));
     shots.mobile.push(`/media/projects/${t.slug}/mobile-home.jpg`);
     const mh = await mp.evaluate(() => Math.min(document.documentElement.scrollHeight, 7000));
-    await mp.screenshot({ path: path.join(orig, "mobile-full.jpg"), type: "jpeg", quality: 82, fullPage: true, clip: { x: 0, y: 0, width: 390, height: mh } }).catch(() => {});
-    if (fs.existsSync(path.join(orig, "mobile-full.jpg"))) {
-      fs.copyFileSync(path.join(orig, "mobile-full.jpg"), path.join(pub, "mobile-full.jpg"));
+    await mp.screenshot({ path: path.join(pub, "mobile-full.jpg"), type: "jpeg", quality: 82, fullPage: true, clip: { x: 0, y: 0, width: 390, height: mh } }).catch(() => {});
+    if (fs.existsSync(path.join(pub, "mobile-full.jpg"))) {
       shots.full.push(`/media/projects/${t.slug}/mobile-full.jpg`);
     }
     await mob.close();

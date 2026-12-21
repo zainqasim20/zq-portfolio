@@ -58,6 +58,9 @@ function derivatives(master, folder, id, fmt, posterAt = 5.5) {
   run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", master, "-vf", vf, "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", web]);
   run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-ss", "3.2", "-t", "6", "-i", master, "-vf", fmt === "9x16" ? "scale=360:-2" : "scale=640:-2", "-an", "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", preview]);
   run(npx, ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-ss", String(posterAt), "-i", master, "-frames:v", "1", "-vf", fmt === "9x16" ? "scale=720:-2" : "scale=1280:-2", "-q:v", "3", poster]);
+  // Keep the folder small: the full-size master isn't used by the site once
+  // the web copy, preview and poster exist (Zain: delete what we don't use).
+  if (fs.existsSync(web) && fs.existsSync(poster)) fs.rmSync(master, { force: true });
   return { src: rel(web), preview: rel(preview), poster: rel(poster) };
 }
 const writeVideo = (entry) => {
