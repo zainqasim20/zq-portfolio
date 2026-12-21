@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
+import { Anton, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import BottomTabs from "@/components/layout/BottomTabs";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import Cursor from "@/components/motion/Cursor";
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-const display = Unbounded({ variable: "--ff-display", subsets: ["latin"], display: "swap" });
-const sans = Space_Grotesk({ variable: "--ff-body", subsets: ["latin"], display: "swap" });
+const display = Anton({ variable: "--ff-display", subsets: ["latin"], weight: "400", display: "swap" });
+const sans = Manrope({ variable: "--ff-body", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--ff-code", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION =
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <BottomTabs />
         <Cursor />
         <div className="grain" aria-hidden />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />

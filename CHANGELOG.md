@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Danyal EditX style
+- Anton headings in caps with tilted lime tag accents; Manrope body.
+- Header tabs with lime underline; app-style bottom tab bar on phones.
+- Projects page: one-row filter chips and badge cards.
+
 ## 2026-12-21 — Round 3 feedback
 - Zain's photo (cinematic grade) on About, Contact and the homepage contact block; original kept in assets/originals/photos.
 - Device screens no longer trap page scrolling: "Scroll this site" turns inner scrolling on, "Done"/tap outside turns it off.

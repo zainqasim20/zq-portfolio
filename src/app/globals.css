@@ -70,6 +70,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--line-strong) var(--bg);
 }
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
 body {
   background: var(--bg);
   color: var(--fg);
@@ -96,9 +101,16 @@ html.lenis body {
 
 @layer components {
   /* Serif italic accent words: <em className="serif">…</em> */
-  /* Accent words (was serif italic in v2): now lime in the display face. */
+  /* Accent phrase as a tilted lime tag ("MAKE IT YOURS." style). */
   .serif {
-    color: var(--lime);
+    display: inline-block;
+    background: var(--lime);
+    color: #080808;
+    padding: 0.04em 0.16em 0.02em;
+    border-radius: 0.07em;
+    transform: rotate(-2deg);
+    box-shadow: 0 0.12em 0.4em -0.12em rgba(200, 255, 61, 0.55);
+    margin-block: 0.06em;
   }
   .grad-text {
     background: var(--grad);
@@ -115,38 +127,43 @@ html.lenis body {
 /* ─── Type scale (fluid) ─── */
 .t-mega {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(2.9rem, 9.6vw, 10.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  font-weight: 700;
+  font-size: clamp(4rem, 13vw, 13.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 .t-display {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(2.3rem, 6vw, 6.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 .t-h1 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(1.9rem, 4vw, 4.1rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  font-size: clamp(2.5rem, 5.6vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 .t-h2 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(1.45rem, 2.5vw, 2.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 3.1rem);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 .t-h3 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 .t-lead {
   font-size: clamp(1.1rem, 1.45vw, 1.45rem);
@@ -221,8 +238,8 @@ html.lenis body {
 .mask-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.1em 0.08em 0.1em 0;
+  margin: -0.1em -0.08em -0.1em 0;
 }
 .mask-line > span {
   display: inline-block;
@@ -417,6 +434,20 @@ html:not(.js) .clip-reveal {
   animation-delay: 0.75s;
 }
 
+}
+
+/* Anything set in the display face: condensed caps, single weight. */
+[class*="--ff-display"] {
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.005em !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Scrollable device screens (mockups you can scroll inside) */

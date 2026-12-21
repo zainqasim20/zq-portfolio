@@ -20,13 +20,23 @@ but all resolve to lime so old markup can't bring the v2 colours back. Use
 `text-lime` / `bg-lime` in new code. Each project keeps its own `accent` for
 its card glow and case-study cover — that is where extra colour comes from.
 
-## Type (approved v3)
+## Type (v4 — styled after Zain's Danyal EditX site)
 
-- **Unbounded** — all headings (`t-mega` … `t-h3`), hero name in UPPERCASE.
-  Wide, bold, playful. `.serif` is now just "accent word in lime" (no italic).
-- **Space Grotesk** — body text and `t-label` (uppercase, tracked).
-- Loaded with `next/font/google`; CSS variables `--ff-display`, `--ff-body`.
-- Video studio uses the same two fonts (`video-studio/src/theme.ts`).
+- **Anton** — every heading, UPPERCASE, single weight (condensed, bold).
+  Any element using `font-[family-name:var(--ff-display)]` is forced to
+  uppercase/regular weight in globals.css.
+- **Manrope** — body text and `t-label`.
+- `.serif` = the key phrase as a **tilted lime tag** (like "MAKE IT YOURS.").
+  Use it once per heading.
+- Logo letters stay Unbounded (outlines in zq-paths.ts), not Anton.
+
+## App-like navigation (v4)
+
+- Desktop header: tabs with a lime underline under the active page.
+- Phones: bottom tab bar (Home, Projects, Motion, AI Lab, Contact) in
+  `layout/BottomTabs.tsx`; About + CV stay in the top menu.
+- Projects page: one-row swipeable filter chips (lime = active), search,
+  and clean cards with category/region badges and a phone screenshot.
 
 ## Logo (v4 — Zain: "no cuts, no overlap, real depth")
 

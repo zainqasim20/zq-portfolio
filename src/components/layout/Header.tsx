@@ -66,24 +66,24 @@ export default function Header({ cv }: { cv: string }) {
               priority
               className="h-[30px] w-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
             />
-            <span className="hidden font-[family-name:var(--ff-display)] text-[0.82rem] font-semibold uppercase tracking-[0.02em] sm:inline">Zain Qasim</span>
+            <span className="hidden font-[family-name:var(--ff-display)] text-[1.15rem] sm:inline">Zain Qasim</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="hidden h-full items-stretch gap-1 md:flex">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
-                className={`relative rounded-full px-4 py-2 text-[0.92rem] transition-colors duration-300 ${
+                className={`group/n relative flex items-center px-4 text-[0.95rem] font-semibold transition-colors duration-300 ${
                   isActive(n.href) ? "text-fg" : "text-fg-2 hover:text-fg"
                 }`}
               >
                 {n.label}
                 <span
                   aria-hidden
-                  className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-lime transition-transform duration-300 ${
-                    isActive(n.href) ? "scale-100" : "scale-0"
+                  className={`absolute inset-x-4 bottom-0 h-[3px] origin-left rounded-t-full bg-lime transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isActive(n.href) ? "scale-x-100" : "scale-x-0 group-hover/n:scale-x-50"
                   }`}
                 />
               </Link>

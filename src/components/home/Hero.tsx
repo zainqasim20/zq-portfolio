@@ -34,8 +34,8 @@ export default function Hero({ p, hasShowreel }: { p: Profile; hasShowreel: bool
               <span className="sr-only"> — {p.title}</span>
             </h1>
 
-            <p className="mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.15rem,2vw,1.9rem)] font-medium leading-tight tracking-[-0.03em]" data-reveal style={{ ["--d" as string]: 420 }}>
-              AI Product Designer <span className="text-lime">&amp;</span> Developer
+            <p className="mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.6rem,3vw,2.8rem)] leading-[1.05]" data-reveal style={{ ["--d" as string]: 420 }}>
+              AI Product Designer <span className="serif">&amp; Developer</span>
             </p>
             <p className="t-lead mt-4 max-w-[44ch] text-fg-2" data-reveal style={{ ["--d" as string]: 520 }}>
               I design products, build websites, animate stories and direct AI agents for brands in Pakistan, the UAE, Saudi Arabia and the UK.
