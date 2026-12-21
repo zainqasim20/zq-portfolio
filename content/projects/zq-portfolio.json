@@ -31,11 +31,20 @@
     "Directed Claude Code agents through the whole build: design, code, screenshots, video and QA."
   ],
   "year": 2026,
-  "cover": null,
+  "cover": "/media/projects/zq-portfolio/desktop-home.jpg",
   "screenshots": {
-    "desktop": [],
-    "mobile": [],
-    "full": []
+    "desktop": [
+      "/media/projects/zq-portfolio/desktop-home.jpg",
+      "/media/projects/zq-portfolio/desktop-page-1.jpg",
+      "/media/projects/zq-portfolio/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/zq-portfolio/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/zq-portfolio/desktop-full.jpg",
+      "/media/projects/zq-portfolio/mobile-full.jpg"
+    ]
   },
   "videos": [],
   "outcomes": [],

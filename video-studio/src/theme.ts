@@ -1,26 +1,31 @@
 // Single source of truth for every composition. Mirrors the website's
 // DESIGN_SYSTEM.md. Never inline colours, easings or springs in scenes.
 import { Easing } from "remotion";
-import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
-import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
+import { loadFont as loadDisplay } from "@remotion/google-fonts/BricolageGrotesque";
+import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
+import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 
-const geist = loadGeist("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] });
-const mono = loadGeistMono("normal", { weights: ["400", "500"], subsets: ["latin"] });
+const display = loadDisplay("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] });
+const serif = loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
+const mono = loadMono("normal", { weights: ["400", "500"], subsets: ["latin"] });
 
 export const theme = {
   colors: {
-    bg: "#08090B",
-    bgAlt: "#101216",
-    surface: "#15171B",
-    text: "#F5F5F3",
-    textDim: "#A3A7AF",
-    textFaint: "#6B707A",
-    blue: "#456BFF",
-    violet: "#9474FF",
+    bg: "#0A0A0F",
+    bgAlt: "#111118",
+    surface: "#17171F",
+    text: "#F4F1EA",
+    textDim: "#AEACB6",
+    textFaint: "#8A8994",
+    blue: "#5B7CFF",
+    violet: "#A46BFF",
+    coral: "#FF7A59",
+    grad: "linear-gradient(100deg, #5B7CFF 0%, #A46BFF 52%, #FF7A59 100%)",
     line: "rgba(255,255,255,0.08)",
   },
   fonts: {
-    display: geist.fontFamily,
+    display: display.fontFamily,
+    serif: serif.fontFamily,
     mono: mono.fontFamily,
   },
   ease: {

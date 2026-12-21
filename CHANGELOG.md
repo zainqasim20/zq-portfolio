@@ -31,3 +31,15 @@
   accessibility 100, best practices 100, SEO 100 on all tested pages; CLS 0.
   Mobile performance is still below the 90 target (React hydration under the
   4× CPU throttle is the main cost).
+
+## 2026-12-21 — Redesign v2 (Zain's feedback: "too plain, logo and font")
+
+- New ZQ logo (Z over a gradient Q ring with coral tail) across site, favicon,
+  3D sculpture and video studio.
+- New type: Bricolage Grotesque + Instrument Serif italic + Manrope + JetBrains Mono.
+- Colour system: blue / violet / coral gradient trio, cream paper section.
+- Homepage: colour aurora, rotating "I …" line, gradient marquee band, live
+  "Now playing" video strip, colour-coded capability cards, paper numbers section.
+- Added projects: Momentum Logistics (dark concept, momentum-concept.vercel.app)
+  and this portfolio itself.
+- Live at https://zainqasim.vercel.app (Vercel, auto-deploys from GitHub `main`).

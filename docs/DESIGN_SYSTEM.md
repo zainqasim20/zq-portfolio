@@ -4,33 +4,43 @@ All tokens are CSS variables in `src/app/globals.css` and Tailwind theme
 colours (`bg-bg`, `text-fg-2`, `border-line`, `text-blue-hi`, …). Never hard-code
 hex values in components except a project's own brand `accent`.
 
-## Colour
+## Colour (approved 2026-12-21, v2 — "richer than single blue")
 
 | Token | Hex | Use |
 |---|---|---|
-| `--bg` | `#08090B` | Page background |
-| `--bg-2` | `#101216` | Raised areas, hover rows |
-| `--surface` | `#15171B` | Chips, inputs |
-| `--surface-2` | `#1C1F25` | |
-| `--line` / `--line-strong` | `#24272E` / `#353943` | Hairlines, borders |
-| `--fg` | `#F5F5F3` | Primary text (warm white) |
-| `--fg-2` | `#A3A7AF` | Secondary text (lifted from #999DA5 for contrast) |
-| `--fg-3` | `#858A93` | Labels, meta (5:1 contrast, AA) |
-| `--blue` / `--blue-hi` | `#456BFF` / `#6F8CFF` | The accent. One hero accent per view. |
-| `--violet` | `#9474FF` | AI / human-review moments only |
+| `--bg` | `#0A0A0F` | Page background (blue-black) |
+| `--bg-2` / `--surface` | `#111118` / `#17171F` | Cards, raised areas |
+| `--line` / `--line-strong` | `#24242E` / `#363642` | Hairlines, borders |
+| `--fg` | `#F4F1EA` | Primary text (warm white) |
+| `--fg-2` / `--fg-3` | `#AEACB6` / `#8A8994` | Secondary text / labels (AA) |
+| `--blue` | `#5B7CFF` | Brand trio 1 |
+| `--violet` | `#A46BFF` | Brand trio 2 |
+| `--coral` | `#FF7A59` | Brand trio 3: section numbers, dots, Q tail |
+| `--mint` | `#3DDC97` | Status only (availability dot) |
+| `--paper` / `--ink` | `#F2EEE6` / `#0B0B10` | Light "paper" sections (numbers) |
+| `--grad` | blue → violet → coral | `.grad-text` accents, marquee band |
 
-Each project has its own `accent` (in its JSON) used for its card glow,
-case-study cover gradient and video accent. Keep project colours inside their
-own section.
+Rules: the gradient is for accents (one or two phrases per view, the band,
+the Q ring); body stays warm white on near-black. Each project keeps its own
+`accent` for its card glow and case-study cover.
 
-## Type
+## Type (approved v2)
 
-- **Geist** (display + body), **Geist Mono** (labels), via `next/font`.
-- Fluid scale classes: `t-mega` (name), `t-display`, `t-h1`, `t-h2`, `t-h3`,
-  `t-lead`, `t-body`, `t-label` (mono, uppercase, tracked).
-- Tight negative tracking on large type; line-height 0.84–1.02 for headings,
-  1.45–1.65 for text. Max text width ~40–52ch.
-- Headlines are art-directed into lines with `<SplitLines lines={[...]}/>`.
+- **Bricolage Grotesque** — all headings (`t-mega` … `t-h3`). Expressive grotesk.
+- **Instrument Serif italic** — accent words via `.serif` (often with `.grad-text`):
+  "From research *to release.*", "*& Developer*", section numbers on cards.
+- **Manrope** — body text.
+- **JetBrains Mono** — `t-label` (uppercase, tracked).
+- Loaded with `next/font/google`; CSS variables `--ff-display`, `--ff-serif`,
+  `--ff-body`, `--ff-code`.
+
+## Logo (approved v2)
+
+ZQ mark: a bold warm-white **Z** overlapping a blue→violet **Q ring**, with a
+**coral tail**; the ring is cut away where the Z crosses it. Component:
+`src/components/brand/Monogram.tsx` (`mono` for single colour, `draw` for the
+stroke-draw entrance). Same geometry in the 3D scene and the video studio.
+Never put the mark on a busy photo without a dark backing.
 
 ## Layout
 

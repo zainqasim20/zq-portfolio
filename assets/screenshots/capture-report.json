@@ -1,12 +1,15 @@
 [
   {
-    "slug": "momentum-redesign",
+    "slug": "zq-portfolio",
     "ok": true,
-    "seconds": 50,
-    "colors": [],
+    "seconds": 81,
+    "colors": [
+      "#8299ff"
+    ],
     "fonts": [
-      "Inter",
-      "Sora"
+      "Manrope",
+      "JetBrains Mono",
+      "Bricolage Grotesque"
     ]
   }
 ]

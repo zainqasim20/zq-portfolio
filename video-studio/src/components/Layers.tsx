@@ -12,7 +12,8 @@ export const BgMesh: React.FC<{ accent: string }> = ({ accent }) => {
   return (
     <AbsoluteFill style={{ background: theme.colors.bg }}>
       <div style={{ position: "absolute", width: s * 0.9, height: s * 0.9, borderRadius: "50%", top: -s * 0.38, right: -s * 0.22 + d1, filter: "blur(60px)", background: `radial-gradient(circle, ${accent}38, transparent 62%)` }} />
-      <div style={{ position: "absolute", width: s * 0.7, height: s * 0.7, borderRadius: "50%", bottom: -s * 0.36, left: -s * 0.2 - d2, filter: "blur(80px)", background: `radial-gradient(circle, ${theme.colors.blue}26, transparent 65%)` }} />
+      <div style={{ position: "absolute", width: s * 0.7, height: s * 0.7, borderRadius: "50%", bottom: -s * 0.36, left: -s * 0.2 - d2, filter: "blur(80px)", background: `radial-gradient(circle, ${theme.colors.blue}30, transparent 65%)` }} />
+      <div style={{ position: "absolute", width: s * 0.45, height: s * 0.45, borderRadius: "50%", bottom: -s * 0.2, right: s * 0.1 + d1, filter: "blur(80px)", background: `radial-gradient(circle, ${theme.colors.coral}22, transparent 65%)` }} />
     </AbsoluteFill>
   );
 };
@@ -78,19 +79,38 @@ export const Label: React.FC<{ children: React.ReactNode; color?: string; size?:
   <div style={{ fontFamily: theme.fonts.mono, fontSize: size, letterSpacing: size * 0.1, textTransform: "uppercase", color }}>{children}</div>
 );
 
-/** ZQ monogram, drawn stroke by stroke. */
+/** ZQ mark (same geometry as the website logo), drawn stroke by stroke. */
 export const Monogram: React.FC<{ size: number; delay?: number }> = ({ size, delay = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ring = spring({ frame: f - delay, fps, config: theme.spring.soft });
-  const z = spring({ frame: f - delay - 8, fps, config: theme.spring.soft });
+  const zp = spring({ frame: f - delay, fps, config: theme.spring.soft });
+  const ring = spring({ frame: f - delay - 6, fps, config: theme.spring.soft });
   const tail = spring({ frame: f - delay - 16, fps, config: theme.spring.snappy });
-  const C = 2 * Math.PI * 36;
+  const id = `zq${delay}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" style={{ transform: `rotate(${interpolate(ring, [0, 1], [-60, 0])}deg)` }}>
-      <circle cx="47" cy="47" r="36" stroke={theme.colors.text} strokeWidth="8" strokeDasharray={C} strokeDashoffset={C * (1 - ring)} transform="rotate(-90 47 47)" />
-      <path d="M31 33H63L31 61H63" stroke={theme.colors.text} strokeWidth="8" strokeDasharray="120" strokeDashoffset={120 * (1 - z)} />
-      <path d="M63 61L84 82" stroke={theme.colors.blue} strokeWidth="8" strokeDasharray="30" strokeDashoffset={30 * (1 - tail)} />
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" style={{ transform: `scale(${interpolate(zp, [0, 1], [0.9, 1])})` }}>
+      <defs>
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={theme.colors.blue} />
+          <stop offset="1" stopColor={theme.colors.violet} />
+        </linearGradient>
+        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#fff" />
+          <path d="M12 26H44L14 74H48" stroke="#000" strokeWidth="19" strokeLinecap="round" strokeLinejoin="round" />
+        </mask>
+      </defs>
+      <g mask={`url(#m${id})`}>
+        <circle cx="60" cy="50" r="27" stroke={`url(#g${id})`} strokeWidth="11" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ring} transform="rotate(-140 60 50)" />
+      </g>
+      <path d="M79 69L91 81" stroke={theme.colors.coral} strokeWidth="11" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - tail} />
+      <path d="M12 26H44L14 74H48" stroke={theme.colors.text} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - zp} />
     </svg>
   );
 };
+
+/** Serif italic accent, optionally gradient. */
+export const Accent: React.FC<{ children: React.ReactNode; size: number; grad?: boolean }> = ({ children, size, grad = true }) => (
+  <span style={{ fontFamily: theme.fonts.serif, fontStyle: "italic", fontWeight: 400, fontSize: size, letterSpacing: -size * 0.01, ...(grad ? { background: theme.colors.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingRight: size * 0.08 } : {}) }}>
+    {children}
+  </span>
+);

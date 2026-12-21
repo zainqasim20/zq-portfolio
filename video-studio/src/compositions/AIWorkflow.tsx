@@ -123,7 +123,7 @@ export const AIWorkflow: React.FC<{ audio: boolean }> = ({ audio }) => {
           </Enter>
           <div style={{ height: 30 * unit }} />
           <Words text="One creative mind." size={(vertical ? 110 : 140) * unit} delay={6} exitAt={introEnd - 12} />
-          <Words text="Multiple AI agents." size={(vertical ? 110 : 140) * unit} delay={14} color={theme.colors.violet} exitAt={introEnd - 12} />
+          <Words text="Multiple AI agents." size={(vertical ? 110 : 140) * unit} delay={14} color={theme.colors.coral} exitAt={introEnd - 12} />
         </AbsoluteFill>
       </Sequence>
       <Sequence from={introEnd - 6} durationInFrames={outroAt - introEnd + 6}>
