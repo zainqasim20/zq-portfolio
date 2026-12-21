@@ -1,0 +1,151 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Monogram from "@/components/brand/Monogram";
+import Counter from "@/components/motion/Counter";
+import SectionHead from "@/components/SectionHead";
+import SplitLines from "@/components/motion/SplitLines";
+import { formatMonth, getCapabilities, getEducation, getExperience, getProfile } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Zain Qasim: AI Product Designer & Developer in Lahore with 4+ years across product design, websites, AI agents and motion. Experience, education and certifications.",
+  alternates: { canonical: "/about" },
+};
+
+export default function AboutPage() {
+  const p = getProfile();
+  const exp = getExperience();
+  const edu = getEducation();
+  const caps = getCapabilities();
+
+  return (
+    <div className="page-enter">
+      <section className="wrap grid-12 gap-y-12 pt-[calc(var(--header-h)+12vh)] pb-[10vh]">
+        <div className="col-span-12 lg:col-span-7">
+          <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
+            <span className="h-px w-8 bg-line-strong" aria-hidden />
+            About
+          </p>
+          <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="text-fg-2">and make it move.</span>]} className="t-display" />
+          <div className="t-lead mt-12 max-w-[50ch] space-y-6 text-fg-2" data-reveal>
+            {p.about.map((para) => (
+              <p key={para.slice(0, 20)}>{para}</p>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3" data-reveal>
+            <a href={p.cv} download className="btn btn-primary">
+              Download CV <span aria-hidden>↓</span>
+            </a>
+            <a href="/contact" className="btn btn-ghost">
+              Get in touch
+            </a>
+          </div>
+        </div>
+        <div className="col-span-12 lg:col-span-4 lg:col-start-9">
+          <div className="clip-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-bg-2">
+            {p.portrait ? (
+              <Image src={p.portrait} alt="Zain Qasim" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-cover" priority />
+            ) : (
+              <div className="absolute inset-0 flex flex-col justify-between p-8" style={{ background: "radial-gradient(90% 70% at 80% 10%, #456bff33, transparent 60%), radial-gradient(70% 60% at 0% 100%, #9474ff26, transparent 60%)" }}>
+                <Monogram size={120} className="text-fg" />
+                <div>
+                  <p className="t-h2">Zain Qasim</p>
+                  <p className="mt-2 text-fg-2">{p.title}</p>
+                  <p className="t-label mt-6 text-fg-3">{p.location}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap border-t border-line py-[10vh]" aria-label="Achievements">
+        <dl className="grid grid-cols-2 gap-y-12 md:grid-cols-3">
+          {p.stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse" data-reveal>
+              <dt className="mt-2 text-fg-2">{s.label}</dt>
+              <dd className="t-h1">
+                <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="wrap border-t border-line py-[12vh]">
+        <SectionHead label="Experience" lines={["Four roles,", <span key="b" className="text-fg-2">one direction.</span>]} />
+        <ol className="mt-14">
+          {exp.map((e) => (
+            <li key={e.company + e.start} className="grid-12 gap-y-4 border-t border-line py-10" data-reveal>
+              <div className="col-span-12 md:col-span-4">
+                <p className="t-label text-fg-3">
+                  {formatMonth(e.start)} — {formatMonth(e.end)}
+                </p>
+                <h3 className="t-h2 mt-3">{e.company}</h3>
+                <p className="mt-2 text-fg-2">
+                  {e.role}
+                  <br />
+                  <span className="text-fg-3">{e.type}</span>
+                </p>
+              </div>
+              <ul className="col-span-12 space-y-3 text-fg-2 md:col-span-7 md:col-start-6">
+                {e.points.map((pt) => (
+                  <li key={pt.slice(0, 24)} className="flex gap-4">
+                    <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-blue" aria-hidden />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="wrap grid-12 gap-y-12 border-t border-line py-[12vh]">
+        <div className="col-span-12 md:col-span-6">
+          <h2 className="t-label text-fg-3">Education</h2>
+          {edu.education.map((e) => (
+            <div key={e.degree} className="mt-6" data-reveal>
+              <p className="t-h3">{e.degree}</p>
+              <p className="mt-1 text-fg-2">{e.school}</p>
+              <p className="t-label mt-2 text-fg-3">
+                {formatMonth(e.start)} — {formatMonth(e.end)}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="col-span-12 md:col-span-6">
+          <h2 className="t-label text-fg-3">Certifications</h2>
+          <ul className="mt-6 space-y-6">
+            {edu.certifications.map((c) => (
+              <li key={c.name} data-reveal>
+                <p className="t-h3">{c.name}</p>
+                <p className="mt-1 text-fg-2">
+                  {c.issuer}, {c.year} — {c.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap border-t border-line py-[12vh]">
+        <SectionHead label="Toolkit" lines={["Tools I use."]} />
+        <div className="mt-12 grid grid-cols-2 gap-10 md:grid-cols-4">
+          {caps.tools.map((g) => (
+            <div key={g.group} data-reveal>
+              <p className="t-label text-fg-3">{g.group}</p>
+              <ul className="mt-4 space-y-2">
+                {g.items.map((t) => (
+                  <li key={t} className="text-lg">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

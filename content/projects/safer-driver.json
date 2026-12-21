@@ -1,0 +1,47 @@
+{
+  "slug": "safer-driver",
+  "name": "Safer Driver",
+  "url": "https://saferdriverdubai.ae/",
+  "industry": "Chauffeur services",
+  "region": "Dubai, UAE",
+  "type": "Booking experience",
+  "order": 4,
+  "featured": true,
+  "accent": "#D4AF37",
+  "categories": [
+    "Product Design",
+    "Mobile Applications",
+    "Motion Graphics",
+    "3D Animation"
+  ],
+  "role": "Product designer & motion designer",
+  "services": [
+    "Mobile-first booking flow",
+    "Accessible interactions",
+    "3D and 2D video ads"
+  ],
+  "summary": "A mobile-first booking flow with accessible tap targets for a Dubai chauffeur service, and 12–14 second 3D and 2D ads that end on price and contact.",
+  "contribution": [
+    "Designed the mobile-first booking flow with accessible tap targets.",
+    "Produced 12–14 s 3D and 2D ads, including route-map animations, ending on price and contact CTAs."
+  ],
+  "year": null,
+  "cover": "/media/projects/safer-driver/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/safer-driver/desktop-home.jpg",
+      "/media/projects/safer-driver/desktop-page-1.jpg",
+      "/media/projects/safer-driver/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/safer-driver/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/safer-driver/desktop-full.jpg",
+      "/media/projects/safer-driver/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

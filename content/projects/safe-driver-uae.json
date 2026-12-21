@@ -1,0 +1,46 @@
+{
+  "slug": "safe-driver-uae",
+  "name": "Safe Driver UAE",
+  "url": "https://safedriveruae.com/",
+  "industry": "Chauffeur services",
+  "region": null,
+  "type": "Booking experience",
+  "order": 5,
+  "featured": false,
+  "accent": "#2BB673",
+  "categories": [
+    "Product Design",
+    "Mobile Applications",
+    "Motion Graphics"
+  ],
+  "role": "Product designer & motion designer",
+  "services": [
+    "Booking flow",
+    "Mobile interfaces",
+    "Animated ads"
+  ],
+  "summary": "Mobile booking experience and animated promotional ads for a UAE chauffeur service.",
+  "contribution": [
+    "Designed the mobile-first booking flow.",
+    "Produced short 3D and 2D animated ads ending on price and contact CTAs."
+  ],
+  "year": null,
+  "cover": "/media/projects/safe-driver-uae/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/safe-driver-uae/desktop-home.jpg",
+      "/media/projects/safe-driver-uae/desktop-page-1.jpg",
+      "/media/projects/safe-driver-uae/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/safe-driver-uae/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/safe-driver-uae/desktop-full.jpg",
+      "/media/projects/safe-driver-uae/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

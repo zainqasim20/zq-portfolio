@@ -1,0 +1,45 @@
+{
+  "slug": "apex-skyline",
+  "name": "Apex Skyline",
+  "url": "https://apexskyline.ae/",
+  "industry": "Construction & services",
+  "region": "UAE",
+  "type": "Corporate website",
+  "order": 11,
+  "featured": false,
+  "accent": "#4A90C2",
+  "categories": [
+    "Websites",
+    "UI/UX Design"
+  ],
+  "role": "Website designer",
+  "services": [
+    "Page architecture",
+    "Credibility-led layouts",
+    "Enquiry flows"
+  ],
+  "summary": "Page architecture built on credibility signals and enquiry flows for a UAE construction and services company.",
+  "contribution": [
+    "Planned page architecture around credibility signals.",
+    "Designed enquiry flows and scalable service-page templates."
+  ],
+  "year": null,
+  "cover": "/media/projects/apex-skyline/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/apex-skyline/desktop-home.jpg",
+      "/media/projects/apex-skyline/desktop-page-1.jpg",
+      "/media/projects/apex-skyline/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/apex-skyline/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/apex-skyline/desktop-full.jpg",
+      "/media/projects/apex-skyline/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

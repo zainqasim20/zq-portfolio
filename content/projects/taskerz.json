@@ -1,0 +1,49 @@
+{
+  "slug": "taskerz",
+  "name": "Taskerz",
+  "url": "https://taskerz.com/",
+  "industry": "Service marketplace",
+  "region": null,
+  "type": "Two-sided marketplace",
+  "order": 3,
+  "featured": true,
+  "accent": "#3E7BFA",
+  "categories": [
+    "Product Design",
+    "UI/UX Design",
+    "Motion Graphics",
+    "3D Animation"
+  ],
+  "role": "Product designer & motion designer",
+  "services": [
+    "Information architecture",
+    "Search-to-booking flow",
+    "3D video ads",
+    "2D video ads"
+  ],
+  "summary": "Information architecture and the search-to-booking journey for a two-sided service marketplace, plus the 3D and 2D video ad campaigns that promote it.",
+  "contribution": [
+    "Structured the marketplace's information architecture.",
+    "Designed the search-to-booking flow.",
+    "Produced 3D concept animations and 2D video ads in 9:16."
+  ],
+  "year": null,
+  "cover": "/media/projects/taskerz/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/taskerz/desktop-home.jpg",
+      "/media/projects/taskerz/desktop-page-1.jpg",
+      "/media/projects/taskerz/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/taskerz/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/taskerz/desktop-full.jpg",
+      "/media/projects/taskerz/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

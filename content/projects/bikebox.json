@@ -1,0 +1,44 @@
+{
+  "slug": "bikebox",
+  "name": "BikeBox",
+  "url": "https://bikeboxmt.com/",
+  "industry": "Riding gear e-commerce",
+  "region": null,
+  "type": "E-commerce",
+  "order": 10,
+  "featured": false,
+  "accent": "#F5B700",
+  "categories": [
+    "E-Commerce",
+    "UI/UX Design"
+  ],
+  "role": "Product designer",
+  "services": [
+    "Shopping interactions",
+    "Product discovery"
+  ],
+  "summary": "Shopping interactions and product discovery for a riding gear e-commerce store.",
+  "contribution": [
+    "Designed discovery and interaction patterns across purchase journeys.",
+    "Ran AI-assisted layout and merchandising tests."
+  ],
+  "year": null,
+  "cover": "/media/projects/bikebox/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/bikebox/desktop-home.jpg",
+      "/media/projects/bikebox/desktop-page-1.jpg",
+      "/media/projects/bikebox/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/bikebox/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/bikebox/desktop-full.jpg",
+      "/media/projects/bikebox/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "gozowo",
+  "name": "GoZowo",
+  "url": "https://gozowo.com/",
+  "industry": "Heavy-vehicle booking",
+  "region": null,
+  "type": "Booking platform",
+  "order": 8,
+  "featured": true,
+  "accent": "#F26B1D",
+  "categories": [
+    "Product Design",
+    "UI/UX Design",
+    "Mobile Applications"
+  ],
+  "role": "Product designer",
+  "services": [
+    "Requester journeys",
+    "Operator journeys",
+    "Real-time job status"
+  ],
+  "summary": "Separate journeys for people who book heavy vehicles and the field operators who run the jobs, with real-time job status.",
+  "contribution": [
+    "Designed separate requester and operator journeys.",
+    "Designed real-time job-status flows."
+  ],
+  "year": null,
+  "cover": "/media/projects/gozowo/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/gozowo/desktop-home.jpg",
+      "/media/projects/gozowo/desktop-page-1.jpg",
+      "/media/projects/gozowo/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/gozowo/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/gozowo/desktop-full.jpg",
+      "/media/projects/gozowo/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

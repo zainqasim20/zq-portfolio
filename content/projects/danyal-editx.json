@@ -1,0 +1,45 @@
+{
+  "slug": "danyal-editx",
+  "name": "Danyal Editx",
+  "url": "https://danyaleditx.vercel.app/",
+  "industry": "Video editing studio",
+  "region": null,
+  "type": "Video series",
+  "order": 7,
+  "featured": false,
+  "accent": "#8B5CF6",
+  "categories": [
+    "Motion Graphics",
+    "Video Editing"
+  ],
+  "role": "Motion designer",
+  "services": [
+    "Service-explainer series",
+    "Dark UI dashboards",
+    "Kinetic typography"
+  ],
+  "summary": "A templated service-explainer video series built on dark UI dashboards and kinetic typography.",
+  "contribution": [
+    "Designed a reusable template for a service-explainer series.",
+    "Animated dark UI dashboards and kinetic typography."
+  ],
+  "year": null,
+  "cover": "/media/projects/danyal-editx/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/danyal-editx/desktop-home.jpg",
+      "/media/projects/danyal-editx/desktop-page-1.jpg",
+      "/media/projects/danyal-editx/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/danyal-editx/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/danyal-editx/desktop-full.jpg",
+      "/media/projects/danyal-editx/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

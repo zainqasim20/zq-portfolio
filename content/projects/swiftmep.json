@@ -1,0 +1,44 @@
+{
+  "slug": "swiftmep",
+  "name": "SwiftMEP",
+  "url": "https://swiftmep.ae/",
+  "industry": "MEP services",
+  "region": "UAE",
+  "type": "Corporate website",
+  "order": 12,
+  "featured": false,
+  "accent": "#00A3E0",
+  "categories": [
+    "Websites",
+    "UI/UX Design"
+  ],
+  "role": "Website designer",
+  "services": [
+    "Service-page architecture",
+    "Enquiry flows"
+  ],
+  "summary": "Service-page architecture and enquiry flows for a UAE MEP services company.",
+  "contribution": [
+    "Designed scalable service-page templates.",
+    "Designed enquiry flows."
+  ],
+  "year": null,
+  "cover": "/media/projects/swiftmep/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/swiftmep/desktop-home.jpg",
+      "/media/projects/swiftmep/desktop-page-1.jpg",
+      "/media/projects/swiftmep/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/swiftmep/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/swiftmep/desktop-full.jpg",
+      "/media/projects/swiftmep/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

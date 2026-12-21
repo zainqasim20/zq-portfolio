@@ -1,0 +1,24 @@
+{
+  "education": [
+    {
+      "degree": "BS Information Technology",
+      "school": "University of Agriculture, Faisalabad",
+      "start": "2017-09",
+      "end": "2021-08"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Claude Code 101",
+      "issuer": "Anthropic",
+      "year": 2026,
+      "detail": "Agentic coding workflows, AI-assisted development, debugging and code review with AI."
+    },
+    {
+      "name": "Claude 101",
+      "issuer": "Anthropic",
+      "year": 2026,
+      "detail": "AI artifacts, AI projects, prompt engineering, AI-assisted content creation."
+    }
+  ]
+}

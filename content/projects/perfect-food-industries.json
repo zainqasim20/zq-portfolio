@@ -1,0 +1,51 @@
+{
+  "slug": "perfect-food-industries",
+  "name": "Perfect Food Industries",
+  "url": "https://perfectfood.com.pk/",
+  "industry": "Food manufacturing",
+  "region": "Pakistan",
+  "type": "Corporate website",
+  "order": 1,
+  "featured": true,
+  "accent": "#E2A73B",
+  "categories": [
+    "Websites",
+    "Development",
+    "UI/UX Design"
+  ],
+  "role": "Designer & developer, end to end",
+  "services": [
+    "UX design",
+    "Visual design",
+    "WordPress development",
+    "Launch",
+    "SEO",
+    "Content management"
+  ],
+  "summary": "A corporate website I designed and developed end to end, from UX and visual design to WordPress build and launch. I still manage its SEO and content.",
+  "contribution": [
+    "Planned the site structure and page hierarchy.",
+    "Designed the visual direction and page layouts.",
+    "Built and launched the site on WordPress.",
+    "Manage ongoing SEO and content updates."
+  ],
+  "year": null,
+  "cover": "/media/projects/perfect-food-industries/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/perfect-food-industries/desktop-home.jpg",
+      "/media/projects/perfect-food-industries/desktop-page-1.jpg",
+      "/media/projects/perfect-food-industries/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/perfect-food-industries/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/perfect-food-industries/desktop-full.jpg",
+      "/media/projects/perfect-food-industries/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

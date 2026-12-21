@@ -1,0 +1,38 @@
+{
+  "services": [
+    {
+      "id": "design",
+      "number": "01",
+      "title": "Product & UX Design",
+      "text": "Discovery, information architecture, user flows, wireframes and high-fidelity UI for web and mobile products, backed by a reusable design system.",
+      "items": ["End-to-end UX/UI", "Web & mobile apps", "Design systems & tokens", "Prototyping", "Usability testing"]
+    },
+    {
+      "id": "development",
+      "number": "02",
+      "title": "Website Development",
+      "text": "Websites designed in Figma and built on WordPress or React, through responsive QA, launch and on-page SEO.",
+      "items": ["WordPress", "React & Next.js", "Responsive front-end", "Website launch", "On-page SEO"]
+    },
+    {
+      "id": "ai",
+      "number": "03",
+      "title": "AI Agents & Automation",
+      "text": "Custom Claude and OpenAI agents and sub-agents that run research, design, code and content tasks in parallel, directed by voice.",
+      "items": ["Claude Code", "Multi-agent workflows", "Voice-driven workflows", "Prompt engineering", "Workflow automation"]
+    },
+    {
+      "id": "motion",
+      "number": "04",
+      "title": "Motion & Video",
+      "text": "Motion graphics, 2D and 3D animation, kinetic typography and short-form edits, mastered for social platforms.",
+      "items": ["Motion graphics", "2D & 3D animation", "Kinetic typography", "Short-form video", "Sound design"]
+    }
+  ],
+  "tools": [
+    { "group": "AI", "items": ["Claude", "Claude Code", "ChatGPT", "OpenAI", "Figma AI"] },
+    { "group": "Design", "items": ["Figma", "FigJam", "Framer", "Photoshop", "Illustrator"] },
+    { "group": "Build", "items": ["React", "Next.js", "WordPress", "HTML", "CSS", "JavaScript"] },
+    { "group": "Motion", "items": ["After Effects", "Premiere Pro", "CapCut", "VideoCraft"] }
+  ]
+}

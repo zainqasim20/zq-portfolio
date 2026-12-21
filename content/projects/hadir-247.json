@@ -1,0 +1,48 @@
+{
+  "slug": "hadir-247",
+  "name": "Hadir 247",
+  "url": "https://hadir247.com/",
+  "industry": "Government transaction services",
+  "region": "Saudi Arabia",
+  "type": "Video campaign",
+  "order": 6,
+  "featured": true,
+  "accent": "#1FA37A",
+  "categories": [
+    "Motion Graphics",
+    "3D Animation",
+    "Video Editing"
+  ],
+  "role": "Video editor & motion designer",
+  "services": [
+    "Talking-head explainers",
+    "3D icon B-roll",
+    "Keyword captions",
+    "3D brand campaign"
+  ],
+  "summary": "Talking-head explainers with 3D icon B-roll and keyword captions, plus a premium 3D brand campaign, for a Saudi transaction services brand.",
+  "contribution": [
+    "Edited talking-head explainer videos.",
+    "Animated 3D icon B-roll and keyword captions.",
+    "Produced a premium 3D brand campaign."
+  ],
+  "year": null,
+  "cover": "/media/projects/hadir-247/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/hadir-247/desktop-home.jpg",
+      "/media/projects/hadir-247/desktop-page-1.jpg",
+      "/media/projects/hadir-247/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/hadir-247/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/hadir-247/desktop-full.jpg",
+      "/media/projects/hadir-247/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

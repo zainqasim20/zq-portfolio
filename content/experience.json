@@ -1,0 +1,51 @@
+[
+  {
+    "company": "Douxl Technologies",
+    "role": "AI Product Designer",
+    "start": "2024-03",
+    "end": null,
+    "type": "Full-time",
+    "points": [
+      "Own end-to-end product design (discovery, user flows, wireframes, high-fidelity UI) for responsive web and mobile products across e-commerce, marketplace and on-demand booking, with 10+ features shipped to live users.",
+      "Built and maintain a design system (component libraries, tokens, type and colour scales) reused across 4+ products.",
+      "Simplified a multi-step booking flow from 6 screens to 3 by restructuring information hierarchy.",
+      "Produce motion graphics and animated video ads for Taskerz, Safer Driver and Safe Driver UAE: 3D concept animations, 2D paper-cut and route-map animations, and 9:16 UI walkthroughs.",
+      "Run an AI-assisted video pipeline where AI drafts layered edits and every layer is refined by hand and mastered to -14 LUFS."
+    ]
+  },
+  {
+    "company": "Independent",
+    "role": "Product Designer, Web Developer & Video Animator",
+    "start": "2024-09",
+    "end": null,
+    "type": "Freelance · Remote",
+    "points": [
+      "Designed and developed the Perfect Food Industries website end to end and manage its ongoing SEO and content.",
+      "Build and launch websites on WordPress and React, from Figma design to deployment and on-page SEO.",
+      "Build custom AI agents and sub-agents with Claude Code and OpenAI that run design, coding, video and content tasks in parallel.",
+      "Created 40+ short-form videos for client brands including Hadir 247 and Danyal Editx."
+    ]
+  },
+  {
+    "company": "NOW Software",
+    "role": "UI/UX Designer",
+    "start": "2023-03",
+    "end": "2024-02",
+    "type": "Full-time",
+    "points": [
+      "Designed the responsive, component-based web interface for NOW Mobile, a UK mobile service brand.",
+      "Built responsive web and mobile interfaces across 4 client projects and documented shared brand and design guidelines.",
+      "Refined flows, empty states and error states from usability feedback and personas."
+    ]
+  },
+  {
+    "company": "Dzine Media",
+    "role": "UI/UX Design Intern",
+    "start": "2022-09",
+    "end": "2023-02",
+    "type": "Internship",
+    "points": [
+      "Supported senior designers with wireframes, mockups and icon sets for client web and mobile projects."
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "Zain Qasim",
+  "firstName": "Zain",
+  "lastName": "Qasim",
+  "initials": "ZQ",
+  "title": "AI Product Designer & Developer",
+  "tagline": "I design digital products, build websites and create motion experiences with AI.",
+  "location": "Lahore, Pakistan",
+  "timezone": "Asia/Karachi",
+  "yearsExperience": "4+",
+  "availability": "Open to freelance projects and full-time roles",
+  "email": "zain6400qasim@gmail.com",
+  "phone": "+92 305 5286140",
+  "whatsapp": "https://wa.me/923055286140",
+  "cv": "/documents/zain-qasim-cv.pdf",
+  "portrait": null,
+  "socials": [
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/zain-qasim-9zq" },
+    { "label": "Behance", "url": "https://behance.net/zainqasim20" },
+    { "label": "WhatsApp", "url": "https://wa.me/923055286140" }
+  ],
+  "summary": "AI Product Designer and Developer with 4+ years of experience designing web and mobile products, building websites and producing motion graphics and short-form video for 8+ brands. I build custom AI agents with Claude and OpenAI and work AI-first through voice commands.",
+  "about": [
+    "I'm a product designer who also builds, animates and automates. Over the last four years I've designed web and mobile products for e-commerce, marketplace and on-demand booking brands, built and launched websites on WordPress and React, and produced motion graphics and short-form video for 8+ brands.",
+    "Today I work AI-first. I direct custom Claude and OpenAI agents by voice, running research, design, code and video tasks in parallel, then refine every layer by hand. That's how one person can take an idea from research to a shipped product and the video that launches it.",
+    "I care about clear structure, honest interfaces and motion that explains something. If it doesn't help someone understand or decide, it doesn't ship."
+  ],
+  "stats": [
+    { "value": 4, "suffix": "+", "label": "Years of experience" },
+    { "value": 8, "suffix": "+", "label": "Brands served" },
+    { "value": 40, "suffix": "+", "label": "Short-form videos" },
+    { "value": 10, "suffix": "+", "label": "Features shipped" },
+    { "value": 4, "suffix": "+", "label": "Products on one design system" },
+    { "value": 3, "prefix": "6→", "suffix": "", "label": "Booking flow screens, simplified" }
+  ]
+}

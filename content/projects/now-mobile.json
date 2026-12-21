@@ -1,0 +1,45 @@
+{
+  "slug": "now-mobile",
+  "name": "NOW Mobile",
+  "url": "https://nowmobile.co.uk/",
+  "industry": "Telecommunications",
+  "region": "United Kingdom",
+  "type": "Responsive web interface",
+  "order": 13,
+  "featured": true,
+  "accent": "#E6007E",
+  "categories": [
+    "UI/UX Design",
+    "Websites"
+  ],
+  "role": "UI/UX designer at NOW Software",
+  "services": [
+    "Responsive UI/UX",
+    "Component-based design",
+    "Cross-device consistency"
+  ],
+  "summary": "The responsive, component-based web interface for NOW Mobile, a UK mobile service brand, kept consistent across desktop, tablet and mobile.",
+  "contribution": [
+    "Designed the responsive, component-based web interface.",
+    "Kept layouts consistent across desktop, tablet and mobile."
+  ],
+  "year": null,
+  "cover": "/media/projects/now-mobile/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/now-mobile/desktop-home.jpg",
+      "/media/projects/now-mobile/desktop-page-1.jpg",
+      "/media/projects/now-mobile/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/now-mobile/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/now-mobile/desktop-full.jpg",
+      "/media/projects/now-mobile/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

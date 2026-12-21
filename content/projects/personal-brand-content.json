@@ -1,0 +1,37 @@
+{
+  "slug": "personal-brand-content",
+  "name": "Personal Brand Content",
+  "url": "https://www.tiktok.com/@mubin.faisal.ahmed",
+  "industry": "Creator content",
+  "region": "Social media",
+  "type": "Short-form video",
+  "order": 14,
+  "featured": false,
+  "accent": "#FE2C55",
+  "categories": [
+    "Video Editing"
+  ],
+  "role": "Editor & content manager",
+  "services": [
+    "Short-form editing",
+    "Hooks",
+    "Captions",
+    "Sound design",
+    "Content management"
+  ],
+  "summary": "Editing and managing short-form TikTok content for a personal-brand creator, from hook and cut to captions and sound.",
+  "contribution": [
+    "Edit short-form TikTok videos from hook and cut to captions and sound.",
+    "Manage the content schedule."
+  ],
+  "year": null,
+  "cover": null,
+  "screenshots": {
+    "desktop": [],
+    "mobile": [],
+    "full": []
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "the-florist",
+  "name": "The Florist",
+  "url": "https://theflorist.ae/",
+  "industry": "Luxury floral e-commerce",
+  "region": "UAE",
+  "type": "E-commerce",
+  "order": 2,
+  "featured": true,
+  "accent": "#C97B84",
+  "categories": [
+    "E-Commerce",
+    "Product Design",
+    "UI/UX Design"
+  ],
+  "role": "Product designer, end to end",
+  "services": [
+    "Information architecture",
+    "Product design",
+    "Subscription flows",
+    "AI-assisted product discovery"
+  ],
+  "summary": "End-to-end design for a luxury UAE flower shop, built around how people actually shop for flowers: by occasion.",
+  "contribution": [
+    "Designed an occasion-based information architecture.",
+    "Designed subscription flows.",
+    "Used AI-assisted product discovery during design."
+  ],
+  "year": null,
+  "cover": "/media/projects/the-florist/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/the-florist/desktop-home.jpg",
+      "/media/projects/the-florist/desktop-page-1.jpg",
+      "/media/projects/the-florist/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/the-florist/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/the-florist/desktop-full.jpg",
+      "/media/projects/the-florist/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

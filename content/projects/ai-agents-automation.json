@@ -1,0 +1,37 @@
+{
+  "slug": "ai-agents-automation",
+  "name": "AI Agents & Automation",
+  "url": null,
+  "industry": "AI workflows",
+  "region": "Internal",
+  "type": "AI workflow system",
+  "order": 15,
+  "featured": true,
+  "accent": "#9474FF",
+  "categories": [
+    "AI Automation"
+  ],
+  "role": "Designer & builder",
+  "services": [
+    "Claude Code workflows",
+    "OpenAI agents",
+    "Sub-agents",
+    "Multi-agent workflows",
+    "Voice-driven development"
+  ],
+  "summary": "The custom Claude and OpenAI agents and sub-agents I use to run design, code, video and content tasks in parallel, directed by voice.",
+  "contribution": [
+    "Built custom agents and sub-agents with Claude Code and OpenAI.",
+    "Run a voice-driven, AI-first workflow across design, development and video."
+  ],
+  "year": null,
+  "cover": null,
+  "screenshots": {
+    "desktop": [],
+    "mobile": [],
+    "full": []
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "korric",
+  "name": "Korric",
+  "url": "https://korric.com/",
+  "industry": "Riding gear e-commerce",
+  "region": null,
+  "type": "E-commerce",
+  "order": 9,
+  "featured": false,
+  "accent": "#E23B3B",
+  "categories": [
+    "E-Commerce",
+    "UI/UX Design"
+  ],
+  "role": "Product designer",
+  "services": [
+    "Product discovery",
+    "Purchase journeys",
+    "AI-assisted merchandising tests"
+  ],
+  "summary": "Discovery and interaction design across purchase journeys for a riding gear store, with AI-assisted layout and merchandising tests.",
+  "contribution": [
+    "Designed product discovery and purchase journeys.",
+    "Ran AI-assisted layout and merchandising tests."
+  ],
+  "year": null,
+  "cover": "/media/projects/korric/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/korric/desktop-home.jpg",
+      "/media/projects/korric/desktop-page-1.jpg",
+      "/media/projects/korric/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/korric/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/korric/desktop-full.jpg",
+      "/media/projects/korric/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}
