@@ -50,3 +50,5 @@ scripts/_*.mjs
 !/assets/recordings/.gitkeep
 /video-studio/renders/
 /video-studio/node_modules/
+
+!.env.example

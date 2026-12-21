@@ -1,0 +1,23 @@
+{
+  "name": "Apex Skyline",
+  "type": "Corporate website",
+  "region": "UAE",
+  "host": "apexskyline.ae",
+  "accent": "#4A90C2",
+  "role": "Website designer",
+  "services": [
+    "Page architecture",
+    "Credibility-led layouts"
+  ],
+  "desktopFull": "projects/apex-skyline/desktop-full.jpg",
+  "desktopHome": "projects/apex-skyline/desktop-home.jpg",
+  "desktopFullRatio": 4.550925925925926,
+  "desktopPages": [
+    "projects/apex-skyline/desktop-page-1.jpg",
+    "projects/apex-skyline/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/apex-skyline/mobile-full.jpg",
+  "mobileFullRatio": 17.94871794871795,
+  "mobileHome": "projects/apex-skyline/mobile-home.jpg",
+  "audio": true
+}

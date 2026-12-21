@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zain Qasim — Portfolio
 
-## Getting Started
+Personal portfolio of Zain Qasim, AI Product Designer & Developer.
+Next.js 16 · React 19 · TypeScript · Tailwind 4 · three.js / React Three Fiber · GSAP + Lenis · Remotion video studio.
 
-First, run the development server:
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (also type-checks)
+npm start          # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Video studio (separate install):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd video-studio
+npm install
+npm run studio                       # visual editor
+node scripts/render.mjs the-florist  # render MP4s
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Folder map
 
-## Learn More
+| Path | What |
+|---|---|
+| `content/` | All site content as JSON: profile, experience, education, capabilities, `projects/`, `videos/` |
+| `src/app/` | Routes: `/`, `/work`, `/work/[slug]`, `/motion`, `/ai-lab`, `/about`, `/contact`, `/api/contact` |
+| `src/components/` | UI: `three/` (3D ZQ scene), `home/`, `work/`, `media/`, `ai/`, `motion/`, `layout/` |
+| `public/media/` | Web-ready screenshots and videos |
+| `assets/` | Working files: `incoming/` (drop new files here), `originals/`, `screenshots/` (+ brand metadata) |
+| `scripts/` | `capture-website`, `import-assets`, `validate-content`, `qa-screens`, `seed-projects` |
+| `video-studio/` | Remotion project: templates, configurations, renders |
+| `docs/` | Project memory: context, design system, animation rules, workflows, deployment |
 
-To learn more about Next.js, take a look at the following resources:
+Start with [`CLAUDE.md`](CLAUDE.md) and [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy `.env.example` to `.env.local`. Every variable is optional for local work.

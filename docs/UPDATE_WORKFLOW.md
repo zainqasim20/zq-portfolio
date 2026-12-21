@@ -1,0 +1,53 @@
+# Update workflow
+
+How to handle Zain's everyday requests. Always: read the docs → make the
+smallest change → build → look at screenshots → update docs + CHANGELOG →
+commit. Publish only when Zain says so.
+
+## "Add this new website to my portfolio" (+ URL)
+
+1. Ask (or find in the CV) what Zain actually did on it. Don't assume he built
+   everything visible on the site.
+2. Create `content/projects/<slug>.json` (copy an existing one; fields are
+   described in `PROJECT_DATABASE.md`). Set `status: "draft-needs-review"`
+   until Zain confirms the wording.
+3. `node scripts/capture-website.mjs <slug>` → screenshots + brand colours.
+4. Set `accent` from `assets/screenshots/<slug>/meta.json` colours (pick the
+   real brand colour, not WhatsApp green or link pink).
+5. `cd video-studio && node scripts/render.mjs <slug>` → 16:9 + 9:16 showcase
+   videos, poster, preview; registered automatically.
+6. `npm run build`, QA screenshots of `/work` and `/work/<slug>`.
+
+## "Add these new videos"
+
+1. Zain drops files into `assets/incoming/` (any folder structure).
+2. `node scripts/import-assets.mjs` → copies originals to `assets/originals/`,
+   makes web MP4 + preview + poster in `public/media/videos/<brand>/`, writes
+   draft entries to `content/videos/` with `"needsReview": true` and a guessed
+   brand/category. Duplicates are skipped by content hash.
+3. Fix titles/brand/category in the generated JSON, remove `needsReview`.
+4. Client work is `"kind": "original"`. Studio-made is `"portfolio-showcase"`.
+
+## "Create a cinematic video / 3D phone presentation / 30-second reel for X"
+
+See `VIDEO_PRODUCTION.md`. Reuse templates in `video-studio/src/compositions`.
+For a reel: `node scripts/render.mjs <slug> --formats 9x16`.
+
+## "Update my CV" / "Add my latest experience"
+
+- Replace `public/documents/zain-qasim-cv.pdf` (keep the filename) and put the
+  original in `assets/documents/`.
+- Update `content/experience.json`, `content/profile.json` (stats only with
+  evidence), `content/education.json`.
+
+## "Replace this project thumbnail"
+
+Put the image in `public/media/projects/<slug>/` and set `cover` in the project JSON.
+
+## "Keep the existing design exactly the same"
+
+Only touch `/content` and `/public/media`. No component or CSS edits.
+
+## "Improve my website performance"
+
+Measure first (Lighthouse / `scripts/qa-screens.mjs`), change one thing, re-measure.

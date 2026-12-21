@@ -84,7 +84,12 @@ async function brandInfo(page) {
     });
     const links = [...document.querySelectorAll("header a[href], nav a[href]")]
       .map((a) => a.href)
-      .filter((h) => h.startsWith(location.origin) && !h.includes("#") && h.replace(/\/$/, "") !== location.origin && !/cart|checkout|account|login|my-account|wp-admin/i.test(h));
+      .filter((h) => h.startsWith(location.origin) && !h.includes("#") && h.replace(/\/$/, "") !== location.origin && !/cart|checkout|account|login|register|my-account|wp-admin|search|wishlist|compare|track|privacy|terms|policy|faq|career|blog|news|tel:|mailto:/i.test(h))
+      // Prefer pages that show the product: shop, services, products, booking.
+      .sort((a, b) => {
+        const score = (u) => (/shop|product|collection|categor|service|occasion|book|fleet|plan|bundle|sim|solution|project/i.test(u) ? 0 : /about|contact/i.test(u) ? 2 : 1);
+        return score(a) - score(b);
+      });
     return {
       title: document.title,
       description: meta("description") || meta("og:description"),
