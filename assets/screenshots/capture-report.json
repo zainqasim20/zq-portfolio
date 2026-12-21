@@ -1,15 +1,191 @@
 [
   {
-    "slug": "zq-portfolio",
+    "slug": "apex-skyline",
     "ok": true,
-    "seconds": 81,
+    "seconds": 112,
     "colors": [
-      "#8299ff"
+      "#cc3366",
+      "#448fc6",
+      "#006dbd",
+      "#3281bb",
+      "#006bb9",
+      "#005da2"
+    ],
+    "fonts": [
+      "Quicksand",
+      "Albert Sans",
+      "Outfit"
+    ]
+  },
+  {
+    "slug": "bikebox",
+    "ok": true,
+    "seconds": 73,
+    "colors": [
+      "#cc3366",
+      "#ec0000",
+      "#61ce70"
+    ],
+    "fonts": [
+      "Poppins"
+    ]
+  },
+  {
+    "slug": "danyal-editx",
+    "ok": true,
+    "seconds": 27,
+    "colors": [
+      "#e63027",
+      "#128a46"
     ],
     "fonts": [
       "Manrope",
-      "JetBrains Mono",
-      "Bricolage Grotesque"
+      "Anton"
+    ]
+  },
+  {
+    "slug": "gozowo",
+    "ok": true,
+    "seconds": 91,
+    "colors": [
+      "#001871",
+      "#0000ee"
+    ],
+    "fonts": [
+      "-apple-system",
+      "Euclid Circular A"
+    ]
+  },
+  {
+    "slug": "hadir-247",
+    "ok": true,
+    "seconds": 52,
+    "colors": [
+      "#09533f",
+      "#043d2f",
+      "#0d6f55",
+      "#b6ddce",
+      "#7c6329",
+      "#d9c187"
+    ],
+    "fonts": [
+      "IBM Plex Sans Arabic"
+    ]
+  },
+  {
+    "slug": "korric",
+    "ok": true,
+    "seconds": 90,
+    "colors": [
+      "#cc3366",
+      "#871719"
+    ],
+    "fonts": [
+      "FuturaPT Book",
+      "Futura PT Bold",
+      "Futura PT Demi"
+    ]
+  },
+  {
+    "slug": "momentum-logistics",
+    "ok": true,
+    "seconds": 129,
+    "colors": [],
+    "fonts": [
+      "Inter",
+      "Sora"
+    ]
+  },
+  {
+    "slug": "perfect-food-industries",
+    "ok": true,
+    "seconds": 34,
+    "colors": [
+      "#b91c1c",
+      "#c71f1f",
+      "#25d366"
+    ],
+    "fonts": [
+      "DM Sans",
+      "DM Serif Display"
+    ]
+  },
+  {
+    "slug": "safe-driver-uae",
+    "ok": true,
+    "seconds": 45,
+    "colors": [
+      "#ffc11c",
+      "#00a310",
+      "#6ec1e4"
+    ],
+    "fonts": [
+      "Roboto",
+      "-apple-system",
+      "Inter"
+    ]
+  },
+  {
+    "slug": "safer-driver",
+    "ok": true,
+    "seconds": 77,
+    "colors": [
+      "#00ba61",
+      "#61ce70",
+      "#bdf0d3",
+      "#25d366",
+      "#2ecc71"
+    ],
+    "fonts": [
+      "Stack Sans Medium",
+      "Stack Sans Light",
+      "-apple-system"
+    ]
+  },
+  {
+    "slug": "swiftmep",
+    "ok": true,
+    "seconds": 57,
+    "colors": [
+      "#000b47",
+      "#cc3366",
+      "#ff5e13",
+      "#fb7500",
+      "#f06022",
+      "#25d366"
+    ],
+    "fonts": [
+      "Montserrat",
+      "Manjari"
+    ]
+  },
+  {
+    "slug": "taskerz",
+    "ok": true,
+    "seconds": 59,
+    "colors": [
+      "#006b00",
+      "#008000",
+      "#ff681e",
+      "#ff5f00"
+    ],
+    "fonts": [
+      "Outfit"
+    ]
+  },
+  {
+    "slug": "the-florist",
+    "ok": true,
+    "seconds": 99,
+    "colors": [
+      "#93712a",
+      "#c99e43",
+      "#8f6a22",
+      "#6f5018"
+    ],
+    "fonts": [
+      "Jost",
+      "Playfair Display"
     ]
   }
 ]

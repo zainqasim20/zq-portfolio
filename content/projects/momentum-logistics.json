@@ -43,7 +43,24 @@
       "/media/projects/momentum-logistics/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/momentum-logistics/momentum-logistics-showcase-16x9.mp4",
+      "poster": "/media/videos/momentum-logistics/momentum-logistics-showcase-16x9.jpg",
+      "preview": "/media/videos/momentum-logistics/momentum-logistics-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "Momentum Logistics — website showcase",
+      "kind": "portfolio-showcase"
+    },
+    {
+      "src": "/media/videos/momentum-logistics/momentum-logistics-showcase-9x16.mp4",
+      "poster": "/media/videos/momentum-logistics/momentum-logistics-showcase-9x16.jpg",
+      "preview": "/media/videos/momentum-logistics/momentum-logistics-showcase-9x16-preview.mp4",
+      "aspect": "9:16",
+      "title": "Momentum Logistics — website showcase (vertical)",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
   "status": "draft-needs-review"
 }
