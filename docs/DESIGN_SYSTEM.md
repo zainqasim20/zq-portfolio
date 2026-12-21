@@ -15,7 +15,7 @@ hex values in components except a project's own brand `accent`.
 | `--line` / `--line-strong` | `#24272E` / `#353943` | Hairlines, borders |
 | `--fg` | `#F5F5F3` | Primary text (warm white) |
 | `--fg-2` | `#A3A7AF` | Secondary text (lifted from #999DA5 for contrast) |
-| `--fg-3` | `#6B707A` | Labels, meta (large/label use only) |
+| `--fg-3` | `#858A93` | Labels, meta (5:1 contrast, AA) |
 | `--blue` / `--blue-hi` | `#456BFF` / `#6F8CFF` | The accent. One hero accent per view. |
 | `--violet` | `#9474FF` | AI / human-review moments only |
 

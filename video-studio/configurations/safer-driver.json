@@ -1,0 +1,24 @@
+{
+  "name": "Safer Driver",
+  "type": "Booking experience",
+  "region": "Dubai, UAE",
+  "host": "saferdriverdubai.ae",
+  "accent": "#00BA61",
+  "role": "Product designer & motion designer",
+  "services": [
+    "Mobile-first booking flow",
+    "Accessible interactions"
+  ],
+  "desktopFull": "projects/safer-driver/desktop-full.jpg",
+  "desktopHome": "projects/safer-driver/desktop-home.jpg",
+  "desktopFullRatio": 5.670833333333333,
+  "desktopPages": [
+    "projects/safer-driver/desktop-page-1.jpg",
+    "projects/safer-driver/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/safer-driver/mobile-full.jpg",
+  "mobileFullRatio": 17.94871794871795,
+  "mobileHome": "projects/safer-driver/mobile-home.jpg",
+  "mobileCaption": "Designed for the phone first",
+  "audio": true
+}

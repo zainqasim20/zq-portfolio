@@ -26,17 +26,43 @@ export default function SceneLayer() {
   const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    if (!hasWebGL()) {
+    // Phones, tablets and low-memory devices get the animated SVG monogram
+    // instead: the 3D is a desktop enhancement, not a requirement.
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const capable =
+      window.innerWidth >= 900 &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      (nav.deviceMemory ?? 8) >= 4 &&
+      (navigator.hardwareConcurrency ?? 8) >= 4;
+    if (!capable || !hasWebGL()) {
       document.documentElement.dataset.webgl = "off";
       return;
     }
-    const start = () => setLoad(true);
+    // Start after the page has settled, or sooner on the first interaction.
+    let done = false;
+    const start = () => {
+      if (done) return;
+      done = true;
+      setLoad(true);
+    };
     const w = window as Window & typeof globalThis;
     const idle = typeof w.requestIdleCallback === "function";
-    const id = idle ? w.requestIdleCallback(start, { timeout: 1200 }) : w.setTimeout(start, 400);
+    let id = 0;
+    const schedule = () => {
+      // Fallback for visitors who just watch: load after the page has been quiet a while.
+      id = w.setTimeout(() => (idle ? w.requestIdleCallback(start, { timeout: 2000 }) : start()), 6000);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    window.addEventListener("pointermove", start, { once: true, passive: true });
+    window.addEventListener("wheel", start, { once: true, passive: true });
+    window.addEventListener("keydown", start, { once: true });
     return () => {
-      if (idle) w.cancelIdleCallback(id);
-      else w.clearTimeout(id);
+      w.clearTimeout(id);
+      window.removeEventListener("load", schedule);
+      window.removeEventListener("pointermove", start);
+      window.removeEventListener("wheel", start);
+      window.removeEventListener("keydown", start);
     };
   }, []);
 

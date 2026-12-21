@@ -74,7 +74,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   return (
     <article className="page-enter" style={{ ["--accent" as string]: p.accent }}>
       {/* Cover */}
-      <header className="relative overflow-hidden pt-[calc(var(--header-h)+10vh)]">
+      <header className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+10vh)]">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 60% at 80% 0%, ${p.accent}30, transparent 70%)` }} />
         <div className="wrap relative">
           <Link href="/work" className="t-label link-u text-fg-3 hover:text-fg" data-reveal>

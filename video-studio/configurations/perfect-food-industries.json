@@ -1,0 +1,24 @@
+{
+  "name": "Perfect Food Industries",
+  "type": "Corporate website",
+  "region": "Pakistan",
+  "host": "perfectfood.com.pk",
+  "accent": "#C8262B",
+  "role": "Designer & developer, end to end",
+  "services": [
+    "UX design",
+    "Visual design"
+  ],
+  "desktopFull": "projects/perfect-food-industries/desktop-full.jpg",
+  "desktopHome": "projects/perfect-food-industries/desktop-home.jpg",
+  "desktopFullRatio": 5.059722222222222,
+  "desktopPages": [
+    "projects/perfect-food-industries/desktop-page-1.jpg",
+    "projects/perfect-food-industries/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/perfect-food-industries/mobile-full.jpg",
+  "mobileFullRatio": 17.49230769230769,
+  "mobileHome": "projects/perfect-food-industries/mobile-home.jpg",
+  "mobileCaption": "Responsive on every screen",
+  "audio": true
+}

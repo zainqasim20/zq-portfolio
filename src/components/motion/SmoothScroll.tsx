@@ -2,11 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import type Lenis from "lenis";
 
 declare global {
   interface Window {
@@ -16,8 +12,7 @@ declare global {
 
 /**
  * Lenis smoothing for mouse wheels only. Touch devices and reduced-motion
- * users keep fully native scrolling. Lenis is driven by GSAP's ticker so
- * ScrollTrigger and the 3D scene read one consistent scroll position.
+ * users keep fully native scrolling, and never download Lenis at all.
  */
 export default function SmoothScroll() {
   const pathname = usePathname();
@@ -25,24 +20,26 @@ export default function SmoothScroll() {
   useEffect(() => {
     document.documentElement.classList.add("js");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (reduced || coarse) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduced || !fine) return;
 
-    const lenis = new Lenis({
-      lerp: 0.12, // quick to settle: smooth without feeling delayed
-      wheelMultiplier: 1,
-      smoothWheel: true,
-      syncTouch: false,
+    let lenis: Lenis | undefined;
+    let raf = 0;
+    let cancelled = false;
+    import("lenis").then(({ default: L }) => {
+      if (cancelled) return;
+      lenis = new L({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+      window.__lenis = lenis;
+      const loop = (t: number) => {
+        lenis!.raf(t);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
     });
-    window.__lenis = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      lenis?.destroy();
       window.__lenis = undefined;
     };
   }, []);
@@ -53,7 +50,6 @@ export default function SmoothScroll() {
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (nav?.type === "back_forward") return;
     window.__lenis?.scrollTo(0, { immediate: true });
-    requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [pathname]);
 
   return null;

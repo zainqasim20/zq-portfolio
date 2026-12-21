@@ -13,7 +13,7 @@
   --line-strong: #353943;
   --fg: #f5f5f3;
   --fg-2: #a3a7af; /* lifted from #999DA5 for 7:1 on --bg */
-  --fg-3: #6b707a;
+  --fg-3: #858a93; /* 5:1 on --bg, passes AA for small labels */
   --blue: #456bff;
   --blue-hi: #6f8cff;
   --violet: #9474ff;
@@ -317,9 +317,53 @@ html:not(.js) .clip-reveal {
 }
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
   }
+}
+
+/* Above-the-fold entrances: pure CSS, start on first paint (no JS wait). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+@keyframes mask-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+.hero-load [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+.hero-load .mask-line > span {
+  transform: none;
+  transition: none;
+  animation: mask-up 0.85s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 0.6ms);
+}
+
+/* Monogram stroke draw (SVG fallback for the 3D sculpture) */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mono-draw circle,
+.mono-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s var(--ease-out) forwards;
+}
+.mono-draw path:nth-of-type(1) {
+  animation-delay: 0.35s;
+}
+.mono-draw path:nth-of-type(2) {
+  animation-delay: 0.75s;
 }
 
 }

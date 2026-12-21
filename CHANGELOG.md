@@ -18,3 +18,16 @@
 - Media importer, content validator, QA screenshot script.
 - Project documentation in `docs/`.
 - Performance: 3D measured at 48–61 fps on Intel UHD 620; renders only when visible.
+
+## 2026-12-21 — Performance and accessibility pass
+
+- Removed GSAP (unused weight); Lenis now loads only on mouse-wheel devices.
+- 3D sculpture loads on first interaction (or after 6 s) and only on capable
+  desktops; phones get an animated drawn-on SVG monogram.
+- Hero headlines animate with pure CSS from first paint (no JS wait).
+- Label colour lifted to #858A93 for AA contrast.
+- Lighthouse (local production build, Lighthouse 12):
+  desktop home 84 / work 94; mobile home 74 / work 80;
+  accessibility 100, best practices 100, SEO 100 on all tested pages; CLS 0.
+  Mobile performance is still below the 90 target (React hydration under the
+  4× CPU throttle is the main cost).

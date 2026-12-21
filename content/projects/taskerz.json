@@ -51,6 +51,14 @@
       "aspect": "16:9",
       "title": "Taskerz — website showcase",
       "kind": "portfolio-showcase"
+    },
+    {
+      "src": "/media/videos/taskerz/taskerz-showcase-9x16.mp4",
+      "poster": "/media/videos/taskerz/taskerz-showcase-9x16.jpg",
+      "preview": "/media/videos/taskerz/taskerz-showcase-9x16-preview.mp4",
+      "aspect": "9:16",
+      "title": "Taskerz — website showcase (vertical)",
+      "kind": "portfolio-showcase"
     }
   ],
   "outcomes": [],

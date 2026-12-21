@@ -24,9 +24,9 @@ export default function Monogram({
       aria-label={title}
       className={className}
     >
-      <circle cx="47" cy="47" r="36" stroke="currentColor" strokeWidth="8" />
-      <path d="M31 33H63L31 61H63" stroke="currentColor" strokeWidth="8" strokeLinejoin="miter" strokeLinecap="square" />
-      <path d="M63 61L84 82" stroke={accent ? "var(--blue)" : "currentColor"} strokeWidth="8" strokeLinecap="square" />
+      <circle cx="47" cy="47" r="36" stroke="currentColor" strokeWidth="8" pathLength={1} transform="rotate(-90 47 47)" />
+      <path d="M31 33H63L31 61H63" stroke="currentColor" strokeWidth="8" strokeLinejoin="miter" strokeLinecap="square" pathLength={1} />
+      <path d="M63 61L84 82" stroke={accent ? "var(--blue)" : "currentColor"} strokeWidth="8" strokeLinecap="square" pathLength={1} />
     </svg>
   );
 }

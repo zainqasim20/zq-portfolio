@@ -8,15 +8,15 @@ export default function Hero({ p, hasShowreel }: { p: Profile; hasShowreel: bool
     <section
       data-scene="0"
       data-scene-side="1"
-      className="relative flex min-h-[100svh] flex-col justify-between pt-[calc(var(--header-h)+2rem)] pb-8"
+      className="hero-load relative flex min-h-[100svh] flex-col justify-between pt-[calc(var(--header-h)+2rem)] pb-8"
       aria-labelledby="hero-title"
     >
       {/* Static monogram: shown until WebGL is ready, and kept if it never is. */}
       <div
         aria-hidden
-        className="hero-fallback pointer-events-none absolute right-[4vw] top-1/2 hidden w-[34vw] max-w-[520px] -translate-y-1/2 text-fg/90 transition-opacity duration-1000 md:block"
+        className="hero-fallback pointer-events-none absolute right-[5vw] top-[16%] w-[42vw] max-w-[520px] text-fg/85 transition-opacity duration-1000 md:top-1/2 md:w-[34vw] md:-translate-y-1/2"
       >
-        <Monogram size={520} className="h-auto w-full" title="" />
+        <Monogram size={520} className="mono-draw h-auto w-full" title="" />
       </div>
 
       <div className="wrap relative">
