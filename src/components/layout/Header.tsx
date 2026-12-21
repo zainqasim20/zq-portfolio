@@ -59,9 +59,9 @@ export default function Header({ cv }: { cv: string }) {
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
             <Image quality={90}
-              src="/brand/zq-3d-icon.png"
+              src="/brand/zq-icon-3d.png"
               alt=""
-              width={315}
+              width={334}
               height={160}
               priority
               className="h-[30px] w-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"

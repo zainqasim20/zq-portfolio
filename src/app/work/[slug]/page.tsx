@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SplitLines from "@/components/motion/SplitLines";
@@ -58,6 +57,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const desk = p.screenshots.desktop;
   const mob = p.screenshots.mobile;
   const full = p.screenshots.full.find((f) => f.includes("desktop-full"));
+  const mobFull = p.screenshots.full.find((f) => f.includes("mobile-full"));
   const host = p.url ? new URL(p.url).hostname.replace(/^www\./, "") : null;
 
   const ld = {
@@ -113,16 +113,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
 
         <div className="wrap relative mt-10">
-          <div className="clip-reveal relative rounded-[16px] p-[4%]" style={{ background: `linear-gradient(160deg, ${p.accent}2e, #0f0f0f 55%)` }}>
+          <div className="clip-reveal relative rounded-[20px] border border-line p-[4%]" style={{ background: `linear-gradient(160deg, ${p.accent}38, #0f0f0f 60%)` }}>
             {desk[0] ? (
-              <div className="relative">
-                <BrowserFrame src={desk[0]} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="92vw" />
-                {mob[0] && <PhoneFrame src={mob[0]} alt={`${p.name} homepage on mobile`} className="absolute -bottom-[6%] right-[3%] w-[20%]" sizes="20vw" />}
+              <div className="flex items-end gap-[3.5%]">
+                <div className="min-w-0 flex-1">
+                  <BrowserFrame src={desk[0]} full={full} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="72vw" />
+                </div>
+                {mob[0] && <PhoneFrame src={mob[0]} full={mobFull} alt={`${p.name} homepage on mobile`} className="w-[22%] shrink-0" sizes="22vw" />}
               </div>
             ) : (
               <BrandPlate name={p.name} accent={p.accent} label={p.type} />
             )}
           </div>
+          {desk[0] && <p className="t-label mt-3 text-fg-3">Real screenshots of the live site. Scroll inside the screens to explore.</p>}
         </div>
       </header>
 
@@ -173,37 +176,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </Row>
         )}
 
-        {full && (
-          <Row label="Website walkthrough">
-            <div className="relative mx-auto max-w-[1000px]">
-              <div className="overflow-hidden rounded-[10px] border border-white/10 bg-[#0f0f0f]">
-                <div className="flex h-7 items-center gap-1.5 border-b border-white/[0.06] bg-[#181818] px-3">
-                  <span className="h-2 w-2 rounded-full bg-white/15" />
-                  <span className="h-2 w-2 rounded-full bg-white/15" />
-                  <span className="h-2 w-2 rounded-full bg-white/15" />
-                </div>
-                <div className="walk relative aspect-[16/10] overflow-hidden" tabIndex={0} aria-label={`Full ${p.name} homepage. Scroll inside to explore.`} data-lenis-prevent>
-                  <Image quality={90} src={full} alt={`Full-length ${p.name} homepage`} width={1440} height={9000} sizes="(min-width:1024px) 1000px, 92vw" className="walk-img h-auto w-full" />
-                </div>
-              </div>
-              <p className="t-label mt-3 text-fg-3">Scroll inside the frame to explore the full page.</p>
-            </div>
-            <style>{`.walk{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}`}</style>
-          </Row>
-        )}
-
         {mob.length > 0 && (
           <Row label="Mobile experience">
-            <div className="flex flex-wrap items-start gap-6">
-              {mob.map((s) => (
-                <PhoneFrame key={s} src={s} alt={`${p.name} on mobile`} className="w-[46%] max-w-[260px]" sizes="260px" />
-              ))}
-              {p.screenshots.full.find((f) => f.includes("mobile-full")) && (
-                <div className="walk relative h-[540px] w-[46%] max-w-[260px] overflow-y-auto rounded-[2.1rem] border border-white/12 bg-[#0b0b0b] p-[6px]" tabIndex={0} aria-label="Full mobile page. Scroll inside to explore." data-lenis-prevent>
-                  <Image quality={90} src={p.screenshots.full.find((f) => f.includes("mobile-full"))!} alt={`Full-length ${p.name} mobile page`} width={390} height={7000} sizes="260px" className="h-auto w-full rounded-[1.75rem]" />
-                </div>
-              )}
+            <div className="grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:gap-10">
+              <PhoneFrame src={mob[0]} alt={`${p.name} on a phone, first screen`} className="sm:w-[240px]" sizes="240px" />
+              {mobFull && <PhoneFrame src={mob[0]} full={mobFull} alt={`${p.name} full mobile page`} className="sm:w-[240px]" sizes="240px" />}
             </div>
+            {mobFull && <p className="t-label mt-6 text-fg-3">Right: scroll inside the phone to see the whole mobile page.</p>}
           </Row>
         )}
 

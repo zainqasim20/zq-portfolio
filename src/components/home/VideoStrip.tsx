@@ -11,8 +11,16 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
   const land = videos.filter((v) => v.aspect === "16:9" && v.preview);
   const vert = videos.filter((v) => v.aspect === "9:16" && v.preview);
   const main = videos.find((v) => v.id === "showreel") ?? land[0];
-  const sides = [...vert.slice(0, 2), ...land.filter((v) => v !== main)].slice(0, 2);
   if (!main) return null;
+  // Three different brands: never two videos of the same project side by side.
+  const used = new Set([main.brand]);
+  const sides: Video[] = [];
+  for (const v of [...vert, ...land]) {
+    if (sides.length === 2) break;
+    if (v === main || used.has(v.brand)) continue;
+    used.add(v.brand);
+    sides.push(v);
+  }
 
   return (
     <section className="relative z-10 py-16 md:py-24" aria-labelledby="reel-title">
@@ -32,9 +40,9 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-12">
-          <Link href={`/motion?v=${main.id}`} className="group relative overflow-hidden rounded-[22px] md:col-span-8" data-cursor="Play">
+          <Link href={`/motion?v=${main.id}`} className="group relative overflow-hidden rounded-[22px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:scale-[1.015] md:col-span-8" data-cursor="Play">
             <div className="clip-reveal relative aspect-video bg-surface">
-              <AutoVideo src={main.preview!} poster={main.poster} label={main.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <AutoVideo src={main.preview!} poster={main.poster} label={main.title} className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]" />
             </div>
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent p-6">
               <div>
@@ -48,9 +56,9 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
           </Link>
           <div className="grid grid-cols-2 gap-4 md:col-span-4">
             {sides.map((v) => (
-              <Link key={v.id} href={`/motion?v=${v.id}`} className="group relative overflow-hidden rounded-[22px]" data-cursor="Play">
+              <Link key={v.id} href={`/motion?v=${v.id}`} className="group relative overflow-hidden rounded-[22px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-10 hover:scale-[1.04]" data-cursor="Play">
                 <div className="clip-reveal relative h-full min-h-[280px] bg-surface" style={{ ["--d" as string]: 120 }}>
-                  <AutoVideo src={v.preview!} poster={v.poster} label={v.title} className="absolute inset-0 h-full w-full object-cover" />
+                  <AutoVideo src={v.preview!} poster={v.poster} label={v.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.1]" />
                 </div>
                 <p className="absolute bottom-4 left-4 right-4 font-[family-name:var(--ff-display)] text-lg font-semibold text-white drop-shadow">{v.brand}</p>
               </Link>

@@ -87,9 +87,9 @@ export const Monogram: React.FC<{ size: number; delay?: number }> = ({ size, del
   const float = Math.sin((f - delay) / 22) * size * 0.02;
   return (
     <Img
-      src={staticFile("brand/zq-3d-hero.png")}
+      src={staticFile("brand/zq-hero-3d.png")}
       style={{
-        width: size * 1.83,
+        width: size * 1.96,
         height: size,
         objectFit: "contain",
         opacity: p,

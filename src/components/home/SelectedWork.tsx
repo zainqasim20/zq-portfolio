@@ -3,7 +3,11 @@ import SectionHead from "@/components/SectionHead";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
 import type { Project } from "@/lib/content";
 
-/** Homepage teaser: four featured projects. The full list lives on /work. */
+/**
+ * Homepage teaser: featured projects. The desktop and phone screens are
+ * real, scrollable screenshots of the live site, so visitors can explore
+ * right here; the title row opens the full case study.
+ */
 export default function SelectedWork({ projects, total }: { projects: Project[]; total: number }) {
   return (
     <section className="relative z-10 py-16 md:py-24" aria-labelledby="work-title">
@@ -19,57 +23,49 @@ export default function SelectedWork({ projects, total }: { projects: Project[];
           }
         />
 
-        <ul className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-6">
+        <ul className="mt-10 space-y-14 md:mt-14 md:space-y-20">
           {projects.map((p, i) => {
             const desk = p.screenshots.desktop[0];
             const mob = p.screenshots.mobile[0];
+            const deskFull = p.screenshots.full.find((f) => f.includes("desktop-full"));
+            const mobFull = p.screenshots.full.find((f) => f.includes("mobile-full"));
             return (
-              <li key={p.slug} className={i === 0 ? "md:col-span-2" : ""}>
-                <Link href={`/work/${p.slug}`} className="group block" data-cursor="View">
-                  <div
-                    className="clip-reveal relative overflow-hidden rounded-[24px] border border-line"
-                    style={{ background: `radial-gradient(120% 100% at 80% 0%, ${p.accent}66, transparent 60%), #111` }}
-                  >
-                    <div className={`relative ${i === 0 ? "px-[6%] pt-[5%] md:px-[12%]" : "px-[7%] pt-[7%]"}`}>
-                      <div className="relative translate-y-[4%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
-                        {desk ? (
-                          <BrowserFrame
-                            src={desk}
-                            alt={`${p.name} website, desktop homepage`}
-                            url={p.url}
-                            priority={i === 0}
-                            sizes={i === 0 ? "(min-width:768px) 80vw, 92vw" : "(min-width:768px) 44vw, 92vw"}
-                            className="rounded-b-none"
-                          />
-                        ) : (
-                          <BrandPlate name={p.name} accent={p.accent} label={p.type} />
-                        )}
-                        {mob && (
-                          <PhoneFrame
-                            src={mob}
-                            alt={`${p.name} website on a phone`}
-                            sizes={i === 0 ? "(min-width:768px) 16vw, 30vw" : "(min-width:768px) 12vw, 30vw"}
-                            className={`absolute bottom-[6%] right-[-3%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4 ${i === 0 ? "w-[30%] md:w-[17%]" : "w-[30%] md:w-[24%]"}`}
-                          />
-                        )}
-                      </div>
+              <li key={p.slug} className="group">
+                <div
+                  className="clip-reveal relative overflow-hidden rounded-[24px] border border-line p-[4%] transition-[border-color] duration-500 group-hover:border-white/15"
+                  style={{ background: `radial-gradient(100% 90% at 85% 0%, ${p.accent}5c, transparent 62%), radial-gradient(70% 70% at 0% 100%, ${p.accent}22, transparent 70%), #101010` }}
+                >
+                  <div className="flex items-end gap-[3.5%]">
+                    <div className="min-w-0 flex-1 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                      {desk ? (
+                        <BrowserFrame src={desk} full={deskFull} alt={`${p.name} website on desktop`} url={p.url} priority={i === 0} sizes="(min-width:768px) 70vw, 70vw" />
+                      ) : (
+                        <BrandPlate name={p.name} accent={p.accent} label={p.type} />
+                      )}
                     </div>
+                    {mob && (
+                      <PhoneFrame
+                        src={mob}
+                        full={mobFull}
+                        alt={`${p.name} website on a phone`}
+                        sizes="(min-width:768px) 18vw, 26vw"
+                        className="w-[22%] shrink-0 transition-transform delay-75 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3"
+                      />
+                    )}
                   </div>
-                  <div className="mt-5 flex items-start justify-between gap-6" data-reveal>
-                    <div>
-                      <h3 className="t-h2 transition-colors duration-300 group-hover:text-lime">{p.name}</h3>
-                      <p className="mt-2 text-fg-2">
-                        {p.type}
-                        {p.region ? ` · ${p.region}` : ""}
-                      </p>
-                    </div>
-                    <span
-                      className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line-strong text-lg transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
-                      aria-hidden
-                    >
-                      →
-                    </span>
+                </div>
+                <Link href={`/work/${p.slug}`} className="mt-5 flex items-start justify-between gap-6" data-reveal>
+                  <div>
+                    <h3 className="t-h2 transition-colors duration-300 hover:text-lime">{p.name}</h3>
+                    <p className="mt-2 text-fg-2">
+                      {p.type}
+                      {p.region ? ` · ${p.region}` : ""}
+                      <span className="hidden sm:inline"> · Scroll inside the screens to explore the live site</span>
+                    </p>
                   </div>
+                  <span className="btn btn-ghost shrink-0 max-sm:!px-4">
+                    <span className="max-sm:hidden">Case study</span> <span aria-hidden>→</span>
+                  </span>
                 </Link>
               </li>
             );

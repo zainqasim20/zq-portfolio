@@ -28,16 +28,31 @@ its card glow and case-study cover — that is where extra colour comes from.
 - Loaded with `next/font/google`; CSS variables `--ff-display`, `--ff-body`.
 - Video studio uses the same two fonts (`video-studio/src/theme.ts`).
 
-## Logo (approved v3)
+## Logo (v4 — Zain: "no cuts, no overlap, real depth")
 
-**ZQ** set in Unbounded ExtraBold: **Z** warm white, **Q** lime.
-- Outlines: `src/components/brand/zq-paths.ts` (single source).
+**ZQ** from Unbounded ExtraBold: **Z** warm white, **Q** lime, with a clear gap.
+- The font's raw outlines overlap themselves (that caused visible "cuts" in 3D).
+  `scripts/blender/clean-outlines.mjs` merges them into clean solid shapes →
+  `scripts/blender/zq-clean.svg` and `src/components/brand/zq-paths.ts`.
 - Flat SVG: `Monogram.tsx` (favicon `src/app/icon.svg`, footer, OG image).
-- 3D: Blender render `public/brand/zq-3d-hero.png` (hero, phones, videos) and
-  `public/brand/zq-3d-icon.png` (header). Live WebGL version on desktop:
-  `three/Logo3D.tsx` (extruded from the same outlines, follows the mouse).
-- Re-render: `blender -b -P scripts/blender/render_logo.py -- scripts/blender/Unbounded-ExtraBold.ttf <out-dir> 192`, then trim into `public/brand/`
-  (white clear-coat Z, lime clear-coat Q, studio HDRI, transparent PNG).
+- 3D: Blender render `public/brand/zq-hero-3d.png` (hero on all devices, videos)
+  and `public/brand/zq-icon-3d.png` (header). Deep extrude (~26% of height),
+  round bevels, clear-coat materials, studio light. On desktop the hero image
+  tilts in 3D with the mouse (`three/HeroLogo.tsx`).
+- Re-render: `blender -b -P scripts/blender/render_logo.py -- scripts/blender/zq-clean.svg <out-dir> 160`,
+  then trim into `public/brand/` under a NEW file name (image cache).
+
+## Cursor
+
+The normal system cursor is always visible. A small lime label ("View",
+"Play") appears beside it only over elements with `data-cursor`.
+
+## Project mockups
+
+`work/Devices.tsx`: Safari-style browser and iPhone-style phone (status bar +
+Dynamic Island above the page, so nothing on the site is covered). Both show
+the full-length screenshot and scroll INSIDE the frame. Phone screenshots are a
+true 390×844 phone screen at 3×.
 
 ## Layout
 

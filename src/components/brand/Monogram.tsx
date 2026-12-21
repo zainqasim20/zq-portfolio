@@ -29,7 +29,7 @@ export default function Monogram({
       className={className}
     >
       <path d={ZQ_Z} fill={mono ? "currentColor" : ZQ_COLORS.z} />
-      <path d={ZQ_Q} fill={mono ? "currentColor" : ZQ_COLORS.q} fillRule="evenodd" />
+      <path d={ZQ_Q} fill={mono ? "currentColor" : ZQ_COLORS.q} />
     </svg>
   );
 }
