@@ -43,7 +43,7 @@ export default function ContactForm({ email }: { email: string }) {
       if (res.ok) {
         setState({ kind: "sent" });
         form.reset();
-      } else if (res.status === 501) {
+      } else if (res.status === 501 || res.status === 404 || res.status === 405) {
         // Email service not configured yet: hand off to the visitor's mail app.
         setState({ kind: "fallback", mailto });
         window.location.href = mailto;

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -9,8 +9,10 @@ import Cursor from "@/components/motion/Cursor";
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const display = Bricolage_Grotesque({ variable: "--ff-display", subsets: ["latin"], display: "swap" });
+const sans = Manrope({ variable: "--ff-body", subsets: ["latin"], display: "swap" });
+const serif = Instrument_Serif({ variable: "--ff-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--ff-code", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION =
   "Zain Qasim is an AI Product Designer & Developer in Lahore, Pakistan. Product and UX design, websites, AI agents and motion graphics for brands worldwide.";
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090B",
+  themeColor: "#0A0A0F",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -73,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

@@ -7,10 +7,11 @@ import * as THREE from "three";
 import { sceneStore } from "./sceneStore";
 
 /* ───────────────────────── Monogram geometry ─────────────────────────
-   Same drawing as brand/Monogram.tsx (SVG units 0..100, centre 47,47). */
-const S = 0.046;
-const to3 = (x: number, y: number) => new THREE.Vector2((x - 47) * S, -(y - 47) * S);
-const STROKE = 8 * S;
+   Same drawing as brand/Monogram.tsx (SVG units 0..100, centred on 51.5,53.5). */
+const S = 0.05;
+const to3 = (x: number, y: number) => new THREE.Vector2((x - 51.5) * S, -(y - 53.5) * S);
+const STROKE = 11 * S;
+const RING = { c: to3(60, 50), r: 27 * S };
 const DEPTH = 0.34;
 
 function bar(a: THREE.Vector2, b: THREE.Vector2, ext = STROKE / 2) {
@@ -21,16 +22,16 @@ function bar(a: THREE.Vector2, b: THREE.Vector2, ext = STROKE / 2) {
 }
 
 const Z_PARTS = [
-  bar(to3(31, 33), to3(63, 33)),
-  bar(to3(63, 33), to3(31, 61), 0),
-  bar(to3(31, 61), to3(63, 61)),
+  bar(to3(12, 26), to3(44, 26)),
+  bar(to3(44, 26), to3(14, 74), STROKE * 0.15),
+  bar(to3(14, 74), to3(48, 74)),
 ];
-const TAIL = bar(to3(63, 61), to3(84, 82), 0);
+const TAIL = bar(to3(79, 69), to3(91, 81));
 
 function useRingGeometry() {
   return useMemo(() => {
-    const ro = (36 + 4) * S;
-    const ri = (36 - 4) * S;
+    const ro = RING.r + STROKE / 2;
+    const ri = RING.r - STROKE / 2;
     const shape = new THREE.Shape();
     shape.absarc(0, 0, ro, 0, Math.PI * 2, false);
     const hole = new THREE.Path();
@@ -155,7 +156,7 @@ function Sculpture({ count }: { count: number }) {
     const c = new THREE.Color();
     for (let i = 0; i < count; i++) {
       const k = rand(i * 7);
-      c.set(k > 0.86 ? "#456bff" : k > 0.78 ? "#9474ff" : i % 4 === 0 ? "#2a2e36" : "#1d2027");
+      c.set(k > 0.9 ? "#ff7a59" : k > 0.8 ? "#5b7cff" : k > 0.7 ? "#a46bff" : i % 4 === 0 ? "#2b2b36" : "#1d1d26");
       plates.current.setColorAt(i, c);
     }
     plates.current.instanceColor!.needsUpdate = true;
@@ -181,13 +182,13 @@ function Sculpture({ count }: { count: number }) {
 
     // Anchor: right of the text on desktop, centred on mobile.
     const mobile = size.width < 768;
-    const wantX = mobile ? 0 : sceneStore.side * Math.min(viewport.width * 0.22, 3.1);
+    const wantX = mobile ? 0 : sceneStore.side * Math.min(viewport.width * 0.25, 3.5);
     anchorX.current = THREE.MathUtils.damp(anchorX.current, wantX, 3, d);
     // Hero: tucked top-right so it never sits on the copy. Later states: right column.
     const hero = Math.max(0, 1 - P);
     const heroFit = mobile ? Math.min(0.78, viewport.width / 5.2) : Math.min(0.9, viewport.height / 7.6);
     const fit = THREE.MathUtils.lerp(Math.min(1.2, viewport.height / 5.6), heroFit, Math.max(hero, w(5)));
-    const yOff = mobile ? viewport.height * 0.2 : viewport.height * 0.08 * hero;
+    const yOff = mobile ? viewport.height * 0.2 : viewport.height * 0.14 * hero;
     group.current.position.set(anchorX.current + (mobile ? viewport.width * 0.22 : 0), yOff, 0);
     group.current.scale.setScalar(fit);
 
@@ -206,8 +207,8 @@ function Sculpture({ count }: { count: number }) {
     mono.current.rotation.y = -0.9 * (1 - introE) + Math.sin(now * 0.35) * 0.12 + sep * 0.6;
     mono.current.rotation.x = Math.sin(now * 0.27) * 0.06;
     mono.current.position.y = Math.sin(now * 0.6) * 0.05;
-    ring.current.position.z = -sep * 0.9;
-    zGroup.current.position.z = sep * 0.35;
+    ring.current.position.z = -0.06 - sep * 0.9;
+    zGroup.current.position.z = 0.12 + sep * 0.35;
     tail.current.position.set(TAIL.x + sep * 0.25, TAIL.y - sep * 0.25, 0.1 + sep * 0.9);
 
     // Plates.
@@ -259,23 +260,24 @@ function Sculpture({ count }: { count: number }) {
   return (
     <>
       <directionalLight ref={key} position={[3, 4, 5]} intensity={0} color="#ffffff" />
-      <pointLight position={[-4, -1, 2]} intensity={18} color="#456bff" distance={12} />
-      <pointLight position={[2, -3, -2]} intensity={10} color="#9474ff" distance={10} />
+      <pointLight position={[-4, -1, 2]} intensity={18} color="#5b7cff" distance={12} />
+      <pointLight position={[2, -3, -2]} intensity={12} color="#a46bff" distance={10} />
+      <pointLight position={[3, 2, 2]} intensity={8} color="#ff7a59" distance={9} />
       <ambientLight intensity={0.15} />
       <group ref={group}>
         <group ref={mono}>
-          <mesh ref={ring} geometry={ringGeo}>
-            <meshStandardMaterial color="#d9dce3" metalness={1} roughness={0.16} />
+          <mesh ref={ring} geometry={ringGeo} position={[RING.c.x, RING.c.y, -0.06]}>
+            <meshStandardMaterial color="#7a72ff" metalness={0.9} roughness={0.2} emissive="#3b2bbd" emissiveIntensity={0.25} />
           </mesh>
           <group ref={zGroup}>
             {Z_PARTS.map((b, i) => (
               <RoundedBox key={i} args={[b.len, STROKE, DEPTH * 0.9]} radius={0.035} smoothness={2} position={[b.x, b.y, 0]} rotation={[0, 0, b.angle]}>
-                <meshStandardMaterial color="#3a3f49" metalness={1} roughness={0.36} />
+                <meshStandardMaterial color="#f4f1ea" metalness={0.15} roughness={0.28} />
               </RoundedBox>
             ))}
           </group>
           <RoundedBox ref={tail} args={[TAIL.len, STROKE, DEPTH * 1.25]} radius={0.035} smoothness={2} position={[TAIL.x, TAIL.y, 0]} rotation={[0, 0, TAIL.angle]}>
-            <meshStandardMaterial color="#456bff" metalness={0.85} roughness={0.2} emissive="#2340c8" emissiveIntensity={0.35} />
+            <meshStandardMaterial color="#ff7a59" metalness={0.6} roughness={0.25} emissive="#ff5a2e" emissiveIntensity={0.3} />
           </RoundedBox>
         </group>
 
@@ -288,7 +290,7 @@ function Sculpture({ count }: { count: number }) {
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
           </bufferGeometry>
-          <lineBasicMaterial color="#6f8cff" transparent opacity={0} depthWrite={false} />
+          <lineBasicMaterial color="#8299ff" transparent opacity={0} depthWrite={false} />
         </lineSegments>
       </group>
     </>
@@ -340,7 +342,7 @@ export default function ZQScene({ wrap, onReady }: { wrap: React.RefObject<HTMLD
         <Lightformer form="rect" intensity={4} position={[0, 4, 3]} scale={[8, 1.2, 1]} />
         <Lightformer form="rect" intensity={2.2} position={[-5, 0, 1]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} color="#9fb4ff" />
         <Lightformer form="rect" intensity={1.6} position={[5, -1, 0]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
-        <Lightformer form="ring" intensity={2.5} position={[2, 2, -4]} scale={2.5} color="#9474ff" />
+        <Lightformer form="ring" intensity={2.5} position={[2, 2, -4]} scale={2.5} color="#a46bff" />
       </Environment>
       <Sculpture count={count} />
       <Driver wrap={wrap} />

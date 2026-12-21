@@ -1,0 +1,24 @@
+{
+  "name": "Safe Driver UAE",
+  "type": "Booking experience",
+  "region": null,
+  "host": "safedriveruae.com",
+  "accent": "#FFC11C",
+  "role": "Product designer & motion designer",
+  "services": [
+    "Booking flow",
+    "Mobile interfaces"
+  ],
+  "desktopFull": "projects/safe-driver-uae/desktop-full.jpg",
+  "desktopHome": "projects/safe-driver-uae/desktop-home.jpg",
+  "desktopFullRatio": 6.25,
+  "desktopPages": [
+    "projects/safe-driver-uae/desktop-page-1.jpg",
+    "projects/safe-driver-uae/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/safe-driver-uae/mobile-full.jpg",
+  "mobileFullRatio": 17.94871794871795,
+  "mobileHome": "projects/safe-driver-uae/mobile-home.jpg",
+  "mobileCaption": "Designed for the phone first",
+  "audio": true
+}

@@ -18,7 +18,7 @@ export default function SectionHead({
     <div className={`grid-12 items-end gap-y-6 ${className}`}>
       <div className="col-span-12 lg:col-span-8">
         <p className="t-label mb-6 flex items-center gap-3 text-fg-3" data-reveal>
-          {index && <span className="text-blue-hi">{index}</span>}
+          {index && <span className="text-coral">{index}</span>}
           <span className="h-px w-8 bg-line-strong" aria-hidden />
           {label}
         </p>

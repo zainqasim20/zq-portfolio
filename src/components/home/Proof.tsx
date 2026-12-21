@@ -4,19 +4,31 @@ import { formatMonth, type Capabilities, type Education, type Experience, type P
 
 export function Achievements({ p }: { p: Profile }) {
   return (
-    <section data-scene="4" data-scene-hide className="relative z-10 bg-bg py-[14vh]" aria-labelledby="stats-title">
+    <section data-scene="4" data-scene-hide className="paper relative z-10 rounded-t-[36px] py-[14vh]" aria-labelledby="stats-title">
       <div className="wrap">
-        <SectionHead index="06" label="By the numbers" lines={[<span key="a" id="stats-title">Four years,</span>, <span key="b" className="text-fg-2">measured honestly.</span>]} />
-        <dl className="mt-16 grid grid-cols-2 border-l border-t border-line md:grid-cols-3">
+        <div className="grid-12 items-end gap-y-6">
+          <div className="col-span-12 lg:col-span-8">
+            <p className="t-label mb-6 flex items-center gap-3 text-ink-2" data-reveal>
+              <span className="text-coral">07</span>
+              <span className="h-px w-8 bg-ink/20" aria-hidden />
+              By the numbers
+            </p>
+            <h2 className="t-h1" id="stats-title">
+              <span className="mask-line"><span>Four years,</span></span>
+              <span className="mask-line" style={{ ["--d" as string]: 90 }}><span className="serif">measured honestly.</span></span>
+            </h2>
+          </div>
+          <p className="col-span-12 text-ink-2 lg:col-span-4" data-reveal>Every number here comes straight from my CV.</p>
+        </div>
+        <dl className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3">
           {p.stats.map((s, i) => (
-            <div key={s.label} className="border-b border-r border-line p-6 md:p-10" data-reveal style={{ ["--d" as string]: i * 70 }}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="t-display text-fg">
-                <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+            <div key={s.label} className="flex flex-col-reverse rounded-[22px] bg-white/70 p-6 shadow-[0_1px_0_rgba(0,0,0,0.04)] md:p-9" data-reveal style={{ ["--d" as string]: i * 70 }}>
+              <dt className="mt-3 text-sm text-ink-2">{s.label}</dt>
+              <dd className="t-display">
+                <span className={["text-[#3b5bff]", "text-[#7c4dff]", "text-[#e8552f]"][i % 3]}>
+                  <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+                </span>
               </dd>
-              <p className="mt-3 text-sm text-fg-2" aria-hidden>
-                {s.label}
-              </p>
             </div>
           ))}
         </dl>
@@ -29,7 +41,7 @@ export function Timeline({ exp, edu }: { exp: Experience[]; edu: Education }) {
   return (
     <section data-scene="4" data-scene-hide className="relative z-10 bg-bg py-[14vh]" aria-labelledby="exp-title">
       <div className="wrap">
-        <SectionHead index="07" label="Experience" lines={[<span key="a" id="exp-title">Where I&apos;ve worked.</span>]} />
+        <SectionHead index="08" label="Experience" lines={[<span key="a" id="exp-title">Where I&apos;ve worked.</span>]} />
         <ol className="mt-14 border-t border-line">
           {exp.map((e, i) => (
             <li key={e.company + e.start} className="group grid-12 gap-y-3 border-b border-line py-8 transition-colors hover:bg-bg-2" data-reveal style={{ ["--d" as string]: i * 80 }}>
@@ -71,7 +83,7 @@ export function Tools({ caps }: { caps: Capabilities }) {
     <section data-scene="4" data-scene-hide className="relative z-10 overflow-hidden bg-bg py-[12vh]" aria-labelledby="tools-title">
       <div className="wrap">
         <p className="t-label flex items-center gap-3 text-fg-3" data-reveal id="tools-title">
-          <span className="text-blue-hi">08</span>
+          <span className="text-coral">09</span>
           <span className="h-px w-8 bg-line-strong" aria-hidden />
           Tools I use every day
         </p>
@@ -79,9 +91,9 @@ export function Tools({ caps }: { caps: Capabilities }) {
       <div className="mt-10 flex select-none whitespace-nowrap" aria-hidden style={{ ["--marquee-speed" as string]: "55s" }}>
         <div className="marquee flex shrink-0">
           {[...all, ...all].map((t, i) => (
-            <span key={i} className="t-display px-[0.35em] text-fg/90">
+            <span key={i} className={`t-display px-[0.35em] ${i % 2 ? "serif grad-text" : "text-fg/90"}`}>
               {t}
-              <span className="ml-[0.7em] text-blue">✦</span>
+              <span className="ml-[0.7em] not-italic text-coral">✦</span>
             </span>
           ))}
         </div>

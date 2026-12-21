@@ -5,7 +5,7 @@
   "industry": "Chauffeur services",
   "region": null,
   "type": "Booking experience",
-  "order": 5,
+  "order": 6,
   "featured": false,
   "accent": "#FFC11C",
   "categories": [
@@ -40,7 +40,24 @@
       "/media/projects/safe-driver-uae/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-16x9.mp4",
+      "poster": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-16x9.jpg",
+      "preview": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "Safe Driver UAE \u2014 website showcase",
+      "kind": "portfolio-showcase"
+    },
+    {
+      "src": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-9x16.mp4",
+      "poster": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-9x16.jpg",
+      "preview": "/media/videos/safe-driver-uae/safe-driver-uae-showcase-9x16-preview.mp4",
+      "aspect": "9:16",
+      "title": "Safe Driver UAE \u2014 website showcase (vertical)",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
   "status": "draft-needs-review"
 }

@@ -1,0 +1,49 @@
+{
+  "slug": "momentum-logistics",
+  "name": "Momentum Logistics",
+  "url": "https://momentum-concept.vercel.app/",
+  "industry": "Logistics & freight",
+  "region": "Sharjah, UAE",
+  "type": "Website concept",
+  "order": 3,
+  "featured": true,
+  "accent": "#3DDC97",
+  "categories": [
+    "Websites",
+    "Development",
+    "UI/UX Design"
+  ],
+  "role": "Designer & developer (concept)",
+  "services": [
+    "Concept web design",
+    "Interactive 3D globe",
+    "Front-end development",
+    "Dark theme UI"
+  ],
+  "summary": "A dark, cinematic website concept for a Sharjah-based third-party logistics company, built around an interactive 3D globe that shows the live route network.",
+  "contribution": [
+    "Designed a dark, editorial concept for the brand's website.",
+    "Built an interactive, draggable 3D globe hero with animated shipping routes.",
+    "Designed the live-network panel and service sections.",
+    "Developed and deployed the concept on Vercel."
+  ],
+  "year": 2026,
+  "cover": "/media/projects/momentum-logistics/desktop-home.jpg",
+  "screenshots": {
+    "desktop": [
+      "/media/projects/momentum-logistics/desktop-home.jpg",
+      "/media/projects/momentum-logistics/desktop-page-1.jpg",
+      "/media/projects/momentum-logistics/desktop-page-2.jpg"
+    ],
+    "mobile": [
+      "/media/projects/momentum-logistics/mobile-home.jpg"
+    ],
+    "full": [
+      "/media/projects/momentum-logistics/desktop-full.jpg",
+      "/media/projects/momentum-logistics/mobile-full.jpg"
+    ]
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}

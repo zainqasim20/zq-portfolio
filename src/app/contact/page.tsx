@@ -20,7 +20,7 @@ export default function ContactPage() {
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             Contact
           </p>
-          <SplitLines as="h1" lines={["Have a project", <>in mind<span key="q" className="text-blue">?</span></>]} className="t-display" />
+          <SplitLines as="h1" lines={["Have a project", <span key="q" className="serif grad-text">in mind?</span>]} className="t-display" />
           <p className="t-lead mt-8 max-w-[32ch] text-fg-2" data-reveal>
             Let&apos;s build something worth experiencing. Tell me a little about it below.
           </p>

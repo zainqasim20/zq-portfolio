@@ -26,7 +26,7 @@ export default function AboutPage() {
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             About
           </p>
-          <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="text-fg-2">and make it move.</span>]} className="t-display" />
+          <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="serif grad-text">and make it move.</span>]} className="t-display" />
           <div className="t-lead mt-12 max-w-[50ch] space-y-6 text-fg-2" data-reveal>
             {p.about.map((para) => (
               <p key={para.slice(0, 20)}>{para}</p>
@@ -73,7 +73,7 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap border-t border-line py-[12vh]">
-        <SectionHead label="Experience" lines={["Four roles,", <span key="b" className="text-fg-2">one direction.</span>]} />
+        <SectionHead label="Experience" lines={["Four roles,", <span key="b" className="serif grad-text">one direction.</span>]} />
         <ol className="mt-14">
           {exp.map((e) => (
             <li key={e.company + e.start} className="grid-12 gap-y-4 border-t border-line py-10" data-reveal>

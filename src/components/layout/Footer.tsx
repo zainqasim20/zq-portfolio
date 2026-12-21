@@ -57,14 +57,14 @@ export default function Footer() {
       <div className="wrap select-none" aria-hidden>
         <div className="flex items-end justify-between gap-4 border-t border-line pt-6">
           <p className="t-mega -mb-[0.12em] whitespace-nowrap text-[clamp(3.5rem,14.5vw,16rem)] text-fg/95" data-reveal>
-            Zain Qasim<span className="text-blue">.</span>
+            Zain Qasim<span className="text-coral">.</span>
           </p>
         </div>
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-sm text-fg-3">
         <div className="flex items-center gap-3">
-          <Monogram size={20} accent={false} />
+          <Monogram size={20} mono title="" />
           <span>© {year} Zain Qasim. Designed and built by Zain, with AI.</span>
         </div>
         <BackToTop />

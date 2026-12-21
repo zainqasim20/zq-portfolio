@@ -19,7 +19,7 @@ export default function MotionPage() {
     <div className="page-enter">
       <PageHero
         label="Motion & video"
-        lines={["Motion that", <span key="b" className="text-fg-2">explains something.</span>]}
+        lines={["Motion that", <span key="b" className="serif grad-text">explains something.</span>]}
         intro="Video ads, explainers, kinetic typography and UI walkthroughs. 9:16 for social, 16:9 for the web, mastered to -14 LUFS."
       />
 

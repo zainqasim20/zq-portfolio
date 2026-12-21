@@ -1,0 +1,24 @@
+{
+  "name": "GoZowo",
+  "type": "Booking platform",
+  "region": null,
+  "host": "gozowo.com",
+  "accent": "#3355D6",
+  "role": "Product designer",
+  "services": [
+    "Requester journeys",
+    "Operator journeys"
+  ],
+  "desktopFull": "projects/gozowo/desktop-full.jpg",
+  "desktopHome": "projects/gozowo/desktop-home.jpg",
+  "desktopFullRatio": 6.25,
+  "desktopPages": [
+    "projects/gozowo/desktop-page-1.jpg",
+    "projects/gozowo/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/gozowo/mobile-full.jpg",
+  "mobileFullRatio": 17.94871794871795,
+  "mobileHome": "projects/gozowo/mobile-home.jpg",
+  "mobileCaption": "Responsive on every screen",
+  "audio": true
+}

@@ -24,7 +24,7 @@ const EDGES: [string, string][] = [
   ["qa", "human"], ["human", "ship"],
 ];
 
-const COLOR: Record<Node["kind"], string> = { io: "#f5f5f3", core: "#456bff", agent: "#6f8cff", check: "#a3a7af", human: "#9474ff" };
+const COLOR: Record<Node["kind"], string> = { io: "#f4f1ea", core: "#5b7cff", agent: "#8299ff", check: "#aeacb6", human: "#ff7a59" };
 
 export default function AgentGraph() {
   const [active, setActive] = useState("main");
@@ -39,8 +39,8 @@ export default function AgentGraph() {
           <svg viewBox="0 0 1210 520" className="block min-w-[760px]" role="img" aria-label="Diagram of the AI workflow, from voice input through agents, checks and human review to delivery">
             <defs>
               <linearGradient id="edge" x1="0" x2="1">
-                <stop offset="0" stopColor="#456bff" stopOpacity=".2" />
-                <stop offset="1" stopColor="#9474ff" stopOpacity=".7" />
+                <stop offset="0" stopColor="#5b7cff" stopOpacity=".2" />
+                <stop offset="1" stopColor="#a46bff" stopOpacity=".7" />
               </linearGradient>
             </defs>
             {EDGES.map(([a, b]) => {
@@ -76,7 +76,7 @@ export default function AgentGraph() {
                   <circle r={on ? 30 : 24} fill="#0c0d10" stroke={COLOR[n.kind]} strokeOpacity={on || near ? 1 : 0.35} strokeWidth={on ? 2 : 1.2} className="transition-all duration-300" />
                   {on && <circle r="40" fill="none" stroke={COLOR[n.kind]} strokeOpacity=".25"><animate attributeName="r" values="32;46;32" dur="2.4s" repeatCount="indefinite" /></circle>}
                   <circle r="5" fill={COLOR[n.kind]} />
-                  <text y={n.y > 400 ? 52 : n.y < 100 ? -40 : 52} textAnchor="middle" fill={on ? "#f5f5f3" : "#a3a7af"} fontSize="15" fontFamily="var(--font-geist-sans)" fontWeight={on ? 600 : 400}>
+                  <text y={n.y > 400 ? 52 : n.y < 100 ? -40 : 52} textAnchor="middle" fill={on ? "#f4f1ea" : "#aeacb6"} fontSize="15" fontFamily="var(--ff-body)" fontWeight={on ? 600 : 400}>
                     {n.label}
                   </text>
                 </g>

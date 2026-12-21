@@ -8,9 +8,9 @@ export default function SelectedWork({ projects }: { projects: Project[] }) {
     <section data-scene="1" data-scene-hide className="relative z-10 bg-bg py-[14vh]" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHead
-          index="02"
+          index="03"
           label="Selected work"
-          lines={[<span key="a" id="work-title">Work that shipped,</span>, <span key="b" className="text-fg-2">for real brands.</span>]}
+          lines={[<span key="a" id="work-title">Work that shipped,</span>, <span key="b" className="serif grad-text">for real brands.</span>]}
           aside={
             <p>
               Websites, products and campaigns for brands in Pakistan, the UAE, Saudi Arabia and the UK.{" "}
@@ -32,8 +32,8 @@ export default function SelectedWork({ projects }: { projects: Project[] }) {
                   <div className="grid-12 items-center gap-y-8">
                     <div className={`col-span-12 lg:col-span-8 ${flip ? "lg:order-2 lg:col-start-5" : ""}`}>
                       <div
-                        className="clip-reveal relative overflow-hidden rounded-[14px] p-[5%] sm:p-[6%]"
-                        style={{ background: `radial-gradient(110% 80% at ${flip ? "15%" : "85%"} 0%, ${p.accent}40, transparent 65%), #0f1114` }}
+                        className="clip-reveal relative overflow-hidden rounded-[26px] p-[5%] sm:p-[6%]"
+                        style={{ background: `radial-gradient(110% 90% at ${flip ? "15%" : "85%"} 0%, ${p.accent}88, transparent 62%), radial-gradient(80% 70% at ${flip ? "90%" : "10%"} 100%, ${p.accent}33, transparent 70%), #121219` }}
                       >
                         <div className="relative transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
                           {desk ? (
@@ -52,9 +52,14 @@ export default function SelectedWork({ projects }: { projects: Project[] }) {
                       </div>
                     </div>
                     <div className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : ""}`} data-reveal>
-                      <p className="t-label text-fg-3">
-                        <span style={{ color: p.accent }}>{String(i + 1).padStart(2, "0")}</span> · {p.type}
-                        {p.region ? ` · ${p.region}` : ""}
+                      <p className="flex items-baseline gap-4">
+                        <span className="font-[family-name:var(--ff-serif)] text-5xl italic leading-none" style={{ color: p.accent }}>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="t-label text-fg-3">
+                          {p.type}
+                          {p.region ? ` · ${p.region}` : ""}
+                        </span>
                       </p>
                       <h3 className="t-h2 mt-4 transition-colors duration-300 group-hover:text-blue-hi">{p.name}</h3>
                       <p className="mt-4 max-w-[42ch] text-fg-2">{p.summary}</p>

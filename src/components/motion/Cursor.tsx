@@ -81,7 +81,7 @@ export default function Cursor() {
         .cursor[data-state=link] .cursor-inner{width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--fg)}
         .cursor[data-state=text] .cursor-inner{width:2px;height:24px;margin:-12px 0 0 -1px;border-radius:1px}
         .cursor[data-state=label] .cursor-inner{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--blue);mix-blend-mode:normal}
-        .cursor-inner span{font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+        .cursor-inner span{font:600 11px/1 var(--ff-code);letter-spacing:.08em;text-transform:uppercase;color:#fff}
       `}</style>
     </div>
   );

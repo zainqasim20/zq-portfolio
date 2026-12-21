@@ -261,7 +261,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         <div className="wrap relative py-[14vh]">
           <p className="t-label text-fg-3">Next project</p>
           <p className="t-mega mt-4 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
-            {next.name} <span className="text-blue">→</span>
+            {next.name} <span className="serif grad-text">→</span>
           </p>
         </div>
       </Link>

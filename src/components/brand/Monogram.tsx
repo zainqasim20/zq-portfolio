@@ -1,32 +1,61 @@
+import { useId } from "react";
+
 /**
- * ZQ monogram. A ring (Q) holds a Z; the Z's base runs out through the ring
- * and becomes the Q's tail, so one continuous stroke joins both letters.
- * Geometry is shared with the 3D sculpture (see three/zqGeometry.ts).
+ * ZQ mark. A bold Z overlaps a gradient Q ring; the Q's tail is coral.
+ * Where the Z crosses the ring, the ring is cut away for a clean overlap.
+ * Geometry is shared with the 3D sculpture (three/ZQScene.tsx) and the video
+ * studio (video-studio/src/components/Layers.tsx).
  */
+export const ZQ = {
+  z: "M12 26H44L14 74H48",
+  ring: { cx: 60, cy: 50, r: 27 },
+  tail: "M79 69L91 81",
+  stroke: 11,
+};
+
 export default function Monogram({
   size = 32,
   className = "",
   title = "Zain Qasim",
-  accent = true,
+  mono = false,
+  draw = false,
 }: {
   size?: number;
   className?: string;
   title?: string;
-  accent?: boolean;
+  /** Single colour (currentColor) version for small or busy contexts. */
+  mono?: boolean;
+  /** Stroke-draw entrance animation. */
+  draw?: boolean;
 }) {
+  const id = useId().replace(/:/g, "");
+  const { cx, cy, r } = ZQ.ring;
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 100 100"
       fill="none"
-      role="img"
-      aria-label={title}
-      className={className}
+      role={title ? "img" : undefined}
+      aria-label={title || undefined}
+      aria-hidden={title ? undefined : true}
+      className={`${draw ? "mono-draw" : ""} ${className}`}
     >
-      <circle cx="47" cy="47" r="36" stroke="currentColor" strokeWidth="8" pathLength={1} transform="rotate(-90 47 47)" />
-      <path d="M31 33H63L31 61H63" stroke="currentColor" strokeWidth="8" strokeLinejoin="miter" strokeLinecap="square" pathLength={1} />
-      <path d="M63 61L84 82" stroke={accent ? "var(--blue)" : "currentColor"} strokeWidth="8" strokeLinecap="square" pathLength={1} />
+      <defs>
+        <linearGradient id={`q${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5B7CFF" />
+          <stop offset="1" stopColor="#A46BFF" />
+        </linearGradient>
+        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#fff" />
+          <path d={ZQ.z} stroke="#000" strokeWidth={ZQ.stroke + 8} strokeLinecap="round" strokeLinejoin="round" />
+        </mask>
+      </defs>
+      <g mask={`url(#m${id})`}>
+        <circle cx={cx} cy={cy} r={r} stroke={mono ? "currentColor" : `url(#q${id})`} strokeWidth={ZQ.stroke} pathLength={1} transform={`rotate(-140 ${cx} ${cy})`} />
+      </g>
+      <path d={ZQ.tail} stroke={mono ? "currentColor" : "#FF7A59"} strokeWidth={ZQ.stroke} strokeLinecap="round" pathLength={1} />
+      <path d={ZQ.z} stroke="currentColor" strokeWidth={ZQ.stroke} strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
     </svg>
   );
 }

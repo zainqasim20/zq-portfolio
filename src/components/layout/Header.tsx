@@ -58,7 +58,7 @@ export default function Header({ cv }: { cv: string }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
-            <Monogram size={30} className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-90deg]" />
+            <Monogram size={30} className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
             <span className="hidden text-[0.95rem] font-semibold tracking-[-0.02em] sm:inline">Zain Qasim</span>
           </Link>
 

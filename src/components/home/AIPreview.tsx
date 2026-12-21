@@ -16,11 +16,11 @@ export default function AIPreview() {
       <div className="wrap grid-12">
         <div className="col-span-12 md:col-span-7 lg:col-span-6">
           <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
-            <span className="text-blue-hi">04</span>
+            <span className="text-coral">05</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             AI workflow
           </p>
-          <SplitLines as="h2" lines={[<span key="a" id="ai-title">One creative mind.</span>, <span key="b" className="text-violet">Multiple AI agents.</span>]} className="t-h1" />
+          <SplitLines as="h2" lines={[<span key="a" id="ai-title">One creative mind.</span>, <span key="b" className="serif grad-text">Multiple AI agents.</span>]} className="t-h1" />
           <p className="t-lead mt-8 max-w-[44ch] text-fg-2" data-reveal>
             I build custom agents with Claude Code and OpenAI and direct them by voice. They do the heavy lifting in parallel; I make the decisions.
           </p>
@@ -31,7 +31,7 @@ export default function AIPreview() {
                 <span
                   aria-hidden
                   className={`absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full border ${
-                    f.k === "Human review" ? "border-violet bg-violet" : "border-blue-hi bg-bg"
+                    f.k === "Human review" ? "border-coral bg-coral" : "border-blue-hi bg-bg"
                   }`}
                 />
                 <p className="t-label text-fg-3">{String(i + 1).padStart(2, "0")} · {f.k}</p>

@@ -4,10 +4,10 @@ import Monogram from "@/components/brand/Monogram";
 export default function NotFound() {
   return (
     <section className="wrap flex min-h-[100svh] flex-col justify-center pt-[var(--header-h)]">
-      <Monogram size={64} className="text-fg-3" title="" />
+      <Monogram size={64} className="text-fg" title="" />
       <p className="t-label mt-10 text-fg-3">Error 404</p>
       <h1 className="t-display mt-4 max-w-[12ch]">
-        This page took a different route<span className="text-blue">.</span>
+        This page took a different route<span className="text-coral">.</span>
       </h1>
       <p className="t-lead mt-6 max-w-[40ch] text-fg-2">The link may be old, or the page may have moved. Everything else is right where you left it.</p>
       <div className="mt-10 flex flex-wrap gap-3">

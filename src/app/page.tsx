@@ -1,6 +1,8 @@
 import SceneLayer from "@/components/three/SceneLayer";
 import Hero from "@/components/home/Hero";
 import Intro from "@/components/home/Intro";
+import Band from "@/components/home/Band";
+import VideoStrip from "@/components/home/VideoStrip";
 import SelectedWork from "@/components/home/SelectedWork";
 import Capabilities from "@/components/home/Capabilities";
 import AIPreview from "@/components/home/AIPreview";
@@ -21,7 +23,9 @@ export default function Home() {
       <SceneLayer />
       <div className="relative z-[1]">
         <Hero p={p} hasShowreel={videos.some((v) => v.id === "showreel")} />
+        <Band />
         <Intro p={p} />
+        <VideoStrip videos={videos} />
         <SelectedWork projects={featured} />
         <Capabilities caps={caps} />
         <AIPreview />

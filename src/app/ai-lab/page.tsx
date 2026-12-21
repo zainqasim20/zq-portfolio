@@ -24,7 +24,7 @@ export default function AILabPage() {
     <div className="page-enter">
       <PageHero
         label="AI Lab"
-        lines={["One creative mind.", <span key="b" className="text-violet">Multiple AI agents.</span>]}
+        lines={["One creative mind.", <span key="b" className="serif grad-text">Multiple AI agents.</span>]}
         intro="I work AI-first: custom Claude and OpenAI agents run research, design, code, video and content tasks in parallel, and I review everything before it ships. My CV puts it at roughly 10× faster than my old manual workflow."
       />
 
@@ -33,7 +33,7 @@ export default function AILabPage() {
       </section>
 
       <section className="wrap border-t border-line py-[12vh]">
-        <SectionHead label="Principles" lines={["How I keep AI", <span key="b" className="text-fg-2">useful and honest.</span>]} />
+        <SectionHead label="Principles" lines={["How I keep AI", <span key="b" className="serif grad-text">useful and honest.</span>]} />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <li key={p.t} className="bg-bg p-8 md:p-10" data-reveal style={{ ["--d" as string]: i * 80 }}>

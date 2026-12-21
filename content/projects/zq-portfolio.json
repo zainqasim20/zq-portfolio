@@ -1,0 +1,43 @@
+{
+  "slug": "zq-portfolio",
+  "name": "ZQ Portfolio",
+  "url": "https://zainqasim.vercel.app/",
+  "industry": "Personal brand",
+  "region": null,
+  "type": "Portfolio website",
+  "order": 16,
+  "featured": false,
+  "accent": "#A46BFF",
+  "categories": [
+    "Websites",
+    "Development",
+    "UI/UX Design",
+    "AI Automation",
+    "Motion Graphics"
+  ],
+  "role": "Designer, developer & director of the AI agents that built it",
+  "services": [
+    "Brand identity (ZQ mark)",
+    "Real-time 3D (three.js)",
+    "Next.js development",
+    "Video studio (Remotion)",
+    "AI-agent workflow"
+  ],
+  "summary": "This website: a 3D, fully animated portfolio with its own ZQ identity and a built-in video studio that turns live websites into showcase videos. Designed and built AI-first, directed by voice.",
+  "contribution": [
+    "Created the ZQ identity and a real-time 3D version of it that changes as you scroll.",
+    "Built the site in Next.js with a content system so new projects are added without touching code.",
+    "Built a Remotion video studio that renders website showcase videos, reels and a showreel from screenshots.",
+    "Directed Claude Code agents through the whole build: design, code, screenshots, video and QA."
+  ],
+  "year": 2026,
+  "cover": null,
+  "screenshots": {
+    "desktop": [],
+    "mobile": [],
+    "full": []
+  },
+  "videos": [],
+  "outcomes": [],
+  "status": "draft-needs-review"
+}
