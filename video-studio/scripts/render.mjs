@@ -23,7 +23,7 @@ const projDir = path.join(SITE, "content/projects");
 const allProjects = fs.readdirSync(projDir).map((f) => JSON.parse(fs.readFileSync(path.join(projDir, f), "utf8")));
 const slugs = args.includes("--all")
   ? allProjects.filter((p) => p.screenshots?.full?.length).map((p) => p.slug)
-  : args.filter((a) => !a.startsWith("--") && !formats.includes(a));
+  : args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--formats");
 
 const npx = process.platform === "win32" ? "npx.cmd" : "npx";
 // Windows needs a shell for npx.cmd, so quote any argument with spaces.
@@ -139,6 +139,8 @@ for (const slug of slugs) {
       mobileFull: has("mobile-full.jpg") ? `projects/${slug}/mobile-full.jpg` : null,
       mobileFullRatio: has("mobile-full.jpg") ? ratio("mobile-full.jpg") : 2.16,
       mobileHome: `projects/${slug}/mobile-home.jpg`,
+      // Only claim "mobile-first" where the CV says so.
+      mobileCaption: /mobile-first/i.test(p.summary + p.contribution.join(" ")) ? "Designed for the phone first" : "Responsive on every screen",
       audio: true,
     };
     fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + "\n");

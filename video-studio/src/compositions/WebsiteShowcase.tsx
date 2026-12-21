@@ -19,6 +19,7 @@ export type ShowcaseProps = {
   mobileFull: string | null;
   mobileFullRatio: number;
   mobileHome: string;
+  mobileCaption?: string;
   audio: boolean;
 };
 
@@ -122,7 +123,7 @@ const Mobile: React.FC<ShowcaseProps> = (p) => {
   const s = spring({ frame: f, fps, config: theme.spring.smooth });
   const s2 = spring({ frame: f - 8, fps, config: theme.spring.smooth });
   const pw = vertical ? width * 0.62 : height * 0.36;
-  const scroll = interpolate(f, [14, dur - 10], [0, 0.7], { ...clamp, easing: theme.ease.scroll });
+  const scroll = interpolate(f, [14, dur - 10], [0, 0.45], { ...clamp, easing: theme.ease.scroll });
   return (
     <AbsoluteFill style={{ opacity: 1 - exit }}>
       {!vertical && (
@@ -138,7 +139,7 @@ const Mobile: React.FC<ShowcaseProps> = (p) => {
           <Label size={22 * unit}>{p.desktopPages.length ? "03" : "02"} — Mobile</Label>
         </Enter>
         <div style={{ height: 18 * unit }} />
-        <Words text="Designed for the phone first" delay={14} size={58 * unit} exitAt={dur - 14} />
+        <Words text={p.mobileCaption ?? "Responsive on every screen"} delay={14} size={58 * unit} exitAt={dur - 14} />
       </div>
     </AbsoluteFill>
   );

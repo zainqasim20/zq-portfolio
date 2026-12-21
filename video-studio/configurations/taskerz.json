@@ -1,0 +1,23 @@
+{
+  "name": "Taskerz",
+  "type": "Two-sided marketplace",
+  "region": null,
+  "host": "taskerz.com",
+  "accent": "#FF681E",
+  "role": "Product designer & motion designer",
+  "services": [
+    "Information architecture",
+    "Search-to-booking flow"
+  ],
+  "desktopFull": "projects/taskerz/desktop-full.jpg",
+  "desktopHome": "projects/taskerz/desktop-home.jpg",
+  "desktopFullRatio": 4.161111111111111,
+  "desktopPages": [
+    "projects/taskerz/desktop-page-1.jpg",
+    "projects/taskerz/desktop-page-2.jpg"
+  ],
+  "mobileFull": "projects/taskerz/mobile-full.jpg",
+  "mobileFullRatio": 15.723076923076922,
+  "mobileHome": "projects/taskerz/mobile-home.jpg",
+  "audio": true
+}

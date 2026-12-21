@@ -43,7 +43,16 @@
       "/media/projects/taskerz/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/taskerz/taskerz-showcase-16x9.mp4",
+      "poster": "/media/videos/taskerz/taskerz-showcase-16x9.jpg",
+      "preview": "/media/videos/taskerz/taskerz-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "Taskerz — website showcase",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
   "status": "draft-needs-review"
 }
