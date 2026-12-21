@@ -31,11 +31,37 @@ if (flag("--url")) {
 const HIDE_OVERLAYS = `
   [id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],[class*="gdpr" i],
   [id*="popup" i]:not(body):not(html),[class*="popup" i]:not(body):not(html),[class*="newsletter-modal" i],
+  [role="dialog"],[class*="modal" i][class*="show" i],[class*="smartbanner" i],[class*="app-banner" i],
   [class*="whatsapp" i][class*="float" i],[class*="wa-chat" i],[id*="chat-widget" i],
   iframe[src*="tawk"],iframe[title*="chat" i],[class*="intercom" i],#hubspot-messages-iframe-container,
   .modal-backdrop,[aria-modal="true"]{display:none !important;visibility:hidden !important}
   html,body{overflow:auto !important}
   *{scroll-behavior:auto !important}`;
+
+// Hide floating widgets (chat bubbles, back-to-top) and centred modals that
+// the CSS list misses. Fixed headers/nav bars at the top are kept.
+async function hideFloaters(page) {
+  await page.evaluate(() => {
+    const vw = innerWidth, vh = innerHeight;
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      const isHeader = r.top <= 4 && r.height < vh * 0.25;
+      if (isHeader) continue;
+      const small = r.width < 160 && r.height < 160;
+      const label = String(el.className) + " " + el.id;
+      const modal =
+        r.width > vw * 0.5 && r.height > vh * 0.3 &&
+        (r.top > 0 || (cs.position === "fixed" && /modal|popup|overlay|dialog|app-bar|deeplink|download|newsletter|subscribe|promo/i.test(label)));
+      const bottomBar = r.bottom >= vh - 2 && r.height < vh * 0.2 && cs.position === "fixed";
+      if (small || modal || (bottomBar && /cookie|consent|app|download|banner/i.test(el.className + el.id + el.textContent.slice(0, 200)))) {
+        el.style.setProperty("display", "none", "important");
+      }
+    }
+  }).catch(() => {});
+}
 
 async function settle(page) {
   await page.addStyleTag({ content: HIDE_OVERLAYS }).catch(() => {});
@@ -114,16 +140,19 @@ for (const t of targets) {
   const started = Date.now();
   try {
     // ── Desktop ──
-    const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5, locale: "en-US" });
+    const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "en-US" });
     const page = await desk.newPage();
     await page.goto(t.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await settle(page);
+    await page.waitForTimeout(1500);
+    await hideFloaters(page);
+    // First screen exactly as a visitor lands on it (before any scrolling).
+    await page.screenshot({ path: path.join(orig, "desktop-home.jpg"), type: "jpeg", quality: 92 });
     await scrollThrough(page);
     await settle(page);
+    await hideFloaters(page);
     const info = await brandInfo(page);
-
-    await page.screenshot({ path: path.join(orig, "desktop-home.jpg"), type: "jpeg", quality: 92 });
     fs.copyFileSync(path.join(orig, "desktop-home.jpg"), path.join(pub, "desktop-home.jpg"));
     shots.desktop.push(`/media/projects/${t.slug}/desktop-home.jpg`);
 
@@ -144,6 +173,7 @@ for (const t of targets) {
         await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
         await settle(page);
         await scrollThrough(page);
+        await hideFloaters(page);
         const name = `desktop-page-${i++}.jpg`;
         await page.screenshot({ path: path.join(orig, name), type: "jpeg", quality: 90 });
         fs.copyFileSync(path.join(orig, name), path.join(pub, name));
@@ -153,14 +183,19 @@ for (const t of targets) {
     await desk.close();
 
     // ── Mobile ──
-    const mob = await browser.newContext({ ...devices["iPhone 14"], locale: "en-US" });
+    // Real phone screen: full 390×844 viewport (no browser chrome) at 3× like an iPhone,
+    // so the phone mockups show exactly what the live responsive site shows.
+    const mob = await browser.newContext({ ...devices["iPhone 14"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: "en-US" });
     const mp = await mob.newPage();
     await mp.goto(t.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await mp.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await settle(mp);
+    await mp.waitForTimeout(1500);
+    await hideFloaters(mp);
+    await mp.screenshot({ path: path.join(orig, "mobile-home.jpg"), type: "jpeg", quality: 92 });
     await scrollThrough(mp);
     await settle(mp);
-    await mp.screenshot({ path: path.join(orig, "mobile-home.jpg"), type: "jpeg", quality: 90 });
+    await hideFloaters(mp);
     fs.copyFileSync(path.join(orig, "mobile-home.jpg"), path.join(pub, "mobile-home.jpg"));
     shots.mobile.push(`/media/projects/${t.slug}/mobile-home.jpg`);
     const mh = await mp.evaluate(() => Math.min(document.documentElement.scrollHeight, 7000));

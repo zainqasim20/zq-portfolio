@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { ZQ_Q, ZQ_Z } from "@/components/brand/zq-paths";
 
 export const alt = "Zain Qasim — AI Product Designer & Developer";
 export const size = { width: 1200, height: 630 };
@@ -15,19 +16,18 @@ export default function OG() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(70% 80% at 85% 10%, rgba(69,107,255,0.35), transparent 60%), #08090B",
-          color: "#F5F5F3",
+          background: "radial-gradient(70% 80% at 85% 10%, rgba(200,255,61,0.22), transparent 60%), #080808",
+          color: "#EDEDE8",
           fontFamily: "sans-serif",
         }}
       >
-        <svg width="84" height="84" viewBox="0 0 100 100" fill="none">
-          <circle cx="47" cy="47" r="36" stroke="#F5F5F3" strokeWidth="8" />
-          <path d="M31 33H63L31 61H63" stroke="#F5F5F3" strokeWidth="8" />
-          <path d="M63 61L84 82" stroke="#456BFF" strokeWidth="8" />
+        <svg width="164" height="84" viewBox="0 0 176.2 90.5">
+          <path d={ZQ_Z} fill="#EDEDE8" />
+          <path d={ZQ_Q} fill="#C8FF3D" fillRule="evenodd" />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>ZAIN QASIM.</div>
-          <div style={{ fontSize: 40, marginTop: 28, color: "#A3A7AF" }}>AI Product Designer & Developer · Lahore, Pakistan</div>
+          <div style={{ display: "flex", fontSize: 132, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>ZAIN QASIM<span style={{ color: "#C8FF3D" }}>.</span></div>
+          <div style={{ fontSize: 40, marginTop: 28, color: "#A3A39D" }}>AI Product Designer & Developer · Lahore, Pakistan</div>
         </div>
       </div>
     ),

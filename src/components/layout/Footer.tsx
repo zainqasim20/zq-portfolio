@@ -10,7 +10,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative z-10 overflow-hidden border-t border-line bg-bg">
-      <div className="wrap pt-20 pb-8">
+      <div className="wrap pt-16 pb-8">
         <div className="grid-12 gap-y-12">
           <div className="col-span-12 lg:col-span-6">
             <p className="t-label text-fg-3">Say hello</p>
@@ -56,15 +56,15 @@ export default function Footer() {
       {/* Oversized signature */}
       <div className="wrap select-none" aria-hidden>
         <div className="flex items-end justify-between gap-4 border-t border-line pt-6">
-          <p className="t-mega -mb-[0.12em] whitespace-nowrap text-[clamp(3.5rem,14.5vw,16rem)] text-fg/95" data-reveal>
-            Zain Qasim<span className="text-coral">.</span>
+          <p className="t-mega -mb-[0.1em] whitespace-nowrap text-[clamp(2.4rem,10.2vw,11rem)] uppercase text-fg/95" data-reveal>
+            Zain Qasim<span className="text-lime">.</span>
           </p>
         </div>
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-sm text-fg-3">
         <div className="flex items-center gap-3">
-          <Monogram size={20} mono title="" />
+          <Monogram size={16} title="" />
           <span>© {year} Zain Qasim. Designed and built by Zain, with AI.</span>
         </div>
         <BackToTop />

@@ -104,7 +104,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
                 >
                   {p.cover ? (
                     <div className="absolute inset-x-[7%] top-[9%] bottom-[-6%] overflow-hidden rounded-t-[8px] border border-white/10 shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
-                      <Image src={p.cover} alt={`${p.name} website`} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover object-top" />
+                      <Image quality={90} src={p.cover} alt={`${p.name} website`} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover object-top" />
                     </div>
                   ) : (
                     <div className="absolute inset-0 grid place-items-center p-6">
@@ -113,7 +113,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
                   )}
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4">
-                  <h2 className="text-lg font-medium transition-colors group-hover:text-blue-hi">{p.name}</h2>
+                  <h2 className="text-lg font-medium transition-colors group-hover:text-lime">{p.name}</h2>
                   <span className="t-label shrink-0 text-fg-3">{p.type}</span>
                 </div>
                 <p className="mt-1 line-clamp-2 text-sm text-fg-2">{p.summary}</p>
@@ -146,7 +146,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
         <div className={`transition-[opacity,transform] duration-300 ${hover && view === "list" ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}>
           {hover && (hover.cover ? (
             <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-white/10 shadow-2xl">
-              <Image src={hover.cover} alt="" fill sizes="340px" className="object-cover object-top" />
+              <Image quality={90} src={hover.cover} alt="" fill sizes="340px" className="object-cover object-top" />
             </div>
           ) : (
             <BrandPlate name={hover.name} accent={hover.accent} />

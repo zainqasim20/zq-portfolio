@@ -1,32 +1,34 @@
 // Single source of truth for every composition. Mirrors the website's
 // DESIGN_SYSTEM.md. Never inline colours, easings or springs in scenes.
 import { Easing } from "remotion";
-import { loadFont as loadDisplay } from "@remotion/google-fonts/BricolageGrotesque";
-import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
-import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
+import { loadFont as loadDisplay } from "@remotion/google-fonts/Unbounded";
+import { loadFont as loadBody } from "@remotion/google-fonts/SpaceGrotesk";
 
 const display = loadDisplay("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] });
-const serif = loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
-const mono = loadMono("normal", { weights: ["400", "500"], subsets: ["latin"] });
+const body = loadBody("normal", { weights: ["400", "500", "700"], subsets: ["latin"] });
 
 export const theme = {
   colors: {
-    bg: "#0A0A0F",
-    bgAlt: "#111118",
-    surface: "#17171F",
-    text: "#F4F1EA",
-    textDim: "#AEACB6",
-    textFaint: "#8A8994",
-    blue: "#5B7CFF",
-    violet: "#A46BFF",
-    coral: "#FF7A59",
-    grad: "linear-gradient(100deg, #5B7CFF 0%, #A46BFF 52%, #FF7A59 100%)",
+    // v3 brand: true black, warm white, signature lime.
+    bg: "#080808",
+    bgAlt: "#0F0F0F",
+    surface: "#141414",
+    text: "#EDEDE8",
+    textDim: "#A3A39D",
+    textFaint: "#85857F",
+    lime: "#C8FF3D",
+    // legacy names used by older scenes → lime system
+    blue: "#C8FF3D",
+    violet: "#9FD21F",
+    coral: "#C8FF3D",
+    grad: "linear-gradient(100deg, #C8FF3D 0%, #E9FFB0 100%)",
     line: "rgba(255,255,255,0.08)",
   },
   fonts: {
     display: display.fontFamily,
-    serif: serif.fontFamily,
-    mono: mono.fontFamily,
+    serif: display.fontFamily,
+    mono: body.fontFamily,
+    body: body.fontFamily,
   },
   ease: {
     out: Easing.bezier(0.16, 1, 0.3, 1),

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp, theme } from "../theme";
 
 /** Living background: two slow light pools in the brand accent + ZQ blue. */
@@ -79,38 +79,29 @@ export const Label: React.FC<{ children: React.ReactNode; color?: string; size?:
   <div style={{ fontFamily: theme.fonts.mono, fontSize: size, letterSpacing: size * 0.1, textTransform: "uppercase", color }}>{children}</div>
 );
 
-/** ZQ mark (same geometry as the website logo), drawn stroke by stroke. */
+/** ZQ 3D logo (Blender render, same as the website hero), springing in with a slow float. */
 export const Monogram: React.FC<{ size: number; delay?: number }> = ({ size, delay = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const zp = spring({ frame: f - delay, fps, config: theme.spring.soft });
-  const ring = spring({ frame: f - delay - 6, fps, config: theme.spring.soft });
-  const tail = spring({ frame: f - delay - 16, fps, config: theme.spring.snappy });
-  const id = `zq${delay}`;
+  const p = spring({ frame: f - delay, fps, config: theme.spring.smooth });
+  const float = Math.sin((f - delay) / 22) * size * 0.02;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" style={{ transform: `scale(${interpolate(zp, [0, 1], [0.9, 1])})` }}>
-      <defs>
-        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={theme.colors.blue} />
-          <stop offset="1" stopColor={theme.colors.violet} />
-        </linearGradient>
-        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <rect width="100" height="100" fill="#fff" />
-          <path d="M12 26H44L14 74H48" stroke="#000" strokeWidth="19" strokeLinecap="round" strokeLinejoin="round" />
-        </mask>
-      </defs>
-      <g mask={`url(#m${id})`}>
-        <circle cx="60" cy="50" r="27" stroke={`url(#g${id})`} strokeWidth="11" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ring} transform="rotate(-140 60 50)" />
-      </g>
-      <path d="M79 69L91 81" stroke={theme.colors.coral} strokeWidth="11" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - tail} />
-      <path d="M12 26H44L14 74H48" stroke={theme.colors.text} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - zp} />
-    </svg>
+    <Img
+      src={staticFile("brand/zq-3d-hero.png")}
+      style={{
+        width: size * 1.83,
+        height: size,
+        objectFit: "contain",
+        opacity: p,
+        transform: `translateY(${interpolate(p, [0, 1], [size * 0.15, 0]) + float}px) rotate(${interpolate(p, [0, 1], [-8, 0])}deg) scale(${interpolate(p, [0, 1], [0.8, 1])})`,
+      }}
+    />
   );
 };
 
 /** Serif italic accent, optionally gradient. */
 export const Accent: React.FC<{ children: React.ReactNode; size: number; grad?: boolean }> = ({ children, size, grad = true }) => (
-  <span style={{ fontFamily: theme.fonts.serif, fontStyle: "italic", fontWeight: 400, fontSize: size, letterSpacing: -size * 0.01, ...(grad ? { background: theme.colors.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingRight: size * 0.08 } : {}) }}>
+  <span style={{ fontFamily: theme.fonts.display, fontWeight: 600, fontSize: size, letterSpacing: -size * 0.04, color: grad ? theme.colors.lime : undefined }}>
     {children}
   </span>
 );

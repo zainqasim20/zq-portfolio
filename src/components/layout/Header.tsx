@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Monogram from "@/components/brand/Monogram";
+import Image from "next/image";
 import { NAV } from "@/lib/site";
 
 export default function Header({ cv }: { cv: string }) {
@@ -58,8 +58,15 @@ export default function Header({ cv }: { cv: string }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
-            <Monogram size={30} className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" />
-            <span className="hidden text-[0.95rem] font-semibold tracking-[-0.02em] sm:inline">Zain Qasim</span>
+            <Image quality={90}
+              src="/brand/zq-3d-icon.png"
+              alt=""
+              width={315}
+              height={160}
+              priority
+              className="h-[30px] w-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
+            />
+            <span className="hidden font-[family-name:var(--ff-display)] text-[0.82rem] font-semibold uppercase tracking-[0.02em] sm:inline">Zain Qasim</span>
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -75,7 +82,7 @@ export default function Header({ cv }: { cv: string }) {
                 {n.label}
                 <span
                   aria-hidden
-                  className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-blue transition-transform duration-300 ${
+                  className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-lime transition-transform duration-300 ${
                     isActive(n.href) ? "scale-100" : "scale-0"
                   }`}
                 />
@@ -118,9 +125,9 @@ export default function Header({ cv }: { cv: string }) {
               <li key={n.href} className="overflow-hidden">
                 <Link
                   href={n.href}
-                  className={`block py-1 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.04em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`block py-1 font-[family-name:var(--ff-display)] text-[2.2rem] font-semibold leading-[1.1] tracking-[-0.04em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     open ? "translate-y-0" : "translate-y-full"
-                  } ${pathname === n.href ? "text-blue-hi" : "text-fg"}`}
+                  } ${pathname === n.href ? "text-lime" : "text-fg"}`}
                   style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
                 >
                   {n.label}

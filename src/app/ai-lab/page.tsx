@@ -24,20 +24,20 @@ export default function AILabPage() {
     <div className="page-enter">
       <PageHero
         label="AI Lab"
-        lines={["One creative mind.", <span key="b" className="serif grad-text">Multiple AI agents.</span>]}
+        lines={["One creative mind.", <span key="b" className="serif">Multiple AI agents.</span>]}
         intro="I work AI-first: custom Claude and OpenAI agents run research, design, code, video and content tasks in parallel, and I review everything before it ships. My CV puts it at roughly 10× faster than my old manual workflow."
       />
 
-      <section className="wrap pb-[12vh]" aria-label="Workflow diagram">
+      <section className="wrap pb-16 md:pb-24" aria-label="Workflow diagram">
         <AgentGraph />
       </section>
 
-      <section className="wrap border-t border-line py-[12vh]">
-        <SectionHead label="Principles" lines={["How I keep AI", <span key="b" className="serif grad-text">useful and honest.</span>]} />
+      <section className="wrap border-t border-line py-16 md:py-24">
+        <SectionHead label="Principles" lines={["How I keep AI", <span key="b" className="serif">useful and honest.</span>]} />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <li key={p.t} className="bg-bg p-8 md:p-10" data-reveal style={{ ["--d" as string]: i * 80 }}>
-              <p className="t-label text-blue-hi">{String(i + 1).padStart(2, "0")}</p>
+              <p className="t-label text-lime">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="t-h3 mt-4">{p.t}</h3>
               <p className="mt-3 text-fg-2">{p.d}</p>
             </li>
@@ -45,7 +45,7 @@ export default function AILabPage() {
         </ol>
       </section>
 
-      <section className="wrap border-t border-line py-[12vh]">
+      <section className="wrap border-t border-line py-16 md:py-24">
         <SectionHead label="Toolkit" lines={["What I use."]} aside={<p>Private prompts, client data and API keys stay private. This page shows the method, not anyone&apos;s confidential work.</p>} />
         <ul className="mt-12 flex flex-wrap gap-3">
           {STACK.map((s, i) => (

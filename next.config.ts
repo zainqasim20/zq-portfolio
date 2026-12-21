@@ -11,7 +11,7 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 // keep WebGL contexts alive between pages.
 const nextConfig: NextConfig = {
   ...(staticExport ? { output: "export" as const } : {}),
-  images: staticExport ? { unoptimized: true } : { formats: ["image/avif", "image/webp"] },
+  images: staticExport ? { unoptimized: true } : { formats: ["image/avif", "image/webp"], qualities: [75, 90], deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200] },
   turbopack: {
     rules: {
       "*.css": {

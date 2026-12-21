@@ -1,7 +1,7 @@
 import SplitLines from "@/components/motion/SplitLines";
 import type { Capabilities as Caps } from "@/lib/content";
 
-const HUES = ["#5b7cff", "#a46bff", "#ff7a59", "#3ddc97"];
+const HUES = ["#c8ff3d", "#c8ff3d", "#c8ff3d", "#c8ff3d"];
 
 /* Small line illustrations, one per discipline. */
 const ART = [
@@ -34,44 +34,44 @@ const ART = [
 
 export default function Capabilities({ caps }: { caps: Caps }) {
   return (
-    <section data-scene="2" data-scene-hide className="relative z-10 bg-bg py-[14vh]" aria-labelledby="caps-title">
+    <section className="relative z-10 py-16 md:py-24" aria-labelledby="caps-title">
       <div className="wrap">
         <div className="grid-12 items-end gap-y-6">
           <div className="col-span-12 lg:col-span-8">
-            <p className="t-label mb-6 flex items-center gap-3 text-fg-3" data-reveal>
-              <span className="text-coral">04</span>
-              <span className="h-px w-8 bg-line-strong" aria-hidden />
+            <p className="t-label mb-4 flex items-center gap-3 text-fg-3" data-reveal>
+              <span className="text-lime">02</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
               Capabilities
             </p>
-            <SplitLines as="h2" lines={[<span key="a" id="caps-title">Four disciplines,</span>, <span key="b" className="serif grad-text">one workflow.</span>]} className="t-h1" />
+            <SplitLines as="h2" lines={[<span key="a" id="caps-title">Four disciplines,</span>, <span key="b" className="serif">one workflow.</span>]} className="t-h1" />
           </div>
           <p className="col-span-12 text-fg-2 lg:col-span-4" data-reveal>
             Each one makes the others faster: designs that are easy to build, builds that are easy to animate, and AI agents that speed up all three.
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-4 md:grid-cols-2">
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {caps.services.map((s, i) => (
             <li
               key={s.id}
-              className="group relative overflow-hidden rounded-[26px] border border-line bg-bg-2 p-8 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 md:p-10"
+              className="group relative overflow-hidden rounded-[22px] border border-line bg-bg-2 p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/40 md:p-7"
               style={{ ["--hue" as string]: HUES[i % 4], ["--d" as string]: i * 90 }}
               data-reveal
             >
-              <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl transition-opacity duration-500 group-hover:opacity-60" style={{ background: "var(--hue)" }} />
+              <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25" style={{ background: "var(--hue)" }} />
               <div className="relative flex items-start justify-between gap-6">
-                <span className="font-[family-name:var(--ff-serif)] text-6xl italic leading-none" style={{ color: "var(--hue)" }}>
+                <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-fg-3">
                   {s.number}
                 </span>
-                <span className="h-16 w-16 shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color: "var(--hue)" }} aria-hidden>
+                <span className="h-12 w-12 shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color: "var(--hue)" }} aria-hidden>
                   {ART[i % 4]}
                 </span>
               </div>
-              <h3 className="t-h2 relative mt-10">{s.title}</h3>
-              <p className="relative mt-4 max-w-[46ch] text-fg-2">{s.text}</p>
-              <ul className="relative mt-6 flex flex-wrap gap-2">
+              <h3 className="t-h3 relative mt-8">{s.title}</h3>
+              <p className="relative mt-3 text-[0.95rem] text-fg-2">{s.text}</p>
+              <ul className="relative mt-5 flex flex-wrap gap-1.5">
                 {s.items.map((it) => (
-                  <li key={it} className="rounded-full border border-line-strong px-3 py-1.5 text-sm text-fg-2">
+                  <li key={it} className="rounded-full border border-line-strong px-2.5 py-1 text-xs text-fg-2">
                     {it}
                   </li>
                 ))}

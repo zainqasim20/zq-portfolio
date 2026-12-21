@@ -35,7 +35,7 @@ function siteMeta(slug: string): SiteMeta | null {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid-12 gap-y-4 border-t border-line py-[8vh]">
+    <div className="grid-12 gap-y-4 border-t border-line py-10 md:py-14">
       <h2 className="t-label col-span-12 text-fg-3 md:col-span-3" data-reveal>
         {label}
       </h2>
@@ -74,18 +74,18 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   return (
     <article className="page-enter" style={{ ["--accent" as string]: p.accent }}>
       {/* Cover */}
-      <header className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+10vh)]">
+      <header className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+4vh)]">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 60% at 80% 0%, ${p.accent}30, transparent 70%)` }} />
         <div className="wrap relative">
           <Link href="/work" className="t-label link-u text-fg-3 hover:text-fg" data-reveal>
-            ← All work
+            ← All projects
           </Link>
-          <p className="t-label mt-10 text-fg-2" data-reveal>
+          <p className="t-label mt-6 text-fg-2" data-reveal>
             <span style={{ color: p.accent }}>●</span> {p.type}
             {p.region ? ` · ${p.region}` : ""} · {p.industry}
           </p>
-          <SplitLines as="h1" lines={[p.name]} className="t-mega mt-6" />
-          <div className="grid-12 mt-10 gap-y-8">
+          <SplitLines as="h1" lines={[p.name]} className="t-display mt-4" />
+          <div className="grid-12 mt-8 gap-y-8">
             <p className="t-lead col-span-12 text-fg-2 md:col-span-7" data-reveal>
               {p.summary}
             </p>
@@ -112,8 +112,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
         </div>
 
-        <div className="wrap relative mt-[8vh]">
-          <div className="clip-reveal relative rounded-[16px] p-[4%]" style={{ background: `linear-gradient(160deg, ${p.accent}2e, #0f1114 55%)` }}>
+        <div className="wrap relative mt-10">
+          <div className="clip-reveal relative rounded-[16px] p-[4%]" style={{ background: `linear-gradient(160deg, ${p.accent}2e, #0f0f0f 55%)` }}>
             {desk[0] ? (
               <div className="relative">
                 <BrowserFrame src={desk[0]} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="92vw" />
@@ -126,7 +126,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       </header>
 
-      <div className="wrap mt-[10vh]">
+      <div className="wrap mt-10 md:mt-14">
         <Row label="Overview">
           <p className="t-h3 max-w-[38ch]">{p.summary}</p>
         </Row>
@@ -176,14 +176,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         {full && (
           <Row label="Website walkthrough">
             <div className="relative mx-auto max-w-[1000px]">
-              <div className="overflow-hidden rounded-[10px] border border-white/10 bg-[#0d0e11]">
-                <div className="flex h-7 items-center gap-1.5 border-b border-white/[0.06] bg-[#16181c] px-3">
+              <div className="overflow-hidden rounded-[10px] border border-white/10 bg-[#0f0f0f]">
+                <div className="flex h-7 items-center gap-1.5 border-b border-white/[0.06] bg-[#181818] px-3">
                   <span className="h-2 w-2 rounded-full bg-white/15" />
                   <span className="h-2 w-2 rounded-full bg-white/15" />
                   <span className="h-2 w-2 rounded-full bg-white/15" />
                 </div>
                 <div className="walk relative aspect-[16/10] overflow-hidden" tabIndex={0} aria-label={`Full ${p.name} homepage. Scroll inside to explore.`} data-lenis-prevent>
-                  <Image src={full} alt={`Full-length ${p.name} homepage`} width={1440} height={9000} sizes="(min-width:1024px) 1000px, 92vw" className="walk-img h-auto w-full" />
+                  <Image quality={90} src={full} alt={`Full-length ${p.name} homepage`} width={1440} height={9000} sizes="(min-width:1024px) 1000px, 92vw" className="walk-img h-auto w-full" />
                 </div>
               </div>
               <p className="t-label mt-3 text-fg-3">Scroll inside the frame to explore the full page.</p>
@@ -199,8 +199,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 <PhoneFrame key={s} src={s} alt={`${p.name} on mobile`} className="w-[46%] max-w-[260px]" sizes="260px" />
               ))}
               {p.screenshots.full.find((f) => f.includes("mobile-full")) && (
-                <div className="walk relative h-[540px] w-[46%] max-w-[260px] overflow-y-auto rounded-[2.1rem] border border-white/12 bg-[#0b0c0f] p-[6px]" tabIndex={0} aria-label="Full mobile page. Scroll inside to explore." data-lenis-prevent>
-                  <Image src={p.screenshots.full.find((f) => f.includes("mobile-full"))!} alt={`Full-length ${p.name} mobile page`} width={390} height={7000} sizes="260px" className="h-auto w-full rounded-[1.75rem]" />
+                <div className="walk relative h-[540px] w-[46%] max-w-[260px] overflow-y-auto rounded-[2.1rem] border border-white/12 bg-[#0b0b0b] p-[6px]" tabIndex={0} aria-label="Full mobile page. Scroll inside to explore." data-lenis-prevent>
+                  <Image quality={90} src={p.screenshots.full.find((f) => f.includes("mobile-full"))!} alt={`Full-length ${p.name} mobile page`} width={390} height={7000} sizes="260px" className="h-auto w-full rounded-[1.75rem]" />
                 </div>
               )}
             </div>
@@ -240,13 +240,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </div>
 
       {related.length > 0 && (
-        <section className="wrap border-t border-line py-[8vh]" aria-label="Related projects">
+        <section className="wrap border-t border-line py-10 md:py-14" aria-label="Related projects">
           <h2 className="t-label text-fg-3">Related projects</h2>
           <ul className="mt-6 grid gap-6 md:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link href={`/work/${r.slug}`} className="group block">
-                  <p className="text-lg font-medium group-hover:text-blue-hi">{r.name}</p>
+                  <p className="text-lg font-medium group-hover:text-lime">{r.name}</p>
                   <p className="text-sm text-fg-2">{r.type}</p>
                 </Link>
               </li>
@@ -258,10 +258,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       {/* Next project */}
       <Link href={`/work/${next.slug}`} className="group relative block overflow-hidden border-t border-line" data-cursor="Next">
         <div aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ background: `radial-gradient(60% 80% at 50% 100%, ${next.accent}40, transparent 70%)` }} />
-        <div className="wrap relative py-[14vh]">
+        <div className="wrap relative py-16 md:py-24">
           <p className="t-label text-fg-3">Next project</p>
-          <p className="t-mega mt-4 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
-            {next.name} <span className="serif grad-text">→</span>
+          <p className="t-display mt-4 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
+            {next.name} <span className="text-lime">→</span>
           </p>
         </div>
       </Link>

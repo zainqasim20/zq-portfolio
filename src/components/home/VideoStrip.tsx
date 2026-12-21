@@ -15,23 +15,23 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
   if (!main) return null;
 
   return (
-    <section data-scene="1" data-scene-hide className="relative z-10 bg-bg py-[12vh]" aria-labelledby="reel-title">
+    <section className="relative z-10 py-16 md:py-24" aria-labelledby="reel-title">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="t-label mb-6 flex items-center gap-3 text-fg-3" data-reveal>
-              <span className="text-coral">02</span>
-              <span className="h-px w-8 bg-line-strong" aria-hidden />
+            <p className="t-label mb-4 flex items-center gap-3 text-fg-3" data-reveal>
+              <span className="text-lime">03</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
               Now playing
             </p>
-            <SplitLines as="h2" lines={[<span key="a" id="reel-title">Fresh from</span>, <span key="b" className="serif grad-text">the video studio.</span>]} className="t-h1" />
+            <SplitLines as="h2" lines={[<span key="a" id="reel-title">Fresh from</span>, <span key="b" className="serif">the video studio.</span>]} className="t-h1" />
           </div>
           <Link href="/motion" className="btn btn-ghost" data-reveal>
             All videos <span aria-hidden>→</span>
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-12">
+        <div className="mt-10 grid gap-4 md:grid-cols-12">
           <Link href={`/motion?v=${main.id}`} className="group relative overflow-hidden rounded-[22px] md:col-span-8" data-cursor="Play">
             <div className="clip-reveal relative aspect-video bg-surface">
               <AutoVideo src={main.preview!} poster={main.poster} label={main.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -41,7 +41,7 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
                 <p className="t-label text-white/70">{main.category}</p>
                 <p className="mt-1 font-[family-name:var(--ff-display)] text-2xl font-semibold tracking-[-0.02em] text-white">{main.brand}</p>
               </div>
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink transition-transform duration-300 group-hover:scale-110" aria-hidden>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:scale-110" aria-hidden>
                 ▶
               </span>
             </div>

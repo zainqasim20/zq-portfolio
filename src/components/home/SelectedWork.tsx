@@ -3,90 +3,78 @@ import SectionHead from "@/components/SectionHead";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
 import type { Project } from "@/lib/content";
 
-export default function SelectedWork({ projects }: { projects: Project[] }) {
+/** Homepage teaser: four featured projects. The full list lives on /work. */
+export default function SelectedWork({ projects, total }: { projects: Project[]; total: number }) {
   return (
-    <section data-scene="1" data-scene-hide className="relative z-10 bg-bg py-[14vh]" aria-labelledby="work-title">
+    <section className="relative z-10 py-16 md:py-24" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHead
-          index="03"
-          label="Selected work"
-          lines={[<span key="a" id="work-title">Work that shipped,</span>, <span key="b" className="serif grad-text">for real brands.</span>]}
+          index="01"
+          label="Selected projects"
+          lines={[<span key="a" id="work-title">Work that shipped,</span>, <span key="b" className="serif">for real brands.</span>]}
           aside={
-            <p>
-              Websites, products and campaigns for brands in Pakistan, the UAE, Saudi Arabia and the UK.{" "}
-              <Link href="/work" className="link-u text-fg">
-                See all {projects.length > 0 ? "projects" : "work"} →
-              </Link>
-            </p>
+            <Link href="/work" className="btn btn-ghost">
+              All {total} projects <span aria-hidden>→</span>
+            </Link>
           }
         />
 
-        <ol className="mt-[10vh] space-y-[12vh]">
+        <ul className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-6">
           {projects.map((p, i) => {
             const desk = p.screenshots.desktop[0];
             const mob = p.screenshots.mobile[0];
-            const flip = i % 2 === 1;
             return (
-              <li key={p.slug}>
+              <li key={p.slug} className={i === 0 ? "md:col-span-2" : ""}>
                 <Link href={`/work/${p.slug}`} className="group block" data-cursor="View">
-                  <div className="grid-12 items-center gap-y-8">
-                    <div className={`col-span-12 lg:col-span-8 ${flip ? "lg:order-2 lg:col-start-5" : ""}`}>
-                      <div
-                        className="clip-reveal relative overflow-hidden rounded-[26px] p-[5%] sm:p-[6%]"
-                        style={{ background: `radial-gradient(110% 90% at ${flip ? "15%" : "85%"} 0%, ${p.accent}88, transparent 62%), radial-gradient(80% 70% at ${flip ? "90%" : "10%"} 100%, ${p.accent}33, transparent 70%), #121219` }}
-                      >
-                        <div className="relative transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
-                          {desk ? (
-                            <BrowserFrame src={desk} alt={`${p.name} website, desktop homepage`} url={p.url} sizes="(min-width:1024px) 62vw, 92vw" />
-                          ) : (
-                            <BrandPlate name={p.name} accent={p.accent} label={p.type} />
-                          )}
-                          {mob && (
-                            <PhoneFrame
-                              src={mob}
-                              alt={`${p.name} website on mobile`}
-                              className={`absolute -bottom-[8%] w-[22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 ${flip ? "-left-[3%]" : "-right-[3%]"}`}
-                            />
-                          )}
-                        </div>
+                  <div
+                    className="clip-reveal relative overflow-hidden rounded-[24px] border border-line"
+                    style={{ background: `radial-gradient(120% 100% at 80% 0%, ${p.accent}66, transparent 60%), #111` }}
+                  >
+                    <div className={`relative ${i === 0 ? "px-[6%] pt-[5%] md:px-[12%]" : "px-[7%] pt-[7%]"}`}>
+                      <div className="relative translate-y-[4%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
+                        {desk ? (
+                          <BrowserFrame
+                            src={desk}
+                            alt={`${p.name} website, desktop homepage`}
+                            url={p.url}
+                            priority={i === 0}
+                            sizes={i === 0 ? "(min-width:768px) 80vw, 92vw" : "(min-width:768px) 44vw, 92vw"}
+                            className="rounded-b-none"
+                          />
+                        ) : (
+                          <BrandPlate name={p.name} accent={p.accent} label={p.type} />
+                        )}
+                        {mob && (
+                          <PhoneFrame
+                            src={mob}
+                            alt={`${p.name} website on a phone`}
+                            sizes={i === 0 ? "(min-width:768px) 16vw, 30vw" : "(min-width:768px) 12vw, 30vw"}
+                            className={`absolute bottom-[6%] right-[-3%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4 ${i === 0 ? "w-[30%] md:w-[17%]" : "w-[30%] md:w-[24%]"}`}
+                          />
+                        )}
                       </div>
                     </div>
-                    <div className={`col-span-12 lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : ""}`} data-reveal>
-                      <p className="flex items-baseline gap-4">
-                        <span className="font-[family-name:var(--ff-serif)] text-5xl italic leading-none" style={{ color: p.accent }}>
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="t-label text-fg-3">
-                          {p.type}
-                          {p.region ? ` · ${p.region}` : ""}
-                        </span>
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-6" data-reveal>
+                    <div>
+                      <h3 className="t-h2 transition-colors duration-300 group-hover:text-lime">{p.name}</h3>
+                      <p className="mt-2 text-fg-2">
+                        {p.type}
+                        {p.region ? ` · ${p.region}` : ""}
                       </p>
-                      <h3 className="t-h2 mt-4 transition-colors duration-300 group-hover:text-blue-hi">{p.name}</h3>
-                      <p className="mt-4 max-w-[42ch] text-fg-2">{p.summary}</p>
-                      <ul className="mt-6 flex flex-wrap gap-2">
-                        {p.categories.slice(0, 3).map((c) => (
-                          <li key={c} className="t-label rounded-full border border-line px-3 py-1.5 text-fg-2">
-                            {c}
-                          </li>
-                        ))}
-                      </ul>
-                      <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
-                        View case study
-                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                      </span>
                     </div>
+                    <span
+                      className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line-strong text-lg transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+                      aria-hidden
+                    >
+                      →
+                    </span>
                   </div>
                 </Link>
               </li>
             );
           })}
-        </ol>
-
-        <div className="mt-[12vh] flex justify-center" data-reveal>
-          <Link href="/work" className="btn btn-ghost">
-            All projects <span aria-hidden>→</span>
-          </Link>
-        </div>
+        </ul>
       </div>
     </section>
   );

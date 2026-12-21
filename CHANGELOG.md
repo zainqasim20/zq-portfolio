@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21 — Redesign v3 (Zain's feedback round 2)
+- New palette: true black + warm white + one lime accent (no more blue/violet/coral).
+- New fonts: Unbounded (headings) + Space Grotesk (text).
+- New logo: ZQ in Unbounded, real 3D (Blender render + live WebGL hero logo).
+- Shorter homepage; stats moved into the hero; old sections moved to their own pages.
+- Tighter spacing everywhere; smoother blur-in reveals.
+- Screenshots recaptured: desktop at 2×, phones at a true 390×844 screen at 3×; images served at quality 90.
+- Video studio rebranded to match.
+
 ## 2026-12-21 — First build
 
 - Next.js 16 site with all routes: home, work archive, 15 case studies, motion

@@ -14,13 +14,13 @@ export default function ContactPage() {
   const p = getProfile();
   return (
     <div className="page-enter">
-      <section className="hero-load wrap grid-12 gap-y-16 pt-[calc(var(--header-h)+12vh)] pb-[14vh]">
+      <section className="hero-load wrap grid-12 gap-y-16 pt-[calc(var(--header-h)+12vh)] pb-16 md:pb-24">
         <div className="col-span-12 lg:col-span-5">
           <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
-            <span className="h-px w-8 bg-line-strong" aria-hidden />
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
             Contact
           </p>
-          <SplitLines as="h1" lines={["Have a project", <span key="q" className="serif grad-text">in mind?</span>]} className="t-display" />
+          <SplitLines as="h1" lines={["Have a project", <span key="q" className="serif">in mind?</span>]} className="t-display" />
           <p className="t-lead mt-8 max-w-[32ch] text-fg-2" data-reveal>
             Let&apos;s build something worth experiencing. Tell me a little about it below.
           </p>

@@ -19,11 +19,11 @@ export default function MotionPage() {
     <div className="page-enter">
       <PageHero
         label="Motion & video"
-        lines={["Motion that", <span key="b" className="serif grad-text">explains something.</span>]}
+        lines={["Motion that", <span key="b" className="serif">explains something.</span>]}
         intro="Video ads, explainers, kinetic typography and UI walkthroughs. 9:16 for social, 16:9 for the web, mastered to -14 LUFS."
       />
 
-      <section className="wrap pb-[16vh]" id="showreel">
+      <section className="wrap pb-16 md:pb-24" id="showreel">
         {videos.length > 0 ? (
           <Suspense>
             <VideoGallery videos={videos} />
@@ -40,7 +40,7 @@ export default function MotionPage() {
               {motionProjects.map((p) => (
                 <li key={p.slug} className="border-b border-line">
                   <Link href={`/work/${p.slug}`} className="group flex items-baseline justify-between gap-4 py-5">
-                    <span className="text-lg font-medium group-hover:text-blue-hi">{p.name}</span>
+                    <span className="text-lg font-medium group-hover:text-lime">{p.name}</span>
                     <span className="text-right text-sm text-fg-2">{p.services.slice(0, 2).join(" · ")}</span>
                   </Link>
                 </li>

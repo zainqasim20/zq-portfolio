@@ -25,10 +25,10 @@ export default function WorkPage() {
     <div className="page-enter">
       <PageHero
         label={`Work · ${items.length} projects`}
-        lines={["Every project,", <span key="b" className="serif grad-text">in one place.</span>]}
+        lines={["Every project,", <span key="b" className="serif">in one place.</span>]}
         intro="Filter by discipline or search by name. Each project opens a case study that explains what I actually did."
       />
-      <section className="wrap pb-[16vh]">
+      <section className="wrap pb-16 md:pb-24">
         <WorkArchive items={items} categories={CATEGORIES} />
       </section>
     </div>
