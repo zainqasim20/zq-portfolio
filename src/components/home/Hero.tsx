@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import HeroCharacter from "@/components/brand/HeroCharacter";
+import Mascot3D from "@/components/brand/Mascot3D";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
 import type { Profile } from "@/lib/content";
@@ -18,6 +18,7 @@ function charSrc(name: string) {
  * disciplines. Everything above the fold, nothing wasted.
  */
 export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; projectCount: number; hasShowreel: boolean }) {
+  const dark = charSrc("mascot-dark.glb"); // 3D mascot present?
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
   const brands = pick(/brands/i);
   const videos = pick(/videos/i);
@@ -54,7 +55,7 @@ export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; pro
             <span className="sr-only"> — {p.title}</span>
           </h1>
 
-          <div className="relative z-10 -mt-[6vw] grid items-end gap-6 md:-mt-[8vw] md:grid-cols-[1fr_minmax(0,1.1fr)_1fr]">
+          <div className={`relative z-10 grid items-end gap-6 ${dark ? "-mt-[6vw] md:-mt-[8vw] md:grid-cols-[1fr_minmax(0,1.1fr)_1fr]" : "mt-8 md:mt-12 md:grid-cols-2"}`}>
             {/* left: role + CTAs */}
             <div className="order-2 md:order-1 md:pb-10" data-reveal style={{ ["--d" as string]: 420 }}>
               <p className="font-[family-name:var(--ff-display)] text-[clamp(1.5rem,2.4vw,2.3rem)] font-semibold leading-[1.05] tracking-[-0.01em]">
@@ -76,8 +77,9 @@ export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; pro
             </div>
 
             {/* centre: the character */}
+            {dark && (
             <div className="relative order-1 mx-auto w-full max-w-[560px] md:order-2" data-reveal style={{ ["--d" as string]: 200 }}>
-              <HeroCharacter dark={charSrc("character-dark.png")} light={charSrc("character-light.png")} className="aspect-[4/3.4] w-full" />
+              <Mascot3D className="aspect-square w-full" />
               <svg viewBox="0 0 200 200" className="spin-slow pointer-events-none absolute -right-4 -top-4 hidden h-28 w-28 text-fg-2 md:block" aria-hidden>
                 <defs>
                   <path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" />
@@ -88,6 +90,7 @@ export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; pro
                 <circle cx="100" cy="100" r="16" fill="var(--accent)" />
               </svg>
             </div>
+            )}
 
             {/* right: frosted stats card */}
             <div className="order-3 md:pb-10" data-reveal style={{ ["--d" as string]: 560 }}>

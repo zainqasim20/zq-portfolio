@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { NAV } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 
@@ -59,15 +58,10 @@ export default function Header({ cv }: { cv: string }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
-            <Image quality={90}
-              src="/brand/zq-icon-3d.png"
-              alt=""
-              width={334}
-              height={160}
-              priority
-              className="h-[30px] w-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
-            />
-            <span className="hidden font-[family-name:var(--ff-display)] text-[1.05rem] font-semibold sm:inline">Zain Qasim</span>
+            {/* Text wordmark until Zain's new logo arrives */}
+            <span className="font-[family-name:var(--ff-display)] text-[1.25rem] font-semibold leading-none">
+              Zain Qasim<span className="text-lime">.</span>
+            </span>
           </Link>
 
           <nav aria-label="Main" className="hidden h-full items-stretch gap-1 md:flex">

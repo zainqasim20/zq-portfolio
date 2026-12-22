@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — 3D mascot
+- Removed the 3D ZQ logo everywhere (header now shows a "Zain Qasim." wordmark until Zain's new logo).
+- New real 3D cartoon mascot of Zain built in Blender (scripts/blender/mascot.py): dark + light outfits, exported as GLB.
+- Hero shows the live 3D mascot (three.js): head follows the mouse, body floats, drag to spin, outfit switches with the theme.
+
 ## 2026-12-22 — Round 5: award-level pass
 - Research by two parallel agents (award-winning portfolios, motion sites).
 - New fonts: Clash Display + Satoshi (Fontshare, self-hosted). Anton removed.
