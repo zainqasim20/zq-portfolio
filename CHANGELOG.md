@@ -1,9 +1,9 @@
 # Changelog
 
-## 2026-12-22 — 3D mascot
-- Removed the 3D ZQ logo everywhere (header now shows a "Zain Qasim." wordmark until Zain's new logo).
-- New real 3D cartoon mascot of Zain built in Blender (scripts/blender/mascot.py): dark + light outfits, exported as GLB.
-- Hero shows the live 3D mascot (three.js): head follows the mouse, body floats, drag to spin, outfit switches with the theme.
+## 2026-12-22 — New hero with Zain's cartoon
+- Removed the 3D ZQ logo (header shows a "Zain Qasim." wordmark until Zain's new logo).
+- Blender mascot tried and rejected by Zain; removed (files, three.js).
+- New hero: intro text left; Pixar-style cartoon of Zain (made in ChatGPT from his photo) breaking out of a lime card on the right, with the stats as floating glass badges (a 4-up row on phones).
 
 ## 2026-12-22 — Round 5: award-level pass
 - Research by two parallel agents (award-winning portfolios, motion sites).

@@ -720,3 +720,13 @@ details[open]::details-content {
     }
   }
 }
+
+/* Hero stat badges float gently, out of sync */
+@keyframes badge-float {
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.hero-badge {
+  animation: badge-float 6s var(--ease-in-out) infinite;
+}
