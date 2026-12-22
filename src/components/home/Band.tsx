@@ -5,7 +5,7 @@ export default function Band() {
   const row = [...WORDS, ...WORDS];
   return (
     <div className="relative z-10 overflow-hidden py-6" aria-hidden>
-      <div className="-mx-4 -rotate-[1.5deg] bg-lime py-3.5">
+      <div className="-mx-4 -rotate-[1.5deg] bg-accent py-3.5">
         <div className="flex whitespace-nowrap" style={{ ["--marquee-speed" as string]: "38s" }}>
           <div className="marquee flex shrink-0 items-center">
             {row.map((w, i) => (

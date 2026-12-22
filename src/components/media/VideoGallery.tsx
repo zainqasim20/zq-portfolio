@@ -22,48 +22,37 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
     router.replace(u.pathname + u.search, { scroll: false });
   };
 
-  // Group by brand for an editorial layout.
-  const groups = useMemo(() => {
-    const m = new Map<string, Video[]>();
-    list.forEach((v) => m.set(v.brand, [...(m.get(v.brand) ?? []), v]));
-    return [...m.entries()];
-  }, [list]);
-
   useEffect(() => {
     if (open && idx < 0 && cat !== "All") setCat("All");
   }, [open, idx, cat]);
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter videos">
+      <div className="no-scrollbar -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)]" role="group" aria-label="Filter videos">
         {cats.map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={cat === c}
             onClick={() => setCat(c)}
-            className={`rounded-full border px-4 py-2 text-sm transition-colors ${cat === c ? "border-fg bg-fg text-bg" : "border-line-strong text-fg-2 hover:border-fg hover:text-fg"}`}
+            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${cat === c ? "bg-accent text-ink" : "bg-fg/[0.06] text-fg-2 hover:bg-fg/[0.12] hover:text-fg"}`}
           >
-            {c}
+            {c} <sup className="opacity-60">{c === "All" ? videos.length : videos.filter((v) => v.category === c).length}</sup>
           </button>
         ))}
       </div>
 
-      <div className="mt-14 space-y-20">
-        {groups.map(([brand, vs]) => (
-          <section key={brand} aria-label={brand}>
-            <div className="mb-6 flex items-baseline justify-between border-b border-line pb-4">
-              <h2 className="t-h3">{brand}</h2>
-              <span className="t-label text-fg-3">{vs.length} video{vs.length > 1 ? "s" : ""}</span>
-            </div>
-            <div className="grid grid-cols-2 items-start gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {vs.map((v) => (
-                <div key={v.id} className={v.aspect === "16:9" ? "col-span-2" : ""} data-reveal>
-                  <VideoTile v={v} onOpen={() => setOpen(v.id)} />
-                </div>
-              ))}
-            </div>
-          </section>
+      {/* Masonry: tiles fly in from alternating sides with a slight tilt. */}
+      <div key={cat} className="mt-8 columns-2 gap-4 md:columns-3 lg:columns-4 [&>*]:mb-4">
+        {list.map((v, i) => (
+          <div
+            key={v.id}
+            className="sd-tile break-inside-avoid"
+            data-reveal
+            style={{ ["--dx" as string]: `${i % 2 ? 60 : -60}px`, ["--rot" as string]: `${i % 2 ? 3 : -3}deg`, ["--d" as string]: (i % 4) * 60 }}
+          >
+            <VideoTile v={v} onOpen={() => setOpen(v.id)} />
+          </div>
         ))}
       </div>
 

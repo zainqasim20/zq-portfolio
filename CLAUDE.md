@@ -52,8 +52,13 @@ reply in English, in simple words.**
    that never cut content; scrolling inside screens only when the visitor
    chooses; no outdated striped-row layouts; short homepage, page-to-page site.
    Reference he likes: his own project danyaleditx.vercel.app (app-like tabs,
-   bold condensed headings with a highlight tag, clean card grids, phone
-   bottom tab bar).
+   highlight-tag headings, clean card grids, phone bottom tab bar).
+   Round 5 (2026-12-22): dark default + light mode with auto-switching
+   accessible colours; project cards must PLAY the live site (screen
+   recordings, `scripts/record-site.mjs`) with name + "View case study"
+   inside the card; Motion page full of motion; giant name CENTRED in the
+   footer; hero must show his 3D cartoon character (outfit per theme);
+   maximum content in minimum space; Anton font rejected.
 
 ## Commands
 
@@ -61,6 +66,7 @@ reply in English, in simple words.**
 npm run dev                                   # local preview, http://localhost:3000
 npm run build                                 # production build + type check
 node scripts/capture-website.mjs <slug>       # screenshots of a project's live site
+node scripts/record-site.mjs <slug>           # screen-record the live site (desktop + phone MP4)
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
 node scripts/qa-screens.mjs http://localhost:3000 --pages /,/work --widths 390,1440 --full

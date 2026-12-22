@@ -1,11 +1,30 @@
 // Single source of truth for every composition. Mirrors the website's
 // DESIGN_SYSTEM.md. Never inline colours, easings or springs in scenes.
-import { Easing } from "remotion";
-import { loadFont as loadDisplay } from "@remotion/google-fonts/Unbounded";
-import { loadFont as loadBody } from "@remotion/google-fonts/SpaceGrotesk";
+import { continueRender, delayRender, Easing, staticFile } from "remotion";
 
-const display = loadDisplay("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] });
-const body = loadBody("normal", { weights: ["400", "500", "700"], subsets: ["latin"] });
+// Same fonts as the website: Clash Display + Satoshi (Fontshare), from public/fonts.
+const FACES: [string, string, string][] = [
+  ["Clash Display", "500", "ClashDisplay-500.woff2"],
+  ["Clash Display", "600", "ClashDisplay-600.woff2"],
+  ["Clash Display", "700", "ClashDisplay-700.woff2"],
+  ["Satoshi", "400", "Satoshi-400.woff2"],
+  ["Satoshi", "500", "Satoshi-500.woff2"],
+  ["Satoshi", "700", "Satoshi-700.woff2"],
+];
+if (typeof document !== "undefined") {
+  const handle = delayRender("Loading brand fonts");
+  Promise.all(
+    FACES.map(([family, weight, file]) => {
+      const f = new FontFace(family, `url(${staticFile(`fonts/${file}`)}) format("woff2")`, { weight });
+      document.fonts.add(f);
+      return f.load();
+    }),
+  )
+    .then(() => continueRender(handle))
+    .catch(() => continueRender(handle));
+}
+const display = { fontFamily: "'Clash Display', sans-serif" };
+const body = { fontFamily: "'Satoshi', sans-serif" };
 
 export const theme = {
   colors: {

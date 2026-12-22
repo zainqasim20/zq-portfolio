@@ -23,7 +23,7 @@ export default function AboutPage() {
       <section className="hero-load wrap grid-12 gap-y-12 pt-[calc(var(--header-h)+5vh)] pb-16 md:pb-24">
         <div className="col-span-12 lg:col-span-7">
           <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
-            <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             About
           </p>
           <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="serif">and make it move.</span>]} className="t-display" />
@@ -59,14 +59,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap border-t border-line py-16 md:py-24" aria-label="Achievements">
-        <dl className="grid grid-cols-2 gap-y-12 md:grid-cols-3">
-          {p.stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse" data-reveal>
-              <dt className="mt-2 text-fg-2">{s.label}</dt>
-              <dd className="t-h1">
+      <section className="wrap py-10 md:py-14" aria-label="By the numbers">
+        {/* Bento of numbers: one hero stat in lime, the rest as compact tiles. */}
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2 md:gap-4">
+          {p.stats.map((s, i) => (
+            <div
+              key={s.label}
+              data-reveal
+              style={{ ["--d" as string]: i * 70 }}
+              className={`group relative flex flex-col-reverse justify-between overflow-hidden rounded-[24px] p-6 transition-transform duration-500 hover:-translate-y-1 md:p-7 ${
+                i === 0
+                  ? "col-span-2 bg-accent text-ink md:row-span-2"
+                  : i === p.stats.length - 1 && p.stats.length % 2 === 0
+                    ? "col-span-2 border border-line bg-surface md:col-span-4 md:flex-row-reverse md:items-center md:justify-end md:gap-6"
+                    : "border border-line bg-surface"
+              }`}
+            >
+              <dt className={`mt-3 font-medium ${i === 0 ? "text-lg text-ink/75" : "text-sm text-fg-2"}`}>{s.label}</dt>
+              <dd className={`font-[family-name:var(--ff-display)] font-semibold leading-[0.85] tracking-[-0.03em] ${i === 0 ? "text-[clamp(6rem,14vw,12rem)]" : "text-[clamp(2.4rem,4vw,3.6rem)]"}`}>
                 <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </dd>
+              {i === 0 && <span className="absolute right-6 top-6 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60">By the numbers</span>}
             </div>
           ))}
         </dl>
@@ -85,21 +98,21 @@ export default function AboutPage() {
                   <p className="t-label text-fg-3">
                     {formatMonth(e.start)} — {formatMonth(e.end)}
                   </p>
-                  {current && <span className="mt-2 inline-flex rounded-full bg-lime/10 px-2.5 py-1 text-xs font-semibold text-lime">Now</span>}
+                  {current && <span className="mt-2 inline-flex rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-lime">Now</span>}
                 </div>
-                <span aria-hidden className={`absolute left-0 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border md:left-[25%] ${current ? "border-lime bg-lime/20" : "border-line-strong bg-bg"}`}>
-                  <span className={`h-[5px] w-[5px] rounded-full ${current ? "bg-lime" : "bg-fg-3"}`} />
+                <span aria-hidden className={`absolute left-0 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border md:left-[25%] ${current ? "border-lime bg-accent/20" : "border-line-strong bg-bg"}`}>
+                  <span className={`h-[5px] w-[5px] rounded-full ${current ? "bg-accent" : "bg-fg-3"}`} />
                 </span>
                 <div className="rounded-[22px] border border-line bg-bg-2 p-6 transition-colors duration-500 hover:border-lime/40 md:ml-12 md:p-8">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.3rem,2.2vw,2rem)] font-semibold tracking-[-0.03em]">{e.company}</h3>
+                    <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.3rem,2.2vw,2rem)] font-semibold tracking-[-0.01em]">{e.company}</h3>
                     <p className="text-sm text-fg-3">{e.type}</p>
                   </div>
                   <p className="mt-1 text-lime">{e.role}</p>
                   <ul className="mt-5 space-y-2.5 text-fg-2">
                     {e.points.map((pt) => (
                       <li key={pt.slice(0, 24)} className="flex gap-3">
-                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-lime" aria-hidden />
+                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
                         {pt}
                       </li>
                     ))}

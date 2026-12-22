@@ -39,7 +39,29 @@
       "/media/projects/now-mobile/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/now-mobile/now-mobile-showcase-16x9.mp4",
+      "poster": "/media/videos/now-mobile/now-mobile-showcase-16x9.jpg",
+      "preview": "/media/videos/now-mobile/now-mobile-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "NOW Mobile — website showcase",
+      "kind": "portfolio-showcase"
+    },
+    {
+      "src": "/media/videos/now-mobile/now-mobile-showcase-9x16.mp4",
+      "poster": "/media/videos/now-mobile/now-mobile-showcase-9x16.jpg",
+      "preview": "/media/videos/now-mobile/now-mobile-showcase-9x16-preview.mp4",
+      "aspect": "9:16",
+      "title": "NOW Mobile — website showcase (vertical)",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/now-mobile/live-desktop.mp4",
+    "mobile": "/media/projects/now-mobile/live-mobile.mp4",
+    "recordedAt": "2026-12-22"
+  }
 }

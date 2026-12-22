@@ -62,7 +62,7 @@ export const Words: React.FC<{ text: string; delay?: number; per?: number; size:
   const { fps } = useVideoConfig();
   const out = exitAt === undefined ? 0 : interpolate(f, [exitAt, exitAt + 10], [0, 1], { ...clamp, easing: theme.ease.in });
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", columnGap: size * 0.24, fontFamily: theme.fonts.display, fontSize: size, fontWeight: weight, letterSpacing: -size * 0.045, lineHeight: 0.95, color }}>
+    <div style={{ display: "flex", flexWrap: "wrap", columnGap: size * 0.24, fontFamily: theme.fonts.display, fontSize: size, fontWeight: weight, letterSpacing: -size * 0.02, lineHeight: 0.95, color }}>
       {text.split(" ").map((w, i) => {
         const p = spring({ frame: f - delay - i * per, fps, config: theme.spring.snappy });
         return (
@@ -101,7 +101,7 @@ export const Monogram: React.FC<{ size: number; delay?: number }> = ({ size, del
 
 /** Serif italic accent, optionally gradient. */
 export const Accent: React.FC<{ children: React.ReactNode; size: number; grad?: boolean }> = ({ children, size, grad = true }) => (
-  <span style={{ fontFamily: theme.fonts.display, fontWeight: 600, fontSize: size, letterSpacing: -size * 0.04, color: grad ? theme.colors.lime : undefined }}>
+  <span style={{ fontFamily: theme.fonts.display, fontWeight: 600, fontSize: size, letterSpacing: -size * 0.02, color: grad ? theme.colors.lime : undefined }}>
     {children}
   </span>
 );

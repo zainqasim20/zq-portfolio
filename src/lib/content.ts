@@ -81,6 +81,8 @@ export type Project = {
   year: number | null;
   cover: string | null;
   screenshots: { desktop: string[]; mobile: string[]; full: string[] };
+  /** Screen recordings of the live site (scripts/record-site.mjs). */
+  live?: { desktop: string; mobile: string; recordedAt: string };
   videos: ProjectVideo[];
   outcomes: string[];
   status: string;

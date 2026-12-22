@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium, devices } from "playwright";
+import { HIDE_OVERLAYS, hideFloaters } from "./lib/page-clean.mjs";
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -27,41 +28,6 @@ if (flag("--url")) {
   targets = all
     .filter((p) => p.url && /^https?:/.test(p.url) && !/tiktok\.com|instagram\.com/.test(p.url))
     .filter((p) => !wanted.length || wanted.includes(p.slug));
-}
-
-const HIDE_OVERLAYS = `
-  [id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],[class*="gdpr" i],
-  [id*="popup" i]:not(body):not(html),[class*="popup" i]:not(body):not(html),[class*="newsletter-modal" i],
-  [role="dialog"],[class*="modal" i][class*="show" i],[class*="smartbanner" i],[class*="app-banner" i],
-  [class*="whatsapp" i][class*="float" i],[class*="wa-chat" i],[id*="chat-widget" i],
-  iframe[src*="tawk"],iframe[title*="chat" i],[class*="intercom" i],#hubspot-messages-iframe-container,
-  .modal-backdrop,[aria-modal="true"]{display:none !important;visibility:hidden !important}
-  html,body{overflow:auto !important}
-  *{scroll-behavior:auto !important}`;
-
-// Hide floating widgets (chat bubbles, back-to-top) and centred modals that
-// the CSS list misses. Fixed headers/nav bars at the top are kept.
-async function hideFloaters(page) {
-  await page.evaluate(() => {
-    const vw = innerWidth, vh = innerHeight;
-    for (const el of document.querySelectorAll("body *")) {
-      const cs = getComputedStyle(el);
-      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-      const isHeader = r.top <= 4 && r.height < vh * 0.25;
-      if (isHeader) continue;
-      const small = r.width < 160 && r.height < 160;
-      const label = String(el.className) + " " + el.id;
-      const modal =
-        r.width > vw * 0.5 && r.height > vh * 0.3 &&
-        (r.top > 0 || (cs.position === "fixed" && /modal|popup|overlay|dialog|app-bar|deeplink|download|newsletter|subscribe|promo/i.test(label)));
-      const bottomBar = r.bottom >= vh - 2 && r.height < vh * 0.2 && cs.position === "fixed";
-      if (small || modal || (bottomBar && /cookie|consent|app|download|banner/i.test(el.className + el.id + el.textContent.slice(0, 200)))) {
-        el.style.setProperty("display", "none", "important");
-      }
-    }
-  }).catch(() => {});
 }
 
 async function settle(page) {

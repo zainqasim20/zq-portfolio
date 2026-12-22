@@ -19,7 +19,7 @@ export default function SectionHead({
       <div className="col-span-12 lg:col-span-8">
         <p className="t-label mb-4 flex items-center gap-3 text-fg-3" data-reveal>
           {index && <span className="text-lime">{index}</span>}
-          <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {label}
         </p>
         <SplitLines lines={lines} className="t-h1" />

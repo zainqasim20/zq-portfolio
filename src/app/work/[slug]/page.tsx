@@ -56,8 +56,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const meta = siteMeta(p.slug);
   const desk = p.screenshots.desktop;
   const mob = p.screenshots.mobile;
-  const full = p.screenshots.full.find((f) => f.includes("desktop-full"));
-  const mobFull = p.screenshots.full.find((f) => f.includes("mobile-full"));
   const host = p.url ? new URL(p.url).hostname.replace(/^www\./, "") : null;
 
   const ld = {
@@ -117,15 +115,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {desk[0] ? (
               <div className="flex items-end gap-[3.5%]">
                 <div className="min-w-0 flex-1">
-                  <BrowserFrame src={desk[0]} full={full} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="72vw" />
+                  <BrowserFrame src={desk[0]} video={p.live?.desktop} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="72vw" />
                 </div>
-                {mob[0] && <PhoneFrame src={mob[0]} full={mobFull} alt={`${p.name} homepage on mobile`} className="w-[22%] shrink-0" sizes="22vw" />}
+                {mob[0] && <PhoneFrame src={mob[0]} video={p.live?.mobile} alt={`${p.name} homepage on mobile`} className="w-[22%] shrink-0" sizes="22vw" />}
               </div>
             ) : (
               <BrandPlate name={p.name} accent={p.accent} label={p.type} />
             )}
           </div>
-          {desk[0] && <p className="t-label mt-3 text-fg-3">Real screenshots of the live site. Use “Scroll this site” to explore each screen.</p>}
+          {p.live && <p className="t-label mt-3 text-fg-3">Screen recording of the live site, recorded {p.live.recordedAt}.</p>}
         </div>
       </header>
 
@@ -179,10 +177,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         {mob.length > 0 && (
           <Row label="Mobile experience">
             <div className="grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:gap-10">
-              <PhoneFrame src={mob[0]} alt={`${p.name} on a phone, first screen`} className="sm:w-[240px]" sizes="240px" />
-              {mobFull && <PhoneFrame src={mob[0]} full={mobFull} alt={`${p.name} full mobile page`} className="sm:w-[240px]" sizes="240px" />}
+              {p.live?.mobile && <PhoneFrame src={mob[0]} video={p.live.mobile} alt={`${p.name} live on a phone`} className="sm:w-[240px]" sizes="240px" />}
+              {mob.map((s) => (
+                <PhoneFrame key={s} src={s} alt={`${p.name} on a phone`} className="sm:w-[240px]" sizes="240px" />
+              ))}
             </div>
-            {mobFull && <p className="t-label mt-6 text-fg-3">Right: tap “Scroll this site” to see the whole mobile page.</p>}
           </Row>
         )}
 

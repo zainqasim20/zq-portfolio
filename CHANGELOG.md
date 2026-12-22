@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22 — Round 5: award-level pass
+- Research by two parallel agents (award-winning portfolios, motion sites).
+- New fonts: Clash Display + Satoshi (Fontshare, self-hosted). Anton removed.
+- Light + dark themes (dark default), toggle with circle reveal; lime text turns olive in light mode for AA contrast.
+- Hero: giant centred name with the character in front (3D ZQ logo until the cartoon arrives), frosted stats card, spinning disciplines ring.
+- Project cards play screen recordings of the LIVE sites (new scripts/record-site.mjs), name + "View case study" inside the card.
+- Services: fanned deck of cards that spread on hover. Videos: mixed-shape sideways reel.
+- Motion page rebuilt: floating shapes, kinetic letters, showreel that grows on scroll, opposite marquees, masonry tiles flying in from alternating sides.
+- About stats as a bento; footer with CTA, local time and the giant name centred.
+
 ## 2026-12-21 — Danyal EditX style
 - Anton headings in caps with tilted lime tag accents; Manrope body.
 - Header tabs with lime underline; app-style bottom tab bar on phones.

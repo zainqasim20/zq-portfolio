@@ -1,0 +1,14 @@
+{
+  "id": "ai-workflow-16x9",
+  "title": "How I work with AI agents",
+  "brand": "AI Lab",
+  "project": "ai-agents-automation",
+  "category": "AI workflow",
+  "aspect": "16:9",
+  "src": "/media/videos/ai-workflow/ai-workflow-16x9.mp4",
+  "preview": "/media/videos/ai-workflow/ai-workflow-16x9-preview.mp4",
+  "poster": "/media/videos/ai-workflow/ai-workflow-16x9.jpg",
+  "kind": "portfolio-showcase",
+  "description": "Illustrative animation of my AI-assisted workflow. Not a screen recording.",
+  "order": 5
+}

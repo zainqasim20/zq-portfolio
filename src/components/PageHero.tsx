@@ -5,7 +5,7 @@ export default function PageHero({ label, lines, intro, children }: { label: str
   return (
     <section className="hero-load wrap pt-[calc(var(--header-h)+5vh)] pb-10 md:pb-14">
       <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
-        <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
         {label}
       </p>
       <SplitLines as="h1" lines={lines} className="t-h1 max-w-[22ch]" />

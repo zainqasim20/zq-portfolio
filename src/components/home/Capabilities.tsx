@@ -1,156 +1,126 @@
 import Image from "next/image";
 import AutoVideo from "@/components/media/AutoVideo";
-import SplitLines from "@/components/motion/SplitLines";
+import SectionHead from "@/components/SectionHead";
 import type { Capabilities as Caps, Project, Video } from "@/lib/content";
 
 /**
- * Bento grid of services. Every card shows REAL work as its visual:
- * phone screens (product design), a live site (web), an agent network
- * (AI, conceptual diagram), and a playing showcase video (motion).
+ * Four disciplines as a fanned deck of cards: tilted and overlapping at rest,
+ * they straighten and spread when the deck is hovered; the hovered card lifts.
+ * Each card carries a real visual. Phones get a swipe carousel.
  */
+const TILT = [-3, 1.5, -1.5, 3];
+const TONE = [
+  "bg-accent text-ink", // lime
+  "bg-surface text-fg",
+  "bg-fg text-bg", // inverted
+  "bg-surface text-fg",
+];
+
 export default function Capabilities({ caps, projects, videos }: { caps: Caps; projects: Project[]; videos: Video[] }) {
-  const phones = projects.map((p) => p.screenshots.mobile[0]).filter(Boolean).slice(0, 3) as string[];
-  const site = projects.find((p) => p.slug === "momentum-logistics") ?? projects.find((p) => p.screenshots.desktop[0]);
-  const clip = videos.find((v) => v.preview && v.aspect === "16:9" && v.brand !== site?.name) ?? videos.find((v) => v.preview);
-  const s = Object.fromEntries(caps.services.map((x) => [x.id, x]));
+  const phone = projects.find((p) => p.screenshots.mobile[0])?.screenshots.mobile[0];
+  const site = projects.find((p) => p.screenshots.desktop[0]);
+  const clip = videos.find((v) => v.preview && v.aspect === "9:16") ?? videos.find((v) => v.preview);
 
-  const Head = ({ id, list = false }: { id: string; list?: boolean }) => (
-    <div className="relative z-10">
-      <div className="flex items-center gap-3">
-        <span className="grid h-8 min-w-8 place-items-center rounded-full bg-lime px-2 font-[family-name:var(--ff-display)] text-xs font-semibold text-ink">{s[id].number}</span>
-        <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.2rem,1.8vw,1.7rem)] font-semibold tracking-[-0.03em]">{s[id].title}</h3>
-      </div>
-      <p className="mt-3 max-w-[46ch] text-[0.95rem] text-fg-2">{s[id].text}</p>
-      {list ? (
-        <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
-          {s[id].items.map((it) => (
-            <li key={it} className="flex items-center gap-3 text-[0.95rem]">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime/15 text-[10px] text-lime" aria-hidden>✓</span>
-              {it}
-            </li>
+  const visual = (id: string) => {
+    if (id === "design" && phone)
+      return (
+        <div className="relative mx-auto aspect-[390/844] w-[46%] overflow-hidden rounded-[16px] border-[3px] border-black/80 bg-white shadow-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/c:-rotate-3 group-hover/c:scale-105">
+          <Image quality={90} src={phone} alt="" fill sizes="160px" className="object-cover object-top" />
+        </div>
+      );
+    if (id === "development" && site)
+      return (
+        <div className="w-full overflow-hidden rounded-[12px] border border-line-strong shadow-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/c:scale-105">
+          <div className="flex h-5 items-center gap-1 bg-[#2a2a2c] px-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
+          </div>
+          <div className="relative aspect-[16/11] bg-white">
+            {site.live?.desktop ? (
+              <AutoVideo src={site.live.desktop} poster={site.screenshots.desktop[0]} label="" className="absolute inset-0 h-full w-full object-cover object-top" />
+            ) : (
+              <Image quality={90} src={site.screenshots.desktop[0]} alt="" fill sizes="300px" className="object-cover object-top" />
+            )}
+          </div>
+        </div>
+      );
+    if (id === "ai")
+      return (
+        <svg viewBox="0 0 220 150" className="w-full" aria-hidden>
+          {[
+            [30, 25], [30, 125], [190, 25], [190, 125], [110, 10], [110, 140],
+          ].map(([x, y], i) => (
+            <g key={i}>
+              <path id={`cap-e${i}`} d={`M110 75 L${x} ${y}`} stroke="currentColor" strokeOpacity=".35" strokeWidth="1.2" />
+              <circle r="3" fill="currentColor">
+                <animateMotion dur={`${1.8 + (i % 3) * 0.5}s`} repeatCount="indefinite" begin={`${i * 0.3}s`}>
+                  <mpath href={`#cap-e${i}`} />
+                </animateMotion>
+              </circle>
+              <circle cx={x} cy={y} r="8" fill="none" stroke="currentColor" strokeOpacity=".7" />
+            </g>
           ))}
-        </ul>
-      ) : (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {s[id].items.slice(0, 4).map((it) => (
-            <li key={it} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-fg-2">
-              {it}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-
-  const card = "group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-[#0f0f0f] p-6 transition-[border-color] duration-500 hover:border-lime/40 md:p-8";
+          <circle cx="110" cy="75" r="20" fill="var(--accent)" />
+          <text x="110" y="79.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#080808" fontFamily="var(--ff-display)">AI</text>
+        </svg>
+      );
+    if (id === "motion" && clip)
+      return (
+        <div className="relative mx-auto aspect-[9/14] w-[62%] overflow-hidden rounded-[14px] shadow-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/c:scale-105">
+          <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="absolute inset-0 h-full w-full object-cover" />
+          <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+            <span className="h-1 w-1 rounded-full bg-accent" /> Playing
+          </span>
+        </div>
+      );
+    return null;
+  };
 
   return (
-    <section className="relative z-10 py-16 md:py-24" aria-labelledby="caps-title">
+    <section className="relative z-10 overflow-hidden py-14 md:py-20" aria-labelledby="caps-title">
       <div className="wrap">
-        <div className="grid-12 items-end gap-y-6">
-          <div className="col-span-12 lg:col-span-8">
-            <p className="t-label mb-4 flex items-center gap-3 text-fg-3" data-reveal>
-              <span className="text-lime">02</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
-              What I do
-            </p>
-            <SplitLines as="h2" lines={[<span key="a" id="caps-title">Four disciplines,</span>, <span key="b" className="serif">one workflow.</span>]} className="t-h1" />
-          </div>
-          <p className="col-span-12 text-fg-2 lg:col-span-4 lg:text-right" data-reveal>
-            Each one makes the others faster: designs that are easy to build, builds that are easy to animate, and AI agents that speed up all three.
-          </p>
-        </div>
+        <SectionHead
+          index="02"
+          label="What I do"
+          lines={[<span key="a" id="caps-title">Four disciplines,</span>, <span key="b" className="serif">one workflow.</span>]}
+          aside={<p className="max-w-[40ch]">Designs that are easy to build, builds that are easy to animate, and AI agents that speed up all three.</p>}
+        />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-6 md:gap-5">
-          {/* Product & UX: text + checklist left, fan of real phone screens right */}
-          <article className={`${card} md:col-span-4 md:grid md:grid-cols-[1fr_1.05fr] md:gap-6`} data-reveal>
-            <Head id="design" list />
-            <div aria-hidden className="pointer-events-none relative mt-8 h-[300px] md:mt-0 md:h-auto md:min-h-[380px]">
-              {phones.map((src, i) => (
-                <div
-                  key={src}
-                  className="fan absolute top-1/2 w-[36%] overflow-hidden rounded-[20px] border-[3px] border-[#2c2c2e] bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    left: `${4 + i * 30}%`,
-                    zIndex: i === 1 ? 3 : 1,
-                    ["--r" as string]: `${(i - 1) * 8}deg`,
-                    ["--y" as string]: i === 1 ? "-58%" : "-46%",
-                    ["--hx" as string]: `${(i - 1) * 16}px`,
-                  }}
-                >
-                  <div className="relative aspect-[390/844]">
-                    <Image quality={90} src={src} alt="" fill sizes="(min-width:768px) 13vw, 30vw" className="object-cover object-top" />
-                  </div>
+        <ul className="deck no-scrollbar -mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-6 pt-4 md:mx-0 md:mt-14 md:justify-center md:gap-0 md:overflow-visible md:px-0">
+          {caps.services.map((s, i) => (
+            <li
+              key={s.id}
+              className={`group/c card relative flex w-[78vw] max-w-[340px] shrink-0 snap-center flex-col justify-between rounded-[28px] p-6 shadow-[var(--shadow)] md:w-[25%] md:max-w-none md:p-7 ${TONE[i % 4]} ${i % 2 === 1 ? "border border-line" : ""}`}
+              style={{ ["--r" as string]: `${TILT[i % 4]}deg`, ["--i" as string]: i, zIndex: 4 - i }}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-[family-name:var(--ff-display)] text-sm font-semibold opacity-70">{s.number}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] opacity-60">Discipline</span>
                 </div>
-              ))}
-            </div>
-            <style>{`.fan{transform:translateY(var(--y)) rotate(var(--r))}.group:hover .fan{transform:translate(var(--hx),calc(var(--y) - 10px)) rotate(calc(var(--r) * 1.5))}`}</style>
-          </article>
-
-          {/* Web dev: live site */}
-          <article className={`${card} min-h-[440px] md:col-span-2`} data-reveal style={{ ["--d" as string]: 90 }}>
-            <Head id="development" />
-            {site?.screenshots.desktop[0] && (
-              <div aria-hidden className="relative -mb-10 mt-8 -mr-10 overflow-hidden rounded-tl-[14px] border-l border-t border-white/10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 group-hover:-translate-y-2 md:-mb-12 md:-mr-12">
-                <div className="flex h-6 items-center gap-1 bg-[#2a2a2c] px-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
-                </div>
-                <div className="relative aspect-[16/10]">
-                  <Image quality={90} src={site.screenshots.desktop[0]} alt="" fill sizes="(min-width:768px) 30vw, 90vw" className="object-cover object-left-top" />
-                </div>
+                <h3 className="mt-5 font-[family-name:var(--ff-display)] text-[clamp(1.6rem,2.1vw,2.1rem)] font-semibold leading-[1]">{s.title}</h3>
+                <p className="mt-3 text-[0.92rem] leading-relaxed opacity-75">{s.text}</p>
               </div>
-            )}
-          </article>
-
-          {/* AI: animated agent network (conceptual) */}
-          <article className={`${card} min-h-[420px] md:col-span-2`} data-reveal>
-            <Head id="ai" />
-            <svg viewBox="0 0 300 170" className="mt-8 w-full" aria-hidden>
-              <defs>
-                <radialGradient id="aig" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stopColor="#c8ff3d" stopOpacity=".35" />
-                  <stop offset="1" stopColor="#c8ff3d" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="150" cy="85" r="70" fill="url(#aig)" />
-              {[
-                [40, 30], [40, 140], [260, 30], [260, 140], [150, 10], [150, 160],
-              ].map(([x, y], i) => (
-                <g key={i}>
-                  <path id={`ai-e${i}`} d={`M150 85 L${x} ${y}`} stroke="#c8ff3d" strokeOpacity=".3" strokeWidth="1.2" />
-                  <circle r="3" fill="#c8ff3d">
-                    <animateMotion dur={`${2 + (i % 3) * 0.6}s`} repeatCount="indefinite" begin={`${i * 0.35}s`}>
-                      <mpath href={`#ai-e${i}`} />
-                    </animateMotion>
-                  </circle>
-                  <circle cx={x} cy={y} r="9" fill="#141414" stroke="#c8ff3d" strokeOpacity=".7" />
-                </g>
-              ))}
-              <circle cx="150" cy="85" r="20" fill="#c8ff3d" />
-              <text x="150" y="89" textAnchor="middle" fontSize="11" fontWeight="700" fill="#080808" fontFamily="var(--ff-display)">AI</text>
-            </svg>
-          </article>
-
-          {/* Motion: text + checklist left, a real showcase video playing right */}
-          <article className={`${card} md:col-span-4 md:grid md:grid-cols-[1fr_1.25fr] md:items-center md:gap-8`} data-reveal style={{ ["--d" as string]: 90 }}>
-            <Head id="motion" list />
-            {clip && (
-              <div className="relative mt-8 md:mt-0">
-                <div aria-hidden className="relative aspect-video overflow-hidden rounded-[18px] border border-white/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]">
-                  <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime [animation:pulse-dot_1.6s_ease-in-out_infinite]" />
-                    Playing
-                  </span>
-                </div>
-                <p className="t-label mt-3 text-fg-3">{clip.brand} · portfolio showcase</p>
-              </div>
-            )}
-          </article>
-        </div>
+              <div className="my-6 flex flex-1 items-center">{visual(s.id) ?? <span />}</div>
+              <ul className="flex flex-wrap gap-1.5">
+                {s.items.slice(0, 3).map((it) => (
+                  <li key={it} className="rounded-full border border-current/20 px-2.5 py-1 text-[11px] font-semibold opacity-80">
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
+      <style>{`
+        @media (min-width: 768px) {
+          .deck .card { min-height: 560px; margin-inline: 0.5%; transform: rotate(var(--r)) translateY(calc(var(--i) * 6px)); transition: transform .8s cubic-bezier(.16,1,.3,1), margin .8s cubic-bezier(.16,1,.3,1); }
+          .deck:hover .card { transform: rotate(0deg); margin-inline: .8%; }
+          .deck:hover .card:hover { transform: translateY(-16px) scale(1.02); z-index: 10 !important; }
+        }
+      `}</style>
     </section>
   );
 }

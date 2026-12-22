@@ -1,18 +1,17 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import ScrollScreen from "./ScrollScreen";
+import AutoVideo from "@/components/media/AutoVideo";
 
 /*
- * Realistic device mockups. Both can show a full-length screenshot that the
- * visitor scrolls INSIDE the frame (scroll={true} + full=...), so they can
- * explore a site right on the card without opening the case study.
- * Sizes use container units (cqw) so the chrome scales with the frame.
+ * Realistic device mockups. Pass `video` (a screen recording of the live site)
+ * and the frame plays the real website with all its animations; otherwise it
+ * shows the screenshot. Sizes use container units (cqw) so the chrome scales.
  */
 
 /** Safari-style browser window. */
 export function BrowserFrame({
   src,
-  full,
+  video,
   alt,
   url,
   priority = false,
@@ -21,8 +20,8 @@ export function BrowserFrame({
   style,
 }: {
   src: string;
-  /** Full-length page screenshot: makes the screen scrollable. */
-  full?: string | null;
+  /** Screen recording of the live site (plays muted, loops while visible). */
+  video?: string | null;
   alt: string;
   url?: string | null;
   priority?: boolean;
@@ -53,15 +52,13 @@ export function BrowserFrame({
         )}
         <span className="w-[4cqw]" />
       </div>
-      {full ? (
-        <ScrollScreen label="browser screen" className="aspect-[16/10] bg-white">
-          <Image quality={90} src={full} alt={alt} width={1440} height={9000} sizes={sizes} priority={priority} className="block h-auto w-full" />
-        </ScrollScreen>
-      ) : (
-        <div className="relative aspect-[16/10] bg-white">
+      <div className="relative aspect-[16/10] bg-white">
+        {video ? (
+          <AutoVideo src={video} poster={src} label={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+        ) : (
           <Image quality={90} src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
@@ -69,14 +66,14 @@ export function BrowserFrame({
 /** iPhone-style phone: status bar with Dynamic Island ABOVE the page, so nothing on the site is covered. */
 export function PhoneFrame({
   src,
-  full,
+  video,
   alt,
   className = "",
   sizes = "(min-width: 1024px) 18vw, 40vw",
   style,
 }: {
   src: string;
-  full?: string | null;
+  video?: string | null;
   alt: string;
   className?: string;
   sizes?: string;
@@ -102,15 +99,13 @@ export function PhoneFrame({
               <svg viewBox="0 0 26 12" className="w-[6.6cqw]"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="16" height="8" rx="2" /><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".4" /></svg>
             </span>
           </div>
-          {full ? (
-            <ScrollScreen label="phone screen" compact className="min-h-0 flex-1">
-              <Image quality={90} src={full} alt={alt} width={390} height={7000} sizes={sizes} className="block h-auto w-full" />
-            </ScrollScreen>
-          ) : (
-            <div className="relative min-h-0 flex-1">
+          <div className="relative min-h-0 flex-1">
+            {video ? (
+              <AutoVideo src={video} poster={src} label={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+            ) : (
               <Image quality={90} src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
-            </div>
-          )}
+            )}
+          </div>
           {/* home indicator */}
           <span className="pointer-events-none absolute bottom-[2.2cqw] left-1/2 h-[1.3cqw] w-[34%] -translate-x-1/2 rounded-full bg-black/80" aria-hidden />
         </div>

@@ -30,7 +30,7 @@ export default function BottomTabs() {
                 aria-current={on ? "page" : undefined}
                 className={`relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition-colors ${on ? "text-fg" : "text-fg-3"}`}
               >
-                <span aria-hidden className={`absolute left-1/2 top-0 h-[3px] w-8 -translate-x-1/2 rounded-b-full bg-lime transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`} />
+                <span aria-hidden className={`absolute left-1/2 top-0 h-[3px] w-8 -translate-x-1/2 rounded-b-full bg-accent transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`} />
                 <svg viewBox="0 0 24 24" className={`h-[22px] w-[22px] fill-none stroke-current ${on ? "text-lime" : ""}`} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d={t.d} />
                 </svg>

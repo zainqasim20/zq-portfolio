@@ -46,10 +46,10 @@ export default function AILabPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="relative">
-                  <span className="inline-flex h-10 items-center rounded-full bg-lime px-4 font-[family-name:var(--ff-display)] text-sm font-semibold text-ink">
+                  <span className="inline-flex h-10 items-center rounded-full bg-accent px-4 font-[family-name:var(--ff-display)] text-sm font-semibold text-ink">
                     {String(i + 1).padStart(2, "0")} / {String(PRINCIPLES.length).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.8rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.04em]">{p.t}</h3>
+                  <h3 className="mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.8rem,4vw,3.6rem)] font-semibold leading-[1] tracking-[-0.01em]">{p.t}</h3>
                 </div>
                 <p className="t-lead relative mt-6 text-fg-2 md:mt-0">{p.d}</p>
               </div>

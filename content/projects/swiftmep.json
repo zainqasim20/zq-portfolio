@@ -40,5 +40,10 @@
   },
   "videos": [],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/swiftmep/live-desktop.mp4",
+    "mobile": "/media/projects/swiftmep/live-mobile.mp4",
+    "recordedAt": "2026-12-22"
+  }
 }

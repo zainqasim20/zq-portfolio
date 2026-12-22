@@ -40,7 +40,21 @@
       "/media/projects/gozowo/mobile-full.jpg"
     ]
   },
-  "videos": [],
+  "videos": [
+    {
+      "src": "/media/videos/gozowo/gozowo-showcase-16x9.mp4",
+      "poster": "/media/videos/gozowo/gozowo-showcase-16x9.jpg",
+      "preview": "/media/videos/gozowo/gozowo-showcase-16x9-preview.mp4",
+      "aspect": "16:9",
+      "title": "GoZowo — website showcase",
+      "kind": "portfolio-showcase"
+    }
+  ],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/gozowo/live-desktop.mp4",
+    "mobile": "/media/projects/gozowo/live-mobile.mp4",
+    "recordedAt": "2026-12-22"
+  }
 }

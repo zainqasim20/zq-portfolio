@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { NAV } from "@/lib/site";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header({ cv }: { cv: string }) {
   const pathname = usePathname();
@@ -66,7 +67,7 @@ export default function Header({ cv }: { cv: string }) {
               priority
               className="h-[30px] w-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110"
             />
-            <span className="hidden font-[family-name:var(--ff-display)] text-[1.15rem] sm:inline">Zain Qasim</span>
+            <span className="hidden font-[family-name:var(--ff-display)] text-[1.05rem] font-semibold sm:inline">Zain Qasim</span>
           </Link>
 
           <nav aria-label="Main" className="hidden h-full items-stretch gap-1 md:flex">
@@ -82,7 +83,7 @@ export default function Header({ cv }: { cv: string }) {
                 {n.label}
                 <span
                   aria-hidden
-                  className={`absolute inset-x-4 bottom-0 h-[3px] origin-left rounded-t-full bg-lime transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`absolute inset-x-4 bottom-0 h-[3px] origin-left rounded-t-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive(n.href) ? "scale-x-100" : "scale-x-0 group-hover/n:scale-x-50"
                   }`}
                 />
@@ -91,6 +92,7 @@ export default function Header({ cv }: { cv: string }) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a href={cv} download className="btn btn-ghost hidden !min-h-[40px] !px-4 text-[0.85rem] sm:inline-flex">
               Download CV
             </a>
@@ -125,7 +127,7 @@ export default function Header({ cv }: { cv: string }) {
               <li key={n.href} className="overflow-hidden">
                 <Link
                   href={n.href}
-                  className={`block py-1 font-[family-name:var(--ff-display)] text-[2.2rem] font-semibold leading-[1.1] tracking-[-0.04em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`block py-1 font-[family-name:var(--ff-display)] text-[2.4rem] font-semibold leading-[1.1] tracking-[-0.01em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     open ? "translate-y-0" : "translate-y-full"
                   } ${pathname === n.href ? "text-lime" : "text-fg"}`}
                   style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}

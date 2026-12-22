@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, JetBrains_Mono, Manrope } from "next/font/google";
+import localFont from "next/font/local";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -10,8 +11,25 @@ import Cursor from "@/components/motion/Cursor";
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-const display = Anton({ variable: "--ff-display", subsets: ["latin"], weight: "400", display: "swap" });
-const sans = Manrope({ variable: "--ff-body", subsets: ["latin"], display: "swap" });
+// Clash Display + Satoshi (Fontshare, ITF Free Font Licence: free for commercial use). Self-hosted.
+const display = localFont({
+  variable: "--ff-display",
+  display: "swap",
+  src: [
+    { path: "../fonts/ClashDisplay-500.woff2", weight: "500" },
+    { path: "../fonts/ClashDisplay-600.woff2", weight: "600" },
+    { path: "../fonts/ClashDisplay-700.woff2", weight: "700" },
+  ],
+});
+const sans = localFont({
+  variable: "--ff-body",
+  display: "swap",
+  src: [
+    { path: "../fonts/Satoshi-400.woff2", weight: "400" },
+    { path: "../fonts/Satoshi-500.woff2", weight: "500" },
+    { path: "../fonts/Satoshi-700.woff2", weight: "700" },
+  ],
+});
 const mono = JetBrains_Mono({ variable: "--ff-code", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION =
@@ -52,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f4f4ef" }, { media: "(prefers-color-scheme: dark)", color: "#080808" }],
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -75,12 +93,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');try{var t=localStorage.getItem('zq-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}",
+          }}
+        />
         <SmoothScroll />
         <RevealObserver />
         <Header cv={p.cv} />

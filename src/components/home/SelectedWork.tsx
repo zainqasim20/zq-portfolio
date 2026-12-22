@@ -4,13 +4,13 @@ import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices"
 import type { Project } from "@/lib/content";
 
 /**
- * Homepage teaser: featured projects. The desktop and phone screens are
- * real, scrollable screenshots of the live site, so visitors can explore
- * right here; the title row opens the full case study.
+ * Featured projects. Each card plays a screen recording of the LIVE site in a
+ * browser and a phone, with the name, badges and "View case study" inside the
+ * card. Two equal columns, no dead space.
  */
 export default function SelectedWork({ projects, total }: { projects: Project[]; total: number }) {
   return (
-    <section className="relative z-10 py-16 md:py-24" aria-labelledby="work-title">
+    <section className="relative z-10 py-14 md:py-20" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHead
           index="01"
@@ -23,49 +23,51 @@ export default function SelectedWork({ projects, total }: { projects: Project[];
           }
         />
 
-        <ul className="mt-10 space-y-14 md:mt-14 md:space-y-20">
+        <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-5">
           {projects.map((p, i) => {
             const desk = p.screenshots.desktop[0];
             const mob = p.screenshots.mobile[0];
-            const deskFull = p.screenshots.full.find((f) => f.includes("desktop-full"));
-            const mobFull = p.screenshots.full.find((f) => f.includes("mobile-full"));
             return (
-              <li key={p.slug} className="group">
-                <div
-                  className="clip-reveal relative overflow-hidden rounded-[24px] border border-line p-[4%] transition-[border-color] duration-500 group-hover:border-white/15"
-                  style={{ background: `radial-gradient(100% 90% at 85% 0%, ${p.accent}5c, transparent 62%), radial-gradient(70% 70% at 0% 100%, ${p.accent}22, transparent 70%), #101010` }}
+              <li key={p.slug} data-reveal style={{ ["--d" as string]: (i % 2) * 90 }}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/50"
+                  data-cursor="View"
                 >
-                  <div className="flex items-end gap-[3.5%]">
-                    <div className="min-w-0 flex-1 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+                  <span aria-hidden className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-700 group-hover:opacity-100" style={{ background: `radial-gradient(90% 70% at 90% 100%, ${p.accent}55, transparent 65%)` }} />
+
+                  <div className="relative z-10 p-6 md:p-8 md:pr-56">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="rounded-full bg-fg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bg">{p.categories[0]}</span>
+                      {p.region && <span className="rounded-full border border-line-strong px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg-2">{p.region}</span>}
+                      {p.live && (
+                        <span className="flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_1.6s_ease-in-out_infinite]" />
+                          Live site
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-4 font-[family-name:var(--ff-display)] text-[clamp(1.9rem,3vw,3rem)] font-semibold leading-[0.98]">{p.name}</h3>
+                    <p className="mt-2 max-w-[44ch] text-sm text-fg-2">{p.type}</p>
+
+                  <span className="relative z-20 mt-5 inline-flex md:absolute md:right-7 md:top-7 md:mt-0 items-center gap-2 rounded-full bg-fg px-4 py-2.5 text-sm font-bold text-bg shadow-[var(--shadow)] transition-colors duration-300 group-hover:bg-accent group-hover:text-ink">
+                    View case study
+                    <span aria-hidden className="transition-transform duration-300 group-hover:-rotate-45">→</span>
+                  </span>
+                  </div>
+
+                  <div aria-hidden className="relative z-0 mt-auto flex items-end justify-end gap-[3%] pl-[6%] pt-2">
+                    <div className="w-[78%] translate-y-[8%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-[3%] group-hover:scale-[1.02]">
                       {desk ? (
-                        <BrowserFrame src={desk} full={deskFull} alt={`${p.name} website on desktop`} url={p.url} priority={i === 0} sizes="(min-width:768px) 70vw, 70vw" />
+                        <BrowserFrame src={desk} video={p.live?.desktop} alt="" url={p.url} sizes="(min-width:768px) 40vw, 80vw" className="rounded-b-none" />
                       ) : (
-                        <BrandPlate name={p.name} accent={p.accent} label={p.type} />
+                        <BrandPlate name={p.name} accent={p.accent} />
                       )}
                     </div>
                     {mob && (
-                      <PhoneFrame
-                        src={mob}
-                        full={mobFull}
-                        alt={`${p.name} website on a phone`}
-                        sizes="(min-width:768px) 18vw, 26vw"
-                        className="w-[22%] shrink-0 transition-transform delay-75 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3"
-                      />
+                      <PhoneFrame src={mob} video={p.live?.mobile} alt="" sizes="(min-width:768px) 10vw, 22vw" className="mb-[-14%] mr-[5%] w-[22%] shrink-0 transition-transform delay-75 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[10%]" />
                     )}
                   </div>
-                </div>
-                <Link href={`/work/${p.slug}`} className="group/cs mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-reveal>
-                  <div>
-                    <h3 className="t-h2 transition-colors duration-300 hover:text-lime">{p.name}</h3>
-                    <p className="mt-2 text-fg-2">
-                      {p.type}
-                      {p.region ? ` · ${p.region}` : ""}
-                      <span className="hidden sm:inline"> · Use “Scroll this site” to explore the live pages</span>
-                    </p>
-                  </div>
-                  <span className="btn btn-ghost w-fit shrink-0 group-hover/cs:border-lime group-hover/cs:bg-lime group-hover/cs:text-ink">
-                    View case study <span aria-hidden className="transition-transform duration-300 group-hover/cs:translate-x-1">→</span>
-                  </span>
                 </Link>
               </li>
             );

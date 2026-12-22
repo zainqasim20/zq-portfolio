@@ -50,5 +50,10 @@
     }
   ],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/apex-skyline/live-desktop.mp4",
+    "mobile": "/media/projects/apex-skyline/live-mobile.mp4",
+    "recordedAt": "2026-12-22"
+  }
 }

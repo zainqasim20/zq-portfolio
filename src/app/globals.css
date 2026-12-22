@@ -5,25 +5,27 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   interpolate-size: allow-keywords;
-  /* v3 palette: true black, warm white, one signature lime. */
+  /* Dark theme (default). Light theme overrides below. */
   --bg: #080808;
-  --bg-2: #0f0f0f;
-  --surface: #141414;
-  --surface-2: #1b1b1b;
+  --bg-2: #0e0e0e;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
   --line: #222222;
-  --line-strong: #333333;
-  --fg: #edede8;
-  --fg-2: #a3a39d;
-  --fg-3: #85857f; /* AA on --bg for small labels */
-  --lime: #c8ff3d;
-  --lime-dim: #9fd21f;
-  /* Legacy token names now all resolve to the lime system. */
+  --line-strong: #343434;
+  --fg: #f2f2ee;
+  --fg-2: #a6a6a0;
+  --fg-3: #8a8a84; /* AA (4.9:1) on --bg for small labels */
+  --accent: #c8ff3d; /* lime FILL: buttons, tags, dots (black text on it) */
+  --lime: #c8ff3d; /* lime TEXT / borders: switches to olive in light mode */
+  --glow: rgba(200, 255, 61, 0.22);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  /* Legacy names resolve to the lime system. */
   --blue: var(--lime);
   --blue-hi: var(--lime);
   --violet: var(--lime);
   --coral: var(--lime);
   --mint: var(--lime);
-  --paper: #edede8;
+  --paper: #f2f2ee;
   --ink: #080808;
   --ink-2: #4a4a46;
   --grad: linear-gradient(100deg, #c8ff3d 0%, #e9ffb0 100%);
@@ -37,6 +39,25 @@
   --header-h: 72px;
 
   color-scheme: dark;
+}
+
+/* Light theme: every colour flips; lime stays as a FILL but lime TEXT becomes
+   olive so contrast stays AA (lime on white is ~1.2:1). */
+:root[data-theme="light"] {
+  --bg: #f4f4ef;
+  --bg-2: #ebebe4;
+  --surface: #ffffff;
+  --surface-2: #f1f1eb;
+  --line: #dededa;
+  --line-strong: #c4c4bc;
+  --fg: #0b0b0b;
+  --fg-2: #44443f;
+  --fg-3: #63635c; /* 5.6:1 on --bg */
+  --lime: #4d6b00; /* olive text, 6.3:1 on --bg */
+  --glow: rgba(160, 210, 30, 0.28);
+  --shadow: 0 30px 60px -30px rgba(40, 40, 20, 0.35);
+  --paper: #0b0b0b;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -55,6 +76,7 @@
   --color-coral: var(--coral);
   --color-mint: var(--mint);
   --color-lime: var(--lime);
+  --color-accent: var(--accent);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -67,6 +89,7 @@
 
 html {
   background: var(--bg);
+  transition: background-color 0.4s var(--ease-out);
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--line-strong) var(--bg);
 }
@@ -83,7 +106,7 @@ body {
   overflow-x: clip;
 }
 ::selection {
-  background: var(--lime);
+  background: var(--accent);
   color: #080808;
 }
 
@@ -104,10 +127,10 @@ html.lenis body {
   /* Accent phrase as a tilted lime tag ("MAKE IT YOURS." style). */
   .serif {
     display: inline-block;
-    background: var(--lime);
+    background: var(--accent);
     color: #080808;
-    padding: 0.04em 0.16em 0.02em;
-    border-radius: 0.07em;
+    padding: 0 0.18em 0.04em;
+    border-radius: 0.14em;
     transform: rotate(-2deg);
     box-shadow: 0 0.12em 0.4em -0.12em rgba(200, 255, 61, 0.55);
     margin-block: 0.06em;
@@ -127,43 +150,38 @@ html.lenis body {
 /* ─── Type scale (fluid) ─── */
 .t-mega {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(4rem, 13vw, 13.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-size: clamp(3.6rem, 12.5vw, 14rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 .t-display {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: clamp(2.8rem, 7.4vw, 7.6rem);
   line-height: 0.9;
-  letter-spacing: -0.005em;
-  font-weight: 400;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 .t-h1 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(2.5rem, 5.6vw, 5.6rem);
-  line-height: 0.92;
-  letter-spacing: 0;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-size: clamp(2.3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  font-weight: 600;
 }
 .t-h2 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(1.8rem, 3.2vw, 3.1rem);
-  line-height: 0.98;
-  letter-spacing: 0.005em;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 .t-h3 {
     font-family: var(--ff-display), sans-serif;
-  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-size: clamp(1.2rem, 1.6vw, 1.55rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
 }
 .t-lead {
   font-size: clamp(1.1rem, 1.45vw, 1.45rem);
@@ -323,7 +341,7 @@ html:not(.js) .clip-reveal {
   transform: none;
 }
 .btn-primary {
-  background: var(--lime);
+  background: var(--accent);
   color: #080808;
 }
 .btn-primary::before {
@@ -331,7 +349,7 @@ html:not(.js) .clip-reveal {
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  color: #080808;
+  color: var(--bg);
 }
 .btn-ghost {
   border: 1px solid var(--line-strong);
@@ -438,9 +456,7 @@ html:not(.js) .clip-reveal {
 
 /* Anything set in the display face: condensed caps, single weight. */
 [class*="--ff-display"] {
-  font-weight: 400 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.005em !important;
+  letter-spacing: -0.01em;
 }
 
 .no-scrollbar {
@@ -584,5 +600,115 @@ details[open]::details-content {
   }
   .rotator > span:not(:first-child) {
     visibility: hidden;
+  }
+}
+
+/* Theme switch: circle reveal from the toggle (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.6s var(--ease-in-out);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 90%) var(--ty, 4%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 90%) var(--ty, 4%));
+  }
+}
+
+/* Show one of two theme variants (e.g. the character's dark/light outfit). */
+:root[data-theme="light"] .theme-dark-only,
+:root:not([data-theme="light"]) .theme-light-only {
+  display: none;
+}
+
+/* Spinning ring of words around the hero figure */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin 30s linear infinite;
+}
+
+/* ─── Motion page ─── */
+@keyframes float-shape {
+  to {
+    transform: translate3d(var(--x, 20px), var(--y, -30px), 0) rotate(var(--r, 25deg));
+  }
+}
+.float-shape {
+  animation: float-shape var(--d, 9s) var(--ease-in-out) infinite alternate;
+  will-change: transform;
+}
+@keyframes kin-in {
+  from {
+    transform: translate3d(0, 0.9em, 0) rotate(8deg);
+    opacity: 0;
+  }
+}
+@keyframes kin-bob {
+  50% {
+    transform: translate3d(0, -0.05em, 0);
+  }
+}
+.kin-letter {
+  animation:
+    kin-in 0.9s var(--ease-out) both,
+    kin-bob 3.2s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i) * 70ms), calc(1s + var(--i) * 160ms);
+}
+.kin-letter:nth-child(even) {
+  color: var(--lime);
+}
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Showreel grows to full width as it scrolls into view (where supported). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reel-card {
+      animation: reel-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes reel-grow {
+      from {
+        transform: scale(0.82);
+        border-radius: 56px;
+      }
+      to {
+        transform: scale(1);
+        border-radius: 32px;
+      }
+    }
+    .sd-tile[data-reveal] {
+      opacity: 1;
+      filter: none;
+      transition: none;
+    }
+    .sd-tile {
+      animation: sd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    @keyframes sd-rise {
+      from {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0), 70px, 0) scale(0.9) rotate(var(--rot, 0deg));
+      }
+    }
   }
 }

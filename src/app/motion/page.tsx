@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
 import VideoGallery from "@/components/media/VideoGallery";
-import { getProjects, getVideos } from "@/lib/content";
+import MotionHero from "@/components/motionpage/MotionHero";
+import Marquees from "@/components/motionpage/Marquees";
+import ReelExpand from "@/components/motionpage/ReelExpand";
+import SectionHead from "@/components/SectionHead";
+import { getCapabilities, getVideos } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Motion",
@@ -11,43 +14,57 @@ export const metadata: Metadata = {
   alternates: { canonical: "/motion" },
 };
 
+/**
+ * A page that never sits still: floating shapes, kinetic type, a showreel that
+ * grows as you scroll, opposite-direction marquees, and a gallery whose tiles
+ * fly in from alternating sides.
+ */
 export default function MotionPage() {
   const videos = getVideos();
-  const motionProjects = getProjects().filter((p) => p.categories.some((c) => ["Motion Graphics", "3D Animation", "Video Editing"].includes(c)));
+  const reel = videos.find((v) => v.id === "showreel") ?? videos.find((v) => v.aspect === "16:9");
+  const cats = Array.from(new Set(videos.map((v) => v.category)));
+  const tools = getCapabilities().tools.flatMap((g) => g.items);
 
   return (
-    <div className="page-enter">
-      <PageHero
-        label="Motion & video"
-        lines={["Motion that", <span key="b" className="serif">explains something.</span>]}
-        intro="Video ads, explainers, kinetic typography and UI walkthroughs. 9:16 for social, 16:9 for the web, mastered to -14 LUFS."
-      />
+    <div className="page-enter overflow-hidden">
+      <MotionHero />
+      {reel && <ReelExpand v={reel} />}
+      <Marquees a={["Motion graphics", "Kinetic type", "UI walkthroughs", "3D animation"]} b={cats.length ? cats : ["Short-form video", "Explainers"]} />
 
-      <section className="wrap pb-16 md:pb-24" id="showreel">
-        {videos.length > 0 ? (
+      <section className="wrap pb-14 md:pb-20" id="showreel">
+        <SectionHead index="01" label={`${videos.length} videos`} lines={["Every video,", <span key="b" className="serif">all moving.</span>]} aside={<p className="max-w-[40ch]">Hover a tile to preview it, click to play with sound. Showcase videos are made in my own video studio from the live websites.</p>} />
+        <div className="mt-8 md:mt-12">
           <Suspense>
             <VideoGallery videos={videos} />
           </Suspense>
-        ) : (
-          <div className="grid-12 gap-y-10 border-t border-line pt-12">
-            <div className="col-span-12 md:col-span-5">
-              <p className="t-h3">The video library is being prepared.</p>
-              <p className="mt-4 text-fg-2">
-                Finished client videos and new portfolio showcase videos are added here as they&apos;re ready. In the meantime, these projects include motion work:
-              </p>
-            </div>
-            <ul className="col-span-12 border-t border-line md:col-span-6 md:col-start-7 md:border-t-0">
-              {motionProjects.map((p) => (
-                <li key={p.slug} className="border-b border-line">
-                  <Link href={`/work/${p.slug}`} className="group flex items-baseline justify-between gap-4 py-5">
-                    <span className="text-lg font-medium group-hover:text-lime">{p.name}</span>
-                    <span className="text-right text-sm text-fg-2">{p.services.slice(0, 2).join(" · ")}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-bg-2 py-8" aria-label="Tools I animate with">
+        <div className="flex overflow-hidden whitespace-nowrap" aria-hidden style={{ ["--marquee-speed" as string]: "50s" }}>
+          <div className="marquee flex shrink-0 items-center">
+            {[...tools, ...tools].map((t, i) => (
+              <span key={i} className="flex items-center gap-6 px-6 font-[family-name:var(--ff-display)] text-2xl font-semibold text-fg-2 md:text-3xl">
+                {t}
+                <span className="h-2 w-2 rounded-full bg-accent" />
+              </span>
+            ))}
           </div>
-        )}
+        </div>
+      </section>
+
+      <section className="wrap relative py-20 text-center md:py-28">
+        <h2 className="mx-auto max-w-[16ch] font-[family-name:var(--ff-display)] text-[clamp(2.6rem,7vw,6.5rem)] font-semibold leading-[0.92]" data-reveal>
+          Let&apos;s make your brand <span className="serif">move.</span>
+        </h2>
+        <div className="mt-8 flex justify-center gap-3" data-reveal style={{ ["--d" as string]: 150 }}>
+          <Link href="/contact" className="btn btn-primary">
+            Start a video project <span aria-hidden>→</span>
+          </Link>
+          <Link href="/work" className="btn btn-ghost">
+            See websites
+          </Link>
+        </div>
       </section>
     </div>
   );

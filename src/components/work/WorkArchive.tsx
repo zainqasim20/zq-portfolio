@@ -15,6 +15,8 @@ export type ArchiveItem = {
   categories: string[];
   cover: string | null;
   mobile: string | null;
+  /** Screen recording of the live site, played on hover. */
+  live: string | null;
 };
 
 export default function WorkArchive({ items, categories }: { items: ArchiveItem[]; categories: readonly string[] }) {
@@ -52,7 +54,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
                 aria-pressed={cat === c}
                 onClick={() => setCat(c)}
                 className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 ${
-                  cat === c ? "bg-lime text-ink" : "bg-white/[0.06] text-fg-2 hover:bg-white/[0.12] hover:text-fg"
+                  cat === c ? "bg-accent text-ink" : "bg-white/[0.06] text-fg-2 hover:bg-white/[0.12] hover:text-fg"
                 }`}
               >
                 {c} <sup className="ml-0.5 text-[0.65em] opacity-60">{n}</sup>
@@ -99,17 +101,35 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
             <li key={p.slug} className="[animation:page-in_.6s_var(--ease-out)_both]" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
               <Link
                 href={`/work/${p.slug}`}
-                className="group block overflow-hidden rounded-[22px] border border-line bg-[#101010] transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/40"
+                onPointerEnter={(e) => {
+                  const v = e.currentTarget.querySelector("video");
+                  if (!v || e.pointerType !== "mouse") return;
+                  if (!v.src) v.src = v.dataset.src ?? "";
+                  v.play().catch(() => {});
+                }}
+                onPointerLeave={(e) => e.currentTarget.querySelector("video")?.pause()}
+                className="group block overflow-hidden rounded-[22px] border border-line bg-surface transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/40"
                 data-cursor="View"
               >
-                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: `radial-gradient(120% 90% at 80% 0%, ${p.accent}55, transparent 60%), #0f0f0f` }}>
+                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: `radial-gradient(120% 90% at 80% 0%, ${p.accent}55, transparent 60%), var(--surface)` }}>
                   {p.cover ? (
                     <Image quality={90} src={p.cover} alt={`${p.name} website`} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
-                  ) : (
+                  ) : null}
+                  {p.cover && p.live ? (
+                    <video
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      aria-hidden
+                      data-src={p.live}
+                      className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                  ) : !p.cover ? (
                     <div className="absolute inset-0 grid place-items-center p-6">
                       <span className="t-h2 text-center">{p.name}</span>
                     </div>
-                  )}
+                  ) : null}
                   {p.mobile && (
                     <div className="absolute bottom-[-18%] right-[5%] w-[24%] overflow-hidden rounded-[14px] border-[3px] border-[#2c2c2e] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[14%]">
                       <div className="relative aspect-[390/844] bg-white">
@@ -125,7 +145,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
                     <h2 className="font-[family-name:var(--ff-display)] text-2xl leading-none transition-colors group-hover:text-lime">{p.name}</h2>
                     <p className="mt-2 truncate text-sm text-fg-2">{p.type}</p>
                   </div>
-                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">→</span>
+                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-accent group-hover:text-ink">→</span>
                 </div>
               </Link>
             </li>

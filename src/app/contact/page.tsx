@@ -31,7 +31,7 @@ export default function ContactPage() {
       <section className="hero-load wrap grid-12 gap-y-16 pt-[calc(var(--header-h)+5vh)] pb-16 md:pb-24">
         <div className="col-span-12 lg:col-span-5">
           <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
-            <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             Contact
           </p>
           <SplitLines as="h1" lines={["Have a project", <span key="q" className="serif">in mind?</span>]} className="t-display" />
@@ -47,7 +47,7 @@ export default function ContactPage() {
               <div>
                 <p className="font-[family-name:var(--ff-display)] font-semibold">Zain Qasim</p>
                 <p className="flex items-center gap-2 text-sm text-fg-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-lime [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
                   {p.availability}
                 </p>
               </div>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                   href={c.href}
                   {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   {...(c.label === "CV" ? { download: true } : {})}
-                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] border border-line bg-bg-2 p-5 transition-[border-color,background-color] duration-300 hover:border-lime hover:bg-lime hover:text-ink"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] border border-line bg-bg-2 p-5 transition-[border-color,background-color] duration-300 hover:border-lime hover:bg-accent hover:text-ink"
                 >
                   <span className="flex items-center justify-between text-lime transition-colors group-hover:text-ink">
                     <Icon d={c.icon} />

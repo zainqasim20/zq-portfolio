@@ -20,6 +20,7 @@ export default function WorkPage() {
     categories: p.categories,
     cover: p.cover,
     mobile: p.screenshots.mobile[0] ?? null,
+    live: p.live?.desktop ?? null,
   }));
   return (
     <div className="page-enter">

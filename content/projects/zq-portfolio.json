@@ -48,5 +48,10 @@
   },
   "videos": [],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/zq-portfolio/live-desktop.mp4",
+    "mobile": "/media/projects/zq-portfolio/live-mobile.mp4",
+    "recordedAt": "2026-12-22"
+  }
 }

@@ -4,39 +4,31 @@ All tokens are CSS variables in `src/app/globals.css` and Tailwind theme
 colours (`bg-bg`, `text-fg-2`, `border-line`, `text-blue-hi`, …). Never hard-code
 hex values in components except a project's own brand `accent`.
 
-## Colour (approved 2026-12-21, v3 — Zain: "blue and orange look bad")
+## Colour + themes (v5 — dark default, light optional)
 
-| Token | Hex | Use |
-|---|---|---|
-| `--bg` | `#080808` | Page background (true black) |
-| `--bg-2` / `--surface` | `#0F0F0F` / `#141414` | Cards, raised areas |
-| `--line` / `--line-strong` | `#222222` / `#333333` | Hairlines, borders |
-| `--fg` | `#EDEDE8` | Primary text (warm white) |
-| `--fg-2` / `--fg-3` | `#A3A39D` / `#85857F` | Secondary text / labels (AA) |
-| `--lime` | `#C8FF3D` | The one signature colour: CTAs, accent words, dots, Q of the logo |
+Tokens in `src/app/globals.css`; `:root` is dark, `:root[data-theme="light"]` flips them.
+Toggle: `layout/ThemeToggle.tsx` (header), saved in localStorage `zq-theme`,
+circle-reveal transition via the View Transitions API, no flash (inline script).
 
-Legacy names (`--blue`, `--violet`, `--coral`, `--mint`, `--grad`) still exist
-but all resolve to lime so old markup can't bring the v2 colours back. Use
-`text-lime` / `bg-lime` in new code. Each project keeps its own `accent` for
-its card glow and case-study cover — that is where extra colour comes from.
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` / `--bg-2` | #080808 / #0e0e0e | #f4f4ef / #ebebe4 | page / footer |
+| `--surface` | #121212 | #ffffff | cards |
+| `--fg` / `--fg-2` / `--fg-3` | #f2f2ee / #a6a6a0 / #8a8a84 | #0b0b0b / #44443f / #63635c | text (all AA) |
+| `--accent` | #c8ff3d | #c8ff3d | lime FILL (`bg-accent`), always with black text |
+| `--lime` | #c8ff3d | #4d6b00 | lime TEXT/borders (`text-lime`) — olive in light for contrast |
 
-## Type (v4 — styled after Zain's Danyal EditX site)
+Rule: never use `bg-lime` (removed); fills are `bg-accent`, text accents `text-lime`.
+Use `bg-surface`, `bg-fg text-bg` etc. — no hard-coded hex except device chrome.
+Theme-specific images: classes `theme-dark-only` / `theme-light-only`.
 
-- **Anton** — every heading, UPPERCASE, single weight (condensed, bold).
-  Any element using `font-[family-name:var(--ff-display)]` is forced to
-  uppercase/regular weight in globals.css.
-- **Manrope** — body text and `t-label`.
-- `.serif` = the key phrase as a **tilted lime tag** (like "MAKE IT YOURS.").
-  Use it once per heading.
-- Logo letters stay Unbounded (outlines in zq-paths.ts), not Anton.
+## Type (v5)
 
-## App-like navigation (v4)
-
-- Desktop header: tabs with a lime underline under the active page.
-- Phones: bottom tab bar (Home, Projects, Motion, AI Lab, Contact) in
-  `layout/BottomTabs.tsx`; About + CV stay in the top menu.
-- Projects page: one-row swipeable filter chips (lime = active), search,
-  and clean cards with category/region badges and a phone screenshot.
+- **Clash Display** (500/600/700) — headings, mixed case, tight but not touching.
+- **Satoshi** (400/500/700) — body and `t-label`.
+- Both from Fontshare (ITF Free Font Licence, free for commercial use), self-hosted
+  in `src/fonts/` via `next/font/local`.
+- `.serif` = key phrase as a tilted lime tag (always `--accent` fill).
 
 ## Logo (v4 — Zain: "no cuts, no overlap, real depth")
 
