@@ -2,13 +2,13 @@
   {
     "slug": "zq-portfolio",
     "ok": true,
-    "seconds": 79,
+    "seconds": 57,
     "colors": [
       "#c8ff3d"
     ],
     "fonts": [
-      "Space Grotesk",
-      "Unbounded"
+      "sans",
+      "display"
     ]
   }
 ]

@@ -455,6 +455,14 @@ html:not(.js) .clip-reveal {
 }
 
 /* Anything set in the display face: condensed caps, single weight. */
+[class*="--ff-display"],
+.t-mega,
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3 {
+  word-spacing: 0.08em;
+}
 [class*="--ff-display"] {
   letter-spacing: -0.01em;
 }
