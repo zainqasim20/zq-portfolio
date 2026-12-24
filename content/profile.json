@@ -13,7 +13,7 @@
   "phone": "+92 305 5286140",
   "whatsapp": "https://wa.me/923055286140",
   "cv": "/documents/zain-qasim-cv.pdf",
-  "portrait": "/media/profile/zain-avatar.webp",
+  "portrait": "/media/profile/zain-avatar-v3.webp",
   "socials": [
     { "label": "LinkedIn", "url": "https://linkedin.com/in/zain-qasim-9zq" },
     { "label": "Behance", "url": "https://behance.net/zainqasim20" },
@@ -30,7 +30,6 @@
     { "value": 8, "suffix": "+", "label": "Brands served" },
     { "value": 40, "suffix": "+", "label": "Short-form videos" },
     { "value": 10, "suffix": "+", "label": "Features shipped" },
-    { "value": 4, "suffix": "+", "label": "Products on one design system" },
-    { "value": 3, "prefix": "6→", "suffix": "", "label": "Booking flow screens, simplified" }
+    { "value": 4, "suffix": "+", "label": "Products on one design system" }
   ]
 }

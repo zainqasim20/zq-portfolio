@@ -14,6 +14,8 @@ import type { Profile } from "@/lib/content";
  * self-typing intro in a selection box bottom-right. Numbers row below.
  */
 const WORD = "PORTFOLIO";
+// hover colour per letter (no blue/orange — Zain's palette rule)
+const HUES = ["#c8ff3d", "#3ddc84", "#b69cff", "#ff7ab6", "#fde047", "#5eead4", "#f87171", "#e879f9", "#a3e635"];
 
 export default function Hero({ p, projectCount }: { p: Profile; projectCount: number; hasShowreel: boolean }) {
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
@@ -36,15 +38,15 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
         {/* the giant word */}
         <p aria-hidden className="hero-word relative z-[1] mt-4 select-none whitespace-nowrap text-center font-[family-name:var(--ff-display)] text-[15.6vw] font-bold leading-[0.8] tracking-[-0.045em] lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+1vh)] lg:mt-0 lg:text-[16.6vw]">
           {WORD.split("").map((c, i) => (
-            <span key={i} style={{ ["--i" as string]: i }}>
-              {c}
+            <span key={i} style={{ ["--i" as string]: i, ["--c" as string]: HUES[i % HUES.length] }}>
+              <span>{c}</span>
             </span>
           ))}
         </p>
 
         {/* Zain, real photo */}
-        <div className="relative z-[2] mx-auto -mt-[12vw] h-[62svh] w-full max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82%] lg:max-w-none lg:-translate-x-1/2" data-reveal style={{ ["--d" as string]: 200 }}>
-          <Image src="/media/profile/zain-cutout.webp" alt="Zain Qasim" fill priority quality={92} sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom" />
+        <div className="pointer-events-none relative z-[2] mx-auto -mt-[12vw] h-[62svh] w-full max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82%] lg:max-w-none lg:-translate-x-1/2" data-reveal style={{ ["--d" as string]: 200 }}>
+          <Image src="/media/profile/zain-hero.webp" alt="Zain Qasim" fill priority quality={92} sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom" />
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-bg to-transparent" />
         </div>
 

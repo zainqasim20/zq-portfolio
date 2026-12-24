@@ -739,25 +739,35 @@ details[open]::details-content {
   mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
   opacity: 0.6;
 }
-.hero-word span {
+.hero-word > span {
   display: inline-block;
-  color: transparent;
+  color: color-mix(in srgb, var(--fg) 7%, transparent);
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 45%, transparent);
-  animation: hero-fill 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(0.35s + var(--i) * 0.11s);
+  transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1), color 0.25s, -webkit-text-stroke-color 0.25s;
+  cursor: default;
 }
-.hero-word span:first-child { animation-name: hero-fill-solid; }
-@keyframes hero-fill {
-  0% { color: transparent; transform: translateY(18%); opacity: 0; }
-  60% { color: var(--fg); opacity: 1; }
-  100% { color: color-mix(in srgb, var(--fg) 7%, transparent); transform: none; opacity: 1; }
+.hero-word > span:first-child { color: var(--fg); -webkit-text-stroke-color: var(--fg); }
+/* hover: the letter hops up and lights up in its own colour */
+.hero-word > span:hover {
+  transform: translateY(-9%) rotate(-3deg);
+  color: var(--c);
+  -webkit-text-stroke-color: var(--c);
+  transition-duration: 0.3s, 0.15s, 0.15s;
 }
-@keyframes hero-fill-solid {
-  0% { color: transparent; transform: translateY(18%); opacity: 0; }
-  100% { color: var(--fg); transform: none; opacity: 1; }
+.hero-word > span:nth-child(even):hover { transform: translateY(-9%) rotate(3deg); }
+/* load: letters rise in one by one (inner span, so hover colours still work) */
+.hero-word > span > span {
+  display: inline-block;
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.35s + var(--i) * 0.09s);
+}
+@keyframes hero-rise {
+  from { transform: translateY(22%); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 @keyframes blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-word span { animation: none; color: color-mix(in srgb, var(--fg) 7%, transparent); }
-  .hero-word span:first-child { color: var(--fg); }
+  .hero-word > span > span { animation: none; }
+  .hero-word > span { transition: color 0.2s; }
+  .hero-word > span:hover { transform: none; }
 }

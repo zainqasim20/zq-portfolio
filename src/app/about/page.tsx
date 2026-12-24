@@ -4,6 +4,7 @@ import Monogram from "@/components/brand/Monogram";
 import Counter from "@/components/motion/Counter";
 import SectionHead from "@/components/SectionHead";
 import SplitLines from "@/components/motion/SplitLines";
+import ToolLogo from "@/components/about/ToolLogo";
 import { formatMonth, getCapabilities, getEducation, getExperience, getProfile } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -44,7 +45,7 @@ export default function AboutPage() {
         <div className="col-span-12 lg:col-span-4 lg:col-start-9">
           <div className="clip-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-bg-2">
             {p.portrait ? (
-              <Image quality={90} src="/media/profile/zain-cutout.webp" alt="Zain Qasim" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-contain object-bottom pt-6" priority />
+              <Image quality={90} src="/media/profile/zain-hero.webp" alt="Zain Qasim" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-contain object-bottom pt-6" priority />
             ) : (
               <div className="absolute inset-0 flex flex-col justify-between p-8" style={{ background: "radial-gradient(90% 70% at 80% 10%, #c8ff3d22, transparent 60%), radial-gradient(70% 60% at 0% 100%, #c8ff3d10, transparent 60%)" }}>
                 <Monogram size={56} />
@@ -124,49 +125,65 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="wrap grid-12 gap-y-12 border-t border-line py-16 md:py-24">
-        <div className="col-span-12 md:col-span-6">
-          <h2 className="t-label text-fg-3">Education</h2>
-          {edu.education.map((e) => (
-            <div key={e.degree} className="mt-6" data-reveal>
-              <p className="t-h3">{e.degree}</p>
-              <p className="mt-1 text-fg-2">{e.school}</p>
-              <p className="t-label mt-2 text-fg-3">
-                {formatMonth(e.start)} — {formatMonth(e.end)}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="col-span-12 md:col-span-6">
-          <h2 className="t-label text-fg-3">Certifications</h2>
-          <ul className="mt-6 space-y-6">
-            {edu.certifications.map((c) => (
-              <li key={c.name} data-reveal>
-                <p className="t-h3">{c.name}</p>
-                <p className="mt-1 text-fg-2">
-                  {c.issuer}, {c.year} — {c.detail}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className="wrap border-t border-line py-16 md:py-24">
-        <SectionHead label="Toolkit" lines={["Tools I use."]} />
-        <div className="mt-12 grid grid-cols-2 gap-10 md:grid-cols-4">
-          {caps.tools.map((g) => (
-            <div key={g.group} data-reveal>
-              <p className="t-label text-fg-3">{g.group}</p>
-              <ul className="mt-4 space-y-2">
+        <SectionHead label="Toolkit" lines={["Tools I use", <span key="b" className="serif">every day.</span>]} />
+        <div className="mt-10 space-y-8 md:mt-14">
+          {caps.tools.map((g, gi) => (
+            <div key={g.group} className="grid gap-4 md:grid-cols-[160px_1fr] md:items-center" data-reveal style={{ ["--d" as string]: gi * 80 }}>
+              <p className="t-label flex items-center gap-2 text-fg-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+                {g.group}
+              </p>
+              <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
                 {g.items.map((t) => (
-                  <li key={t} className="text-lg">
-                    {t}
+                  <li key={t} className="group flex h-[108px] flex-col items-center justify-center gap-2.5 rounded-[20px] border border-line bg-surface px-2 text-center transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.34,1.6,0.5,1)] hover:-translate-y-1.5 hover:rotate-[-2deg] hover:border-lime/60 hover:bg-surface-2">
+                    <ToolLogo name={t} className="text-fg transition-colors duration-300 group-hover:text-lime" />
+                    <span className="text-[13px] font-semibold text-fg-2 group-hover:text-fg">{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="wrap grid gap-10 border-t border-line py-16 md:grid-cols-2 md:gap-6 md:py-24">
+        <div>
+          <h2 className="t-label text-fg-3">Education</h2>
+          {edu.education.map((e) => (
+            <div key={e.degree} className="mt-6 flex items-center gap-5 rounded-[24px] border border-line bg-surface p-6 md:p-7" data-reveal>
+              <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-white p-2.5 shadow-[var(--shadow)]">
+                <Image src="/media/logos/uaf.webp" alt="University of Agriculture, Faisalabad emblem" width={56} height={63} className="h-auto w-full" />
+              </span>
+              <div>
+                <p className="font-[family-name:var(--ff-display)] text-[1.4rem] font-semibold leading-tight">{e.degree}</p>
+                <p className="mt-1 text-fg-2">{e.school}</p>
+                <p className="t-label mt-2 text-fg-3">
+                  {formatMonth(e.start)} — {formatMonth(e.end)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div>
+          <h2 className="t-label text-fg-3">Certifications</h2>
+          <ul className="mt-6 space-y-4">
+            {edu.certifications.map((c) => (
+              <li key={c.name} className="flex items-start gap-5 rounded-[24px] border border-line bg-surface p-6 md:p-7" data-reveal>
+                <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-[#f0eee6] text-[#d97757] shadow-[var(--shadow)]">
+                  <ToolLogo name={/code/i.test(c.name) ? "Claude Code" : "Claude"} size={34} />
+                </span>
+                <div>
+                  <p className="font-[family-name:var(--ff-display)] text-[1.4rem] font-semibold leading-tight">{c.name}</p>
+                  <p className="mt-1 flex items-center gap-2 text-sm text-fg-2">
+                    <ToolLogo name="Anthropic" size={14} className="text-fg" />
+                    {c.issuer} · {c.year}
+                  </p>
+                  <p className="mt-2 text-fg-2">{c.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

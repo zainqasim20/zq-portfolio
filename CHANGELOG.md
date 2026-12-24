@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Smart-casual hero photo, letter hover, About logos
+- Hero photo re-edited in ChatGPT: open charcoal blazer over a white tee, relaxed light-grey chinos, both hands in pockets (face unchanged) → `public/media/profile/zain-hero.webp`.
+- PORTFOLIO letters: hover makes each letter hop up and light up in its own colour (lime, parrot green, purple, pink, yellow, mint, coral, orchid; no blue/orange).
+- About: toolkit is now a grid of logo tiles (Simple Icons; letter badges for brands it doesn't carry), education card with the University of Agriculture Faisalabad emblem, certification cards with the Claude/Anthropic marks.
+- Removed the "6→3 booking flow screens" number tile (Zain found it confusing; the line stays in his Douxl experience from the CV).
+
 ## 2026-12-24 — Real-photo hero (after Zain's "design engineer portfolio" reel)
 - Zain dropped the mascot ("keep me real"). Mascot, 3D stage, pose images and three.js removed from the site (sources stay in scripts/; restore from git ee41ad6 if ever needed).
 - New photo (cream cardigan) restyled in ChatGPT: background removed, black-and-white studio light, thin lime rim light; keyed by `scripts/portrait-key.mjs` → `public/media/profile/zain-cutout.webp` + `zain-avatar.webp`.
