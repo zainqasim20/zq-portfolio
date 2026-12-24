@@ -138,7 +138,7 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
     const sy = b.top + ARM.y * b.h;
     const tx = to.left + to.width / 2;
     const ty = to.top + to.height / 2 + 2;
-    const thick = Math.max(10, ARM.thick * b.w);
+    const thick = Math.max(26, ARM.thick * b.w); // a real arm, never a thin line
     const dist = Math.hypot(tx - sx, ty - sy) || 1;
     const nx = -(ty - sy) / dist;
     const ny = (tx - sx) / dist;
@@ -155,9 +155,10 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
     sleeve.setAttribute("stroke-width", String(thick));
     const shine = document.createElementNS(NS, "path");
     shine.setAttribute("fill", "none");
-    shine.setAttribute("stroke", "rgba(255,255,255,0.12)");
+    shine.setAttribute("stroke", "rgba(255,255,255,0.16)");
     shine.setAttribute("stroke-linecap", "round");
-    shine.setAttribute("stroke-width", String(thick * 0.26));
+    shine.setAttribute("stroke-width", String(thick * 0.18));
+    shine.setAttribute("transform", `translate(${-thick * 0.18} ${-thick * 0.18})`);
     const hand = document.createElementNS(NS, "g");
     const k = thick / 20; // hand drawn for a 20px-thick sleeve
     hand.innerHTML = `
