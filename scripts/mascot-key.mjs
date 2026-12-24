@@ -82,3 +82,13 @@ for (const { k, buf } of placed) {
   console.log("→", `${OUT}/${pose}.webp`);
 }
 console.log("crop", { left, top, width, height });
+
+// "reach" pose: the pointing pose with the hand cut off at the wrist. The site
+// draws a stretchy sleeve + hand from the wrist (Mascot.tsx ARM) to the link.
+if (fs.existsSync(path.join(OUT, "point.webp"))) {
+  const { data, info } = await sharp(path.join(OUT, "point.webp")).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const cutY = Math.round(info.height * 0.126), cutX = Math.round(info.width * 0.3);
+  for (let y = 0; y < cutY; y++) for (let x = 0; x < cutX; x++) data[(y * info.width + x) * 4 + 3] = 0;
+  await sharp(data, { raw: info }).webp({ quality: 90, alphaQuality: 95 }).toFile(path.join(OUT, "reach.webp"));
+  console.log("→", `${OUT}/reach.webp`);
+}

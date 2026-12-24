@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import CopyEmail from "@/components/contact/CopyEmail";
@@ -15,21 +13,15 @@ import { NAV } from "@/lib/site";
 export default function Footer() {
   const p = getProfile();
   const year = new Date().getFullYear();
-  const mascot = fs.existsSync(path.join(process.cwd(), "public/media/mascot/wave.webp")) ? "/media/mascot/wave.webp" : null;
   const link = "link-u text-[1.05rem] font-medium text-fg-2 hover:text-fg";
   return (
     <footer className="relative z-10 overflow-hidden border-t border-line bg-bg-2">
-      <div className="wrap pt-4 md:pt-8">
+      <div className="wrap pt-10 md:pt-16">
         {/* call to action panel */}
-        <div className="relative mt-16 p-7 text-ink md:p-12 lg:p-14 lg:pr-[300px]" data-reveal>
-          <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[32px] bg-accent md:rounded-[40px]">
-            <span className="absolute inset-0 opacity-20 [background-image:radial-gradient(#080808_1px,transparent_1px)] [background-size:16px_16px]" />
-            <span className="absolute -left-16 -top-16 h-64 w-64 rounded-full border-[14px] border-ink/10" />
-          </div>
-          {mascot && (
-            <Image src={mascot} alt="" width={720} height={1306} className="pointer-events-none absolute bottom-0 right-[3%] hidden h-[128%] w-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)] lg:block" />
-          )}
-          <div className="relative grid items-end gap-8 xl:grid-cols-[1fr_auto]">
+        <div className="relative overflow-hidden rounded-[32px] bg-accent p-7 text-ink md:rounded-[40px] md:p-12 lg:p-14" data-reveal>
+          <span aria-hidden className="absolute inset-0 opacity-20 [background-image:radial-gradient(#080808_1px,transparent_1px)] [background-size:16px_16px]" />
+          <span aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[14px] border-ink/10" />
+          <div className="relative grid items-end gap-8 lg:grid-cols-[1fr_auto]">
             <div>
               <p className="t-label flex items-center gap-2 text-ink/70">
                 <span className="h-1.5 w-1.5 rounded-full bg-ink [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
@@ -48,7 +40,7 @@ export default function Footer() {
                 />
               </div>
             </div>
-            <div className="flex flex-wrap gap-3 xl:flex-col xl:items-stretch">
+            <div className="flex flex-wrap gap-3 lg:flex-col lg:items-stretch">
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-[#f2f2ee] transition-transform hover:-translate-y-0.5">
                 Start a project <span aria-hidden>→</span>
               </Link>

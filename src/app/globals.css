@@ -741,20 +741,22 @@ details[open]::details-content {
   transform-origin: 50% 100%;
   animation: mascot-breathe 3.4s ease-in-out infinite;
 }
-.mascot-shadow { animation: mascot-shadow 3.4s ease-in-out infinite; }
 @keyframes mascot-breathe {
   0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
   50% { transform: translateY(-6px) scale(1.006, 1.014) rotate(-0.6deg); }
 }
-@keyframes mascot-shadow {
-  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
-  50% { transform: translateX(-50%) scale(0.92); opacity: 0.6; }
-}
-.mascot-hand {
+.mascot-arm {
   position: fixed;
+  inset: 0;
   z-index: 200;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+.mascot-dock { animation: dock-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes dock-in {
+  from { transform: translateY(30px) scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 .mascot-tap {
   outline: 2px solid var(--accent);
@@ -776,5 +778,5 @@ details[open]::details-content {
   to { transform: scale(1.5); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mascot-body, .mascot-shadow { animation: none; }
+  .mascot-body, .mascot-dock { animation: none; }
 }

@@ -8,6 +8,15 @@ import BottomTabs from "@/components/layout/BottomTabs";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import Cursor from "@/components/motion/Cursor";
+import fs from "node:fs";
+import path from "node:path";
+import Mascot, { type Pose } from "@/components/mascot/Mascot";
+
+// Mascot pose images (scripts/mascot-key.mjs)
+const POSES: Pose[] = ["idle", "wave", "point", "talk", "listen", "reach"];
+const mascotPoses = Object.fromEntries(
+  POSES.filter((p) => fs.existsSync(path.join(process.cwd(), "public/media/mascot", `${p}.webp`))).map((p) => [p, `/media/mascot/${p}.webp`]),
+) as Partial<Record<Pose, string>>;
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -112,6 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <BottomTabs />
+        {mascotPoses.wave && <Mascot poses={mascotPoses} />}
         <Cursor />
         <div className="grain" aria-hidden />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />

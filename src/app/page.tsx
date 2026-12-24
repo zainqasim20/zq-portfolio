@@ -2,7 +2,6 @@ import Hero from "@/components/home/Hero";
 import Band from "@/components/home/Band";
 import SelectedWork from "@/components/home/SelectedWork";
 import Capabilities from "@/components/home/Capabilities";
-import VideoStrip from "@/components/home/VideoStrip";
 import { getCapabilities, getProfile, getProjects, getVideos } from "@/lib/content";
 
 /**
@@ -21,7 +20,6 @@ export default function Home() {
       <SelectedWork projects={featured} total={projects.length} />
       <Band />
       <Capabilities caps={getCapabilities()} projects={featured} videos={videos} />
-      <VideoStrip videos={videos} />
     </div>
   );
 }

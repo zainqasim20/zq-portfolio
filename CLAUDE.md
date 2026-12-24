@@ -71,6 +71,11 @@ reply in English, in simple words.**
    `assets/originals/mascot/`, processed by `scripts/mascot-key.mjs`). Work
    section = sticky stacking project cards (not a 2x2 grid); disciplines =
    numbered list + big stage; videos = one big player + playlist.
+   Round 8: sticky stack, tab list and video player all called OUTDATED /
+   removed. Now: projects = sideways scroll gallery, disciplines = bento,
+   no video section on home, no mascot in footer CTA, no glow/box behind
+   the mascot. Mascot lives on every page and his arm stretches to links.
+   He wants a REAL rigged 3D mascot that walks (pending: needs a 3D service).
 
 ## Commands
 

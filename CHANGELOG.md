@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Round 8: mascot everywhere, stretchy arm, new sections
+- Mascot is one site-wide character (layout): big in the homepage hero (no box, no glow), docks in the bottom-right corner on scroll and on every other page; tap him for a page menu + mic.
+- Opening a page: his arm stretches like rubber from his wrist to the menu link, taps it, snaps back ("reach" pose = pointing pose without the hand).
+- Projects: sideways scroll-driven gallery of full-bleed live sites (swipe on phones). Disciplines: bento grid + tools strip.
+- Removed the video section from the homepage and the mascot from the footer CTA (footer back to the approved version).
+
 ## 2026-12-24 — Round 7: talking 3D mascot, new sections
 - New mascot made in ChatGPT Images from Zain's photo: polished 3D character, full body, slim face, black blazer + lime pocket square. Five matching poses (standing, waving, pointing, talking, listening), cut out and lined up by the feet (`scripts/mascot-key.mjs`).
 - Hero mascot breathes, tilts in 3D toward the mouse, waves hello, and listens: "Talk to me" uses the browser's speech recognition (Chrome/Edge); say "open about / projects / motion / AI lab / contact" (or "dark/light mode") and he points up, a lime hand flies to the menu link, taps it and the page opens. Quick chips do the same without voice.
