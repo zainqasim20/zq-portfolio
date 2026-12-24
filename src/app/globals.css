@@ -745,6 +745,15 @@ details[open]::details-content {
   0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
   50% { transform: translateY(-6px) scale(1.006, 1.014) rotate(-0.6deg); }
 }
+.mascot3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 55;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
 .mascot-arm {
   position: fixed;
   inset: 0;

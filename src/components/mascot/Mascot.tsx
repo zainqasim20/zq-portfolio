@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import type { Act, Stage } from "./stage3d";
 
 /*
  * Zain's mascot — one character for the whole site.
@@ -47,7 +48,7 @@ type Rec = {
 const easeOutBack = (t: number) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
 const easeInCubic = (t: number) => t * t * t;
 
-export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>> }) {
+export default function Mascot({ poses, glb }: { poses: Partial<Record<Pose, string>>; glb?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const [pose, setPose] = useState<Pose>("wave");
@@ -62,6 +63,8 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
   const fig = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const busy = useRef(false);
+  const stage = useRef<Stage | null>(null);
+  const [is3d, setIs3d] = useState(false);
 
   const all = (Object.keys(poses) as Pose[]).filter((p) => poses[p]);
   const shown: Pose = poses[pose] ? pose : "wave";
@@ -80,6 +83,40 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
     setCanListen(!!(W.SpeechRecognition || W.webkitSpeechRecognition));
     return () => clearTimeout(timer.current);
   }, [settle]);
+
+  // the real 3D character (falls back to the pose pictures without WebGL)
+  useEffect(() => {
+    if (!glb || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let alive = true;
+    try {
+      const c = document.createElement("canvas");
+      if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
+    } catch {
+      return;
+    }
+    import("./stage3d")
+      .then((m) => m.createStage(glb))
+      .then((st) => {
+        if (!alive) return st.dispose();
+        stage.current = st;
+        setIs3d(true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      stage.current?.dispose();
+      stage.current = null;
+    };
+  }, [glb]);
+
+  // tell the 3D stage which box to stand on, and what to do
+  useEffect(() => {
+    stage.current?.setBox(hidden ? null : fig.current);
+  });
+  useEffect(() => {
+    const map: Record<Pose, Act> = { idle: "idle", wave: "wave", talk: "talk", listen: "listen", point: "idle", reach: "idle" };
+    stage.current?.setAct(map[pose]);
+  }, [pose, is3d]);
 
   // find the hero slot on each page; watch whether it's on screen
   useEffect(() => {
@@ -228,6 +265,16 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
         setPose("wave");
         settle(1800);
       };
+      if (link && stage.current) {
+        setPose("idle");
+        stage.current
+          .reach(link.getBoundingClientRect(), () => {
+            link.classList.add("mascot-tap");
+            setTimeout(() => link.classList.remove("mascot-tap"), 300);
+          })
+          .then(finish);
+        return;
+      }
       if (!link || !fig.current || !poses.reach || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setPose("point");
         setTimeout(finish, 900);
@@ -333,7 +380,7 @@ export default function Mascot({ poses }: { poses: Partial<Record<Pose, string>>
   const figure = (
     <div ref={fig} className="mascot-tilt relative h-full w-full">
       <button type="button" onClick={poke} aria-label="Zain's mascot: say hi or open the menu" className="mascot-body absolute inset-0 block">
-        {all.map((p) => (
+        {!is3d && all.map((p) => (
           <Image
             key={p}
             src={poses[p]!}

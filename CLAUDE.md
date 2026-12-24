@@ -75,7 +75,9 @@ reply in English, in simple words.**
    removed. Now: projects = sideways scroll gallery, disciplines = bento,
    no video section on home, no mascot in footer CTA, no glow/box behind
    the mascot. Mascot lives on every page and his arm stretches to links.
-   He wants a REAL rigged 3D mascot that walks (pending: needs a 3D service).
+   Real 3D mascot (Zain: free only, no paid tools, build it in Blender):
+   `scripts/blender/mascot3d_build.py` makes `public/media/mascot3d/zain.glb`
+   from the A-pose picture; `components/mascot/stage3d.ts` animates it.
 
 ## Commands
 
@@ -84,6 +86,8 @@ npm run dev                                   # local preview, http://localhost:
 npm run build                                 # production build + type check
 node scripts/capture-website.mjs <slug>       # screenshots of a project's live site
 node scripts/record-site.mjs <slug>           # screen-record the live site (desktop + phone MP4)
+node scripts/mascot3d-mask.mjs                # 3D mascot: cut out assets/originals/mascot3d/apose.png
+blender -b -P scripts/blender/mascot3d_build.py -- assets/originals/mascot3d/apose-cut.png scripts/blender/mascot_landmarks.json public/media/mascot3d/zain.glb
 node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths

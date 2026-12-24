@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Real 3D mascot, built in Blender
+- Zain wanted a real 3D mascot that walks and reaches, free with no limits. Online image-to-3D tools (Meshy, Tripo) lock downloads behind paid plans, so the model is now built locally in Blender.
+- Pipeline: ChatGPT A-pose picture → `scripts/mascot3d-mask.mjs` (cut-out) → `scripts/blender/mascot3d_build.py` (outline inflated into a rounded 3D body, picture as texture, humanoid skeleton from `scripts/blender/mascot_landmarks.json`, per-body-part weights, arms/legs cut free) → `public/media/mascot3d/zain.glb`.
+- Site: `components/mascot/stage3d.ts` (three.js, one transparent full-window canvas). He breathes, turns toward the mouse, waves, talks, listens, WALKS between the hero and the corner dock, and when opening a page his real arm turns to the menu link and the bones stretch until the finger taps it. Falls back to the pose pictures without WebGL or with reduced motion.
+
 ## 2026-12-24 — Round 8: mascot everywhere, stretchy arm, new sections
 - Mascot is one site-wide character (layout): big in the homepage hero (no box, no glow), docks in the bottom-right corner on scroll and on every other page; tap him for a page menu + mic.
 - Opening a page: his arm stretches like rubber from his wrist to the menu link, taps it, snaps back ("reach" pose = pointing pose without the hand).

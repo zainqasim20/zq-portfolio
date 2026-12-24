@@ -121,7 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <BottomTabs />
-        {mascotPoses.wave && <Mascot poses={mascotPoses} />}
+        {mascotPoses.wave && <Mascot poses={mascotPoses} glb={fs.existsSync(path.join(process.cwd(), "public/media/mascot3d/zain.glb")) ? "/media/mascot3d/zain.glb" : undefined} />}
         <Cursor />
         <div className="grain" aria-hidden />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
