@@ -75,9 +75,10 @@ reply in English, in simple words.**
    removed. Now: projects = sideways scroll gallery, disciplines = bento,
    no video section on home, no mascot in footer CTA, no glow/box behind
    the mascot. Mascot lives on every page and his arm stretches to links.
-   Real 3D mascot (Zain: free only, no paid tools, build it in Blender):
-   `scripts/blender/mascot3d_build.py` makes `public/media/mascot3d/zain.glb`
-   from the A-pose picture; `components/mascot/stage3d.ts` animates it.
+   Then (2026-12-24, later) Zain dropped the mascot entirely: use his REAL
+   photo, styled like the "design engineer portfolio" reel he shared (B&W
+   cut-out, giant outlined word, live Figma cursors, typing intro). Photo
+   edits are done in ChatGPT (he asked for that). Free tools only.
 
 ## Commands
 

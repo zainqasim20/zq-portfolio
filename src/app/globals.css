@@ -731,61 +731,33 @@ details[open]::details-content {
   animation: badge-float 6s var(--ease-in-out) infinite;
 }
 
-/* ---- Mascot (components/mascot/Mascot.tsx) ---- */
-.mascot-tilt {
-  transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* ---- Hero (components/home/Hero.tsx) ---- */
+.hero-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
+  opacity: 0.6;
 }
-.mascot-body {
-  transform-origin: 50% 100%;
-  animation: mascot-breathe 3.4s ease-in-out infinite;
+.hero-word span {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 45%, transparent);
+  animation: hero-fill 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.11s);
 }
-@keyframes mascot-breathe {
-  0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
-  50% { transform: translateY(-6px) scale(1.006, 1.014) rotate(-0.6deg); }
+.hero-word span:first-child { animation-name: hero-fill-solid; }
+@keyframes hero-fill {
+  0% { color: transparent; transform: translateY(18%); opacity: 0; }
+  60% { color: var(--fg); opacity: 1; }
+  100% { color: color-mix(in srgb, var(--fg) 7%, transparent); transform: none; opacity: 1; }
 }
-.mascot3d-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 55;
-  pointer-events: none;
-  transition: opacity 0.3s;
+@keyframes hero-fill-solid {
+  0% { color: transparent; transform: translateY(18%); opacity: 0; }
+  100% { color: var(--fg); transform: none; opacity: 1; }
 }
-.mascot-arm {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  overflow: visible;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-}
-.mascot-dock { animation: dock-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes dock-in {
-  from { transform: translateY(30px) scale(0.85); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-.mascot-tap {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: 999px;
-  transform: scale(0.94);
-  transition: transform 0.15s;
-}
-.mascot-mic-on::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 999px;
-  border: 2px solid currentColor;
-  animation: mic-ping 1.2s ease-out infinite;
-}
-@keyframes mic-ping {
-  from { transform: scale(0.7); opacity: 0.9; }
-  to { transform: scale(1.5); opacity: 0; }
-}
+@keyframes blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .mascot-body, .mascot-dock { animation: none; }
+  .hero-word span { animation: none; color: color-mix(in srgb, var(--fg) 7%, transparent); }
+  .hero-word span:first-child { color: var(--fg); }
 }

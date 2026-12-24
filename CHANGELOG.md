@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Real-photo hero (after Zain's "design engineer portfolio" reel)
+- Zain dropped the mascot ("keep me real"). Mascot, 3D stage, pose images and three.js removed from the site (sources stay in scripts/; restore from git ee41ad6 if ever needed).
+- New photo (cream cardigan) restyled in ChatGPT: background removed, black-and-white studio light, thin lime rim light; keyed by `scripts/portrait-key.mjs` → `public/media/profile/zain-cutout.webp` + `zain-avatar.webp`.
+- Hero: giant outlined PORTFOLIO word (letters fill in one by one, P solid), his cut-out in front, Figma-style live cursors with tool names drifting around, "I design it. I build it. I ship it." bottom-left, self-typing intro in a selection box bottom-right, faint grid + lime glow. Numbers row below.
+
 ## 2026-12-24 — Real 3D mascot, built in Blender
 - Zain wanted a real 3D mascot that walks and reaches, free with no limits. Online image-to-3D tools (Meshy, Tripo) lock downloads behind paid plans, so the model is now built locally in Blender.
 - Pipeline: ChatGPT A-pose picture → `scripts/mascot3d-mask.mjs` (cut-out) → `scripts/blender/mascot3d_build.py` (outline inflated into a rounded 3D body, picture as texture, humanoid skeleton from `scripts/blender/mascot_landmarks.json`, per-body-part weights, arms/legs cut free) → `public/media/mascot3d/zain.glb`.

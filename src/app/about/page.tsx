@@ -44,7 +44,7 @@ export default function AboutPage() {
         <div className="col-span-12 lg:col-span-4 lg:col-start-9">
           <div className="clip-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-bg-2">
             {p.portrait ? (
-              <Image quality={90} src="/media/mascot/talk.webp" alt="Zain Qasim as a 3D cartoon character" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-contain object-bottom pt-6" priority />
+              <Image quality={90} src="/media/profile/zain-cutout.webp" alt="Zain Qasim" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-contain object-bottom pt-6" priority />
             ) : (
               <div className="absolute inset-0 flex flex-col justify-between p-8" style={{ background: "radial-gradient(90% 70% at 80% 10%, #c8ff3d22, transparent 60%), radial-gradient(70% 60% at 0% 100%, #c8ff3d10, transparent 60%)" }}>
                 <Monogram size={56} />
