@@ -1,3 +1,5 @@
+> Zain (2026-12-24): always push finished, verified changes straight to `main` — no need to ask.
+
 # Deployment
 
 **Host:** Vercel (free Hobby plan) connected to a GitHub repository.

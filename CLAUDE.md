@@ -38,8 +38,11 @@ reply in English, in simple words.**
    `assets/originals/` (his photo, CV). Screenshots are stored once, in
    `public/media/projects/`. Video masters are deleted after their web copies
    exist. `qa/` and `video-studio/renders/` are scratch: empty them when done.
-6. **Publish only when Zain explicitly says so** (push to GitHub / deploy).
-   Don't spend money or API credits without asking.
+6. **Always publish (Zain, 2026-12-24).** When a change is done and
+   verified, commit AND push to `main` (Vercel deploys) right away — never
+   ask "push it?". Keep only the latest version live: delete superseded
+   files/assets in the same commit. Still don't spend money or paid credits
+   without asking.
 7. **Verify before claiming.** Build (`npm run build`), look at screenshots
    (`node scripts/qa-screens.mjs`), check rendered video frames. Never report
    untested work as done.
