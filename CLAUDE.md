@@ -64,6 +64,13 @@ reply in English, in simple words.**
    no tilted/overlapping card decks; video tiles show clean poster frames
    zoomed on the website screen (no dark 9:16 frames); footer = lime
    "let's talk" panel + compact links + giant centred name.
+   Round 7 (2026-12-24): Zain DOES want the mascot (not his real photo) —
+   polished, full body, slim face. It must move, talk and LISTEN: voice
+   command "open about" → he points up, a hand flies to that menu link and
+   opens it (`components/mascot/Mascot.tsx`, poses from ChatGPT Images in
+   `assets/originals/mascot/`, processed by `scripts/mascot-key.mjs`). Work
+   section = sticky stacking project cards (not a 2x2 grid); disciplines =
+   numbered list + big stage; videos = one big player + playlist.
 
 ## Commands
 
@@ -72,6 +79,7 @@ npm run dev                                   # local preview, http://localhost:
 npm run build                                 # production build + type check
 node scripts/capture-website.mjs <slug>       # screenshots of a project's live site
 node scripts/record-site.mjs <slug>           # screen-record the live site (desktop + phone MP4)
+node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
 node scripts/qa-screens.mjs http://localhost:3000 --pages /,/work --widths 390,1440 --full

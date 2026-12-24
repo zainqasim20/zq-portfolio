@@ -58,12 +58,17 @@ true 390×844 phone screen at 3×.
 
 - `.wrap` container: max 1680px, gutter `clamp(16px, 4vw, 56px)`.
 - Section rhythm: `py-16 md:py-24` (no `vh` paddings — Zain: "too much empty space").
-- Homepage is short: Hero (headline + real photo card + one clean row of 4
-  numbers) → 4 featured projects (live recordings) → lime band → services (4
-  straight equal cards, visual stage on top) → video bento (1 big + 4 small
-  widescreen showcases, poster at rest, plays on hover) → footer (lime "let's
-  talk" panel, links row, giant centred name). Everything else lives on its
-  own page (Projects, Motion, AI Lab, About). Nav label for `/work` is "Projects".
+- Homepage is short: Hero (headline + 3D mascot on a lime stage that talks
+  and listens + one clean row of 4 numbers) → projects as sticky stacking
+  cards (live recordings) → lime band → disciplines (numbered list + big
+  stage) → video studio (big player + playlist) → footer (lime "let's talk"
+  panel with the waving mascot, links row, giant centred name). Everything
+  else lives on its own page. Nav label for `/work` is "Projects".
+- Mascot: `components/mascot/Mascot.tsx`. Poses = `public/media/mascot/{idle,wave,point,talk,listen}.webp`.
+  New pose: make it in ChatGPT Images from an existing pose ("same exact
+  character, same framing, change ONLY the pose", flat magenta #FF00FF
+  background), save to `assets/originals/mascot/<pose>.png`, run
+  `node scripts/mascot-key.mjs`.
 - No floating stat badges, no tilted/overlapping card decks (Zain, Round 6).
 - Section heads: lime index + lime dot + label, then a two-line headline with
   the second line in lime.

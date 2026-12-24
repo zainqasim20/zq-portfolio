@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Round 7: talking 3D mascot, new sections
+- New mascot made in ChatGPT Images from Zain's photo: polished 3D character, full body, slim face, black blazer + lime pocket square. Five matching poses (standing, waving, pointing, talking, listening), cut out and lined up by the feet (`scripts/mascot-key.mjs`).
+- Hero mascot breathes, tilts in 3D toward the mouse, waves hello, and listens: "Talk to me" uses the browser's speech recognition (Chrome/Edge); say "open about / projects / motion / AI lab / contact" (or "dark/light mode") and he points up, a lime hand flies to the menu link, taps it and the page opens. Quick chips do the same without voice.
+- Projects: sticky stacking cards — each project a wide card that pins and the next slides over it.
+- Disciplines: numbered list + one big stage with each discipline's real visual; auto-advances.
+- Video studio: one big player showing each showcase video in full + a playlist.
+- Footer: the waving mascot stands on the "Let's talk" panel.
+
 ## 2026-12-24 — Round 6: hero, services, videos, footer redone
 - Zain rejected the cartoon hero and the stat badges. Hero now shows his real photo in a tall card with a spinning "available" badge; the numbers sit in one clean 4-column row (2x2 on phones).
 - Services: four straight, equal cards with a visual stage on top (no tilted deck).

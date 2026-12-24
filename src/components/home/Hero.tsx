@@ -1,13 +1,21 @@
-import Image from "next/image";
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
+import Mascot, { type Pose } from "@/components/mascot/Mascot";
 import type { Profile } from "@/lib/content";
 
+// Pose images made by scripts/mascot-key.mjs
+const POSES: Pose[] = ["idle", "wave", "point", "talk", "listen"];
+const poses = Object.fromEntries(
+  POSES.filter((p) => fs.existsSync(path.join(process.cwd(), "public/media/mascot", `${p}.webp`))).map((p) => [p, `/media/mascot/${p}.webp`]),
+) as Partial<Record<Pose, string>>;
+
 /**
- * Hero: headline + CTAs on the left, Zain's real photo in a tall card on the
- * right (spinning "available" badge on its corner), and the key numbers as a
- * clean full-width row underneath.
+ * Hero: headline + CTAs on the left, Zain's 3D mascot on a lime stage on the
+ * right (waves hello, talks, listens to voice commands and opens pages), and
+ * the key numbers as a clean full-width row underneath.
  */
 export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; projectCount: number; hasShowreel: boolean }) {
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
@@ -19,7 +27,6 @@ export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; pro
     ...(brands ? [{ value: brands.value, suffix: brands.suffix ?? "", label: "Brands served" }] : []),
     ...(videos ? [{ value: videos.value, suffix: videos.suffix ?? "", label: "Videos made" }] : []),
   ];
-  const ring = "AVAILABLE FOR PROJECTS • OPEN TO WORK • ";
 
   return (
     <section className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+1.25rem)] pb-10 md:pb-14" aria-labelledby="hero-title">
@@ -69,36 +76,17 @@ export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; pro
             </div>
           </div>
 
-          {/* right: real photo card */}
-          <div className="relative mx-auto w-full max-w-[400px] lg:max-w-none" data-reveal style={{ ["--d" as string]: 250 }}>
-            <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[32px] border border-line bg-surface">
-              <Image quality={92} src={p.portrait ?? "/media/profile/zain-portrait.jpg"} alt="Zain Qasim" fill priority sizes="(min-width:1024px) 440px, 90vw" className="object-cover object-[50%_30%]" />
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
-                <div>
-                  <p className="font-[family-name:var(--ff-display)] text-2xl font-semibold leading-none">Zain Qasim</p>
-                  <p className="mt-1.5 text-sm text-white/75">{p.title}</p>
-                </div>
-                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden /> Lahore
-                </span>
+          {/* right: Zain's 3D mascot on a lime stage — waves, talks, listens */}
+          <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none" data-reveal style={{ ["--d" as string]: 250 }}>
+            <div className="relative">
+              <div aria-hidden className="absolute inset-x-0 bottom-[64px] top-[18%] overflow-hidden rounded-[36px] bg-accent">
+                <span className="absolute inset-0 opacity-25 [background-image:radial-gradient(#080808_1px,transparent_1px)] [background-size:14px_14px]" />
+                <span className="absolute -right-12 -top-12 h-52 w-52 rounded-full border-[12px] border-ink/10" />
+                <span className="absolute -bottom-16 -left-10 h-44 w-44 rounded-full border-[12px] border-ink/10" />
               </div>
-            </div>
-            {/* spinning badge on the card's corner */}
-            <div aria-hidden className="absolute -right-2 -top-8 grid h-[104px] w-[104px] place-items-center rounded-full bg-accent text-ink shadow-[var(--shadow)] sm:-left-10 sm:right-auto sm:-top-8 sm:h-[128px] sm:w-[128px]">
-              <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full">
-                <defs>
-                  <path id="hero-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-                </defs>
-                <text fontSize="8.6" fontWeight="700" fill="currentColor" fontFamily="var(--ff-body)">
-                  <textPath href="#hero-ring" textLength="236" lengthAdjust="spacing">
-                    {ring}
-                  </textPath>
-                </text>
-              </svg>
-              <svg width="30" height="30" viewBox="0 0 24 24" className="relative">
-                <path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              {Object.keys(poses).length ? (
+                <Mascot poses={poses} className="[&>div:first-child]:h-[380px] sm:[&>div:first-child]:h-[clamp(420px,56vh,560px)]" />
+              ) : null}
             </div>
           </div>
         </div>

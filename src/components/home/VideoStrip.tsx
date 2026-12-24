@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
-import VideoTile from "./VideoTile";
+import VideoPlayerList from "./VideoPlayerList";
 import type { Video } from "@/lib/content";
 
 // Widescreen showcases with the clearest poster frames go first.
@@ -8,7 +8,7 @@ const PREFER = ["the-florist", "perfect-food-industries", "now-mobile", "taskerz
 
 /**
  * Video studio teaser: a compact bento grid of widescreen showcase videos,
- * one big card and four small ones. Posters at rest, clip plays on hover.
+ * one big screen playing each clip in full, with a playlist beside it.
  */
 export default function VideoStrip({ videos }: { videos: Video[] }) {
   const wide = videos.filter((v) => v.preview && v.aspect === "16:9" && v.id !== "ai-workflow-16x9");
@@ -29,20 +29,14 @@ export default function VideoStrip({ videos }: { videos: Video[] }) {
         <SectionHead
           index="03"
           label="Video studio"
-          lines={[<span key="a" id="reel-title">Websites,</span>, <span key="b" className="serif">in motion.</span>]}
+          lines={[<span key="a" id="reel-title">Showreels from</span>, <span key="b" className="serif">my video studio.</span>]}
           aside={
             <Link href="/motion" className="btn btn-ghost">
               All videos <span aria-hidden>→</span>
             </Link>
           }
         />
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-4">
-          {picks.map((v, i) => (
-            <li key={v.id} className={i === 0 ? "col-span-2 md:row-span-2" : ""} data-reveal style={{ ["--d" as string]: i * 70 }}>
-              <VideoTile big={i === 0} v={{ id: v.id, brand: v.brand, category: v.category, poster: v.poster, preview: v.preview! }} />
-            </li>
-          ))}
-        </ul>
+        <VideoPlayerList items={picks.map((v) => ({ id: v.id, brand: v.brand, category: v.category, poster: v.poster, preview: v.preview! }))} />
         <p className="t-label mt-5 text-fg-3">Portfolio showcase videos, made from the live websites in my own video studio.</p>
       </div>
     </section>
