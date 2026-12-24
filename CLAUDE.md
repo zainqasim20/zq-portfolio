@@ -79,6 +79,7 @@ reply in English, in simple words.**
    photo, styled like the "design engineer portfolio" reel he shared (B&W
    cut-out, giant outlined word, live Figma cursors, typing intro). Photo
    edits are done in ChatGPT (he asked for that). Free tools only.
+   DARK THEME ONLY now (light theme removed on his request).
 
 ## Commands
 

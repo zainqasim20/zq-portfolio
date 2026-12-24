@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Dark only, black suit photo, scroll-filled footer name
+- Light theme removed (Zain: dark only; lighter site). Theme toggle deleted; header now shows Lahore local time.
+- Hero photo: matching black blazer + black relaxed trousers (ChatGPT), cut-out now centred on his head (`scripts/portrait-key.mjs`), avatar too.
+- Hero cursors: React/Framer out; Photoshop, Illustrator, CapCut in.
+- Disciplines order: 01 Product & UX, 02 Website, 03 Motion & Video, 04 AI Agents.
+- Footer: giant ZAIN QASIM fills left-to-right as you scroll to the end (`FootName.tsx`); "Local time" column replaced by "Currently" (role from the CV).
+- Motion page: MOTION uses the same outlined word as PORTFOLIO (`components/motion/OutlineWord.tsx`), letters rise in and light up in their own colour on hover.
+- Toolkit: app-icon style tiles for tools without a free logo.
+
 ## 2026-12-24 — Smart-casual hero photo, letter hover, About logos
 - Hero photo re-edited in ChatGPT: open charcoal blazer over a white tee, relaxed light-grey chinos, both hands in pockets (face unchanged) → `public/media/profile/zain-hero.webp`.
 - PORTFOLIO letters: hover makes each letter hop up and light up in its own colour (lime, parrot green, purple, pink, yellow, mint, coral, orchid; no blue/orange).

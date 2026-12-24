@@ -82,6 +82,19 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
             )}
           </article>
 
+          {/* Motion & video — clip edge to edge */}
+          <article className="group relative min-h-[300px] overflow-hidden rounded-[32px] border border-line bg-black p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
+            {clip && <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+            <div className="relative flex h-full flex-col justify-between">
+              <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur">Showcase video</span>
+              <div>
+                <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.motion?.number}</span>
+                <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em]">{s.motion?.title}</h3>
+                <p className="mt-2 text-sm text-white/75">{s.motion?.items.slice(0, 3).join(" · ")}</p>
+              </div>
+            </div>
+          </article>
           {/* AI agents */}
           <article className="relative overflow-hidden rounded-[32px] border border-line bg-[#0b0b0b] p-7 text-[#f2f2ee]" data-reveal style={{ ["--d" as string]: 160 }}>
             <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.ai?.number}</span>
@@ -113,19 +126,6 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
             </svg>
           </article>
 
-          {/* Motion & video — clip edge to edge */}
-          <article className="group relative min-h-[300px] overflow-hidden rounded-[32px] border border-line bg-black p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
-            {clip && <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-            <div className="relative flex h-full flex-col justify-between">
-              <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur">Showcase video</span>
-              <div>
-                <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.motion?.number}</span>
-                <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em]">{s.motion?.title}</h3>
-                <p className="mt-2 text-sm text-white/75">{s.motion?.items.slice(0, 3).join(" · ")}</p>
-              </div>
-            </div>
-          </article>
         </div>
 
         {/* tools strip */}

@@ -1,3 +1,5 @@
+import OutlineWord from "@/components/motion/OutlineWord";
+
 /**
  * Motion page hero: kinetic headline (letters rise one by one) surrounded by
  * floating shapes that drift up, down, left and right on mutually-prime loops
@@ -52,12 +54,9 @@ export default function MotionHero() {
         <p className="t-label text-fg-3" data-reveal>
           Motion graphics · 2D &amp; 3D animation · Video
         </p>
-        <h1 id="motion-title" className="mt-4 font-[family-name:var(--ff-display)] text-[clamp(4.5rem,21vw,20rem)] font-semibold leading-[0.8] tracking-[-0.03em]" aria-label="Motion">
-          {word.split("").map((ch, i) => (
-            <span key={i} className="kin-letter inline-block" style={{ ["--i" as string]: i }} aria-hidden>
-              {ch}
-            </span>
-          ))}
+        <h1 id="motion-title" className="mt-4 text-[clamp(4.5rem,21vw,20rem)] leading-[0.8] tracking-[-0.045em]">
+          <span className="sr-only">Motion</span>
+          <OutlineWord word={word} />
         </h1>
         <p className="mx-auto mt-6 font-[family-name:var(--ff-display)] text-[clamp(1.4rem,3vw,2.6rem)] font-semibold leading-tight" data-reveal style={{ ["--d" as string]: 500 }}>
           that <span className="serif">explains something.</span>

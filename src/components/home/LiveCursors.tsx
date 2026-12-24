@@ -13,9 +13,10 @@ const TAGS = [
   { name: "Next.js", color: "#f2f2ee", ink: "#080808" },
   { name: "After Effects", color: "#b69cff", ink: "#080808" },
   { name: "WordPress", color: "#5eead4", ink: "#080808" },
-  { name: "React", color: "#fde047", ink: "#080808" },
+  { name: "Photoshop", color: "#fde047", ink: "#080808" },
   { name: "ChatGPT", color: "#f87171", ink: "#080808" },
-  { name: "Framer", color: "#c8ff3d", ink: "#080808" },
+  { name: "Illustrator", color: "#c8ff3d", ink: "#080808" },
+  { name: "CapCut", color: "#f2f2ee", ink: "#080808" },
 ];
 
 export default function LiveCursors() {
@@ -27,7 +28,7 @@ export default function LiveCursors() {
     const W = () => el.clientWidth, H = () => el.clientHeight;
     // each cursor wanders between random targets in its own zone
     const st = items.map((_, i) => {
-      const zx = (i % 4) / 4, zy = i < 4 ? 0.08 : 0.5;
+      const zx = (i % 5) / 5, zy = i < 5 ? 0.08 : 0.5;
       const p = { x: (zx + 0.05 + Math.random() * 0.15) * W(), y: (zy + Math.random() * 0.3) * H() };
       return { p, t: { ...p }, zx, zy, next: 0 };
     });
@@ -54,7 +55,7 @@ export default function LiveCursors() {
   return (
     <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
       {TAGS.map((t, i) => (
-        <div key={t.name} data-cur className={`absolute left-0 top-0 will-change-transform ${i > 3 ? "max-md:hidden" : ""}`}>
+        <div key={t.name} data-cur className={`absolute left-0 top-0 will-change-transform ${i > 4 ? "max-md:hidden" : ""}`}>
           <svg width="16" height="18" viewBox="0 0 16 18" className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
             <path d="M1 1l13 7-6 1.6L5.4 16z" fill={t.color} stroke="#080808" strokeWidth="1.2" strokeLinejoin="round" />
           </svg>

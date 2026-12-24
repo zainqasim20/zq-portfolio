@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import CopyEmail from "@/components/contact/CopyEmail";
 import BackToTop from "@/components/layout/BackToTop";
-import LocalTime from "@/components/layout/LocalTime";
-import { getProfile } from "@/lib/content";
+import FootName from "@/components/layout/FootName";
+import { getExperience, getProfile } from "@/lib/content";
 import { NAV } from "@/lib/site";
 
 /**
@@ -13,6 +13,7 @@ import { NAV } from "@/lib/site";
 export default function Footer() {
   const p = getProfile();
   const year = new Date().getFullYear();
+  const now = getExperience().find((e) => !e.end);
   const link = "link-u text-[1.05rem] font-medium text-fg-2 hover:text-fg";
   return (
     <footer className="relative z-10 overflow-hidden border-t border-line bg-bg-2">
@@ -54,7 +55,7 @@ export default function Footer() {
         {/* links row */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:py-16">
           <div className="col-span-2 flex items-start gap-4 md:col-span-1">
-            <Image src={p.portrait ?? "/media/profile/zain-avatar-v3.webp"} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+            <Image src={p.portrait ?? "/media/profile/zain-avatar-v4.webp"} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
             <div>
               <p className="font-[family-name:var(--ff-display)] text-lg font-semibold leading-tight">{p.name}</p>
               <p className="mt-1 text-sm text-fg-3">{p.title}</p>
@@ -90,20 +91,20 @@ export default function Footer() {
             </ul>
           </div>
           <div className="col-span-2 md:col-span-1">
-            <p className="t-label text-fg-3">Local time</p>
-            <p className="mt-4 font-[family-name:var(--ff-display)] text-[2.2rem] font-semibold leading-none">
-              <LocalTime />
+            <p className="t-label text-fg-3">Currently</p>
+            <p className="mt-4 font-[family-name:var(--ff-display)] text-xl font-semibold leading-tight">{now?.role}</p>
+            <p className="mt-1 text-fg-2">at {now?.company}</p>
+            <p className="mt-4 flex items-center gap-2 text-sm text-fg-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
+              Open to freelance work
             </p>
-            <p className="mt-2 text-sm text-fg-3">Lahore, Pakistan (GMT+5)</p>
           </div>
         </div>
       </div>
 
       {/* giant centred name */}
       <div className="select-none border-t border-line pt-6 md:pt-8" aria-hidden>
-        <p className="foot-name whitespace-nowrap pb-[0.06em] text-center font-[family-name:var(--ff-display)] text-[13.6vw] font-semibold leading-[0.9] tracking-[-0.03em] text-fg" data-reveal>
-          ZAIN QASIM<span className="text-lime">.</span>
-        </p>
+        <FootName />
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-sm text-fg-3">

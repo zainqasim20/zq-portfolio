@@ -43,22 +43,7 @@
 
 /* Light theme: every colour flips; lime stays as a FILL but lime TEXT becomes
    olive so contrast stays AA (lime on white is ~1.2:1). */
-:root[data-theme="light"] {
-  --bg: #f4f4ef;
-  --bg-2: #ebebe4;
-  --surface: #ffffff;
-  --surface-2: #f1f1eb;
-  --line: #dededa;
-  --line-strong: #c4c4bc;
-  --fg: #0b0b0b;
-  --fg-2: #44443f;
-  --fg-3: #63635c; /* 5.6:1 on --bg */
-  --lime: #4d6b00; /* olive text, 6.3:1 on --bg */
-  --glow: rgba(160, 210, 30, 0.28);
-  --shadow: 0 30px 60px -30px rgba(40, 40, 20, 0.35);
-  --paper: #0b0b0b;
-  color-scheme: light;
-}
+
 
 @theme inline {
   --color-bg: var(--bg);
@@ -630,10 +615,6 @@ details[open]::details-content {
 }
 
 /* Show one of two theme variants (e.g. the character's dark/light outfit). */
-:root[data-theme="light"] .theme-dark-only,
-:root:not([data-theme="light"]) .theme-light-only {
-  display: none;
-}
 
 /* Spinning ring of words around the hero figure */
 @keyframes spin {
@@ -770,4 +751,14 @@ details[open]::details-content {
   .hero-word > span > span { animation: none; }
   .hero-word > span { transition: color 0.2s; }
   .hero-word > span:hover { transform: none; }
+}
+
+/* ---- Footer giant name: fills as it scrolls into view (FootName.tsx sets --p) ---- */
+.foot-fill {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 40%, transparent);
+  background: linear-gradient(90deg, var(--fg), var(--fg)) no-repeat;
+  background-size: calc(var(--p, 0) * 100%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
 }

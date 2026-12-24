@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f4f4ef" }, { media: "(prefers-color-scheme: dark)", color: "#080808" }],
+  themeColor: "#080808",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -101,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');try{var t=localStorage.getItem('zq-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}",
+              "document.documentElement.classList.add('js')",
           }}
         />
         <SmoothScroll />

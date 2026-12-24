@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
-import ThemeToggle from "./ThemeToggle";
+import LocalTime from "./LocalTime";
 
 export default function Header({ cv }: { cv: string }) {
   const pathname = usePathname();
@@ -86,7 +86,10 @@ export default function Header({ cv }: { cv: string }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            <span className="t-label hidden items-center gap-2 text-fg-3 lg:flex" title="Zain's local time">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
+              Lahore <LocalTime />
+            </span>
             <a href={cv} download className="btn btn-ghost hidden !min-h-[40px] !px-4 text-[0.85rem] sm:inline-flex">
               Download CV
             </a>
