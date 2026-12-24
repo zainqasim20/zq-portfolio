@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Round 6: hero, services, videos, footer redone
+- Zain rejected the cartoon hero and the stat badges. Hero now shows his real photo in a tall card with a spinning "available" badge; the numbers sit in one clean 4-column row (2x2 on phones).
+- Services: four straight, equal cards with a visual stage on top (no tilted deck).
+- Video studio: compact bento of widescreen showcases (1 big + 4 small), clean poster frames zoomed on the website screen, clip plays on hover; labels under the image.
+- Footer: big lime "Have a project? Let's talk." panel, one compact row of links + local time, giant centred name.
+- Removed the cartoon image files and the old sideways video reel.
+
 ## 2026-12-22 — New hero with Zain's cartoon
 - Removed the 3D ZQ logo (header shows a "Zain Qasim." wordmark until Zain's new logo).
 - Blender mascot tried and rejected by Zain; removed (files, three.js).

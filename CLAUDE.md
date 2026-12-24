@@ -57,8 +57,13 @@ reply in English, in simple words.**
    accessible colours; project cards must PLAY the live site (screen
    recordings, `scripts/record-site.mjs`) with name + "View case study"
    inside the card; Motion page full of motion; giant name CENTRED in the
-   footer; hero must show his 3D cartoon character (outfit per theme);
-   maximum content in minimum space; Anton font rejected.
+   footer; maximum content in minimum space; Anton font rejected.
+   Round 6 (2026-12-24): cartoon/mascot hero rejected (ChatGPT cartoon "fat
+   face, cut body", Blender mascot "dirty") — hero now uses his REAL photo
+   until he approves a mascot; stats as one clean row (no floating badges);
+   no tilted/overlapping card decks; video tiles show clean poster frames
+   zoomed on the website screen (no dark 9:16 frames); footer = lime
+   "let's talk" panel + compact links + giant centred name.
 
 ## Commands
 

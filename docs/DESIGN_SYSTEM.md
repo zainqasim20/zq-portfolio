@@ -37,10 +37,8 @@ Theme-specific images: classes `theme-dark-only` / `theme-light-only`.
   `scripts/blender/clean-outlines.mjs` merges them into clean solid shapes →
   `scripts/blender/zq-clean.svg` and `src/components/brand/zq-paths.ts`.
 - Flat SVG: `Monogram.tsx` (favicon `src/app/icon.svg`, footer, OG image).
-- 3D: Blender render `public/brand/zq-hero-3d.png` (hero on all devices, videos)
-  and `public/brand/zq-icon-3d.png` (header). Deep extrude (~26% of height),
-  round bevels, clear-coat materials, studio light. On desktop the hero image
-  tilts in 3D with the mouse (`brand/HeroLogo.tsx`).
+- The 3D ZQ logo was rejected (2026-12-22); the header shows a "Zain Qasim."
+  text wordmark until Zain sends his new logo.
 - Re-render: `blender -b -P scripts/blender/render_logo.py -- scripts/blender/zq-clean.svg <out-dir> 160`,
   then trim into `public/brand/` under a NEW file name (image cache).
 
@@ -60,9 +58,13 @@ true 390×844 phone screen at 3×.
 
 - `.wrap` container: max 1680px, gutter `clamp(16px, 4vw, 56px)`.
 - Section rhythm: `py-16 md:py-24` (no `vh` paddings — Zain: "too much empty space").
-- Homepage is short: Hero + numbers → 3 featured projects → band → services →
-  videos → contact. Everything else lives on its own page (Projects, Motion,
-  AI Lab, About). Nav label for `/work` is "Projects".
+- Homepage is short: Hero (headline + real photo card + one clean row of 4
+  numbers) → 4 featured projects (live recordings) → lime band → services (4
+  straight equal cards, visual stage on top) → video bento (1 big + 4 small
+  widescreen showcases, poster at rest, plays on hover) → footer (lime "let's
+  talk" panel, links row, giant centred name). Everything else lives on its
+  own page (Projects, Motion, AI Lab, About). Nav label for `/work` is "Projects".
+- No floating stat badges, no tilted/overlapping card decks (Zain, Round 6).
 - Section heads: lime index + lime dot + label, then a two-line headline with
   the second line in lime.
 

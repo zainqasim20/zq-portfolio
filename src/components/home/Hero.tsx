@@ -1,120 +1,122 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
 import type { Profile } from "@/lib/content";
 
-const has = (f: string) => fs.existsSync(path.join(process.cwd(), "public/media/profile", f));
-
 /**
- * Hero: text on the left; on the right Zain's cartoon "breaks out" of a lime
- * card (head above the card edge), with the key numbers as glass badges
- * floating around it. Cartoon outfit follows the theme (public/media/profile/hero-dark|light.png).
+ * Hero: headline + CTAs on the left, Zain's real photo in a tall card on the
+ * right (spinning "available" badge on its corner), and the key numbers as a
+ * clean full-width row underneath.
  */
 export default function Hero({ p, projectCount, hasShowreel }: { p: Profile; projectCount: number; hasShowreel: boolean }) {
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
   const brands = pick(/brands/i);
   const videos = pick(/videos/i);
   const stats = [
-    { value: 4, suffix: "+", label: "Years experience", pos: "left-[-6%] top-[18%]", d: "0s" },
-    { value: projectCount, suffix: "", label: "Projects", pos: "right-[-6%] top-[30%]", d: "-2s" },
-    ...(brands ? [{ value: brands.value, suffix: brands.suffix ?? "", label: "Brands", pos: "left-[-4%] bottom-[16%]", d: "-4s" }] : []),
-    ...(videos ? [{ value: videos.value, suffix: videos.suffix ?? "", label: "Videos made", pos: "right-[-3%] bottom-[8%]", d: "-1s" }] : []),
+    { value: 4, suffix: "+", label: "Years of experience" },
+    { value: projectCount, suffix: "", label: "Projects shipped" },
+    ...(brands ? [{ value: brands.value, suffix: brands.suffix ?? "", label: "Brands served" }] : []),
+    ...(videos ? [{ value: videos.value, suffix: videos.suffix ?? "", label: "Videos made" }] : []),
   ];
-  const dark = has("hero-dark.png") ? "/media/profile/hero-dark.png" : p.portrait;
-  const light = has("hero-light.png") ? "/media/profile/hero-light.png" : dark;
-  const cutout = has("hero-dark.png");
+  const ring = "AVAILABLE FOR PROJECTS • OPEN TO WORK • ";
 
   return (
-    <section className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+1.5rem)] pb-10 md:pb-16" aria-labelledby="hero-title">
+    <section className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+1.25rem)] pb-10 md:pb-14" aria-labelledby="hero-title">
       <div aria-hidden className="aurora pointer-events-none absolute inset-0">
         <span className="a1" />
       </div>
 
-      <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-        {/* left: who + what + CTAs */}
-        <div>
-          <p className="t-label flex flex-wrap items-center gap-x-4 gap-y-2 text-fg-3" data-reveal style={{ ["--d" as string]: 60 }}>
-            <span className="flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-lime">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
-              Available for projects
-            </span>
-            <span>{p.location}</span>
-          </p>
-
-          <h1 id="hero-title" className="t-display mt-6">
-            <span className="mask-line" style={{ ["--d" as string]: 120 }}>
-              <span>Hi, I&apos;m Zain.</span>
-            </span>
-            <span className="mask-line" style={{ ["--d" as string]: 220 }}>
-              <span>
-                I design <span className="serif">&amp; build</span>
+      <div className="wrap relative">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_400px] lg:gap-14 xl:grid-cols-[1fr_440px]">
+          {/* left: who + what + CTAs */}
+          <div>
+            <p className="t-label flex flex-wrap items-center gap-x-4 gap-y-2 text-fg-3" data-reveal style={{ ["--d" as string]: 60 }}>
+              <span className="flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-lime">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
+                Available for projects
               </span>
-            </span>
-            <span className="mask-line" style={{ ["--d" as string]: 320 }}>
-              <span>with AI.</span>
-            </span>
-            <span className="sr-only"> Zain Qasim — {p.title}</span>
-          </h1>
+              <span>{p.location}</span>
+            </p>
 
-          <p className="t-lead mt-6 max-w-[46ch] text-fg-2" data-reveal style={{ ["--d" as string]: 450 }}>
-            AI Product Designer &amp; Developer. Products, websites, motion and AI agents for brands in Pakistan, the UAE, Saudi Arabia and the UK.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3" data-reveal style={{ ["--d" as string]: 550 }}>
-            <Magnetic>
-              <Link href="/work" className="btn btn-primary">
-                See my projects <span aria-hidden>→</span>
-              </Link>
-            </Magnetic>
-            <Link href={hasShowreel ? "/motion#showreel" : "/motion"} className="btn btn-ghost">
-              <span aria-hidden>▶</span> Watch videos
-            </Link>
-          </div>
-        </div>
-
-        {/* right: cartoon breaking out of the card + floating stat badges */}
-        <div className="relative mx-auto w-full max-w-[520px]" data-reveal style={{ ["--d" as string]: 250 }}>
-          <div className="relative aspect-[4/4.6]">
-            {/* the card */}
-            <div aria-hidden className="absolute inset-x-0 bottom-0 top-[22%] overflow-hidden rounded-[36px] bg-accent">
-              <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#080808_1px,transparent_1px)] [background-size:14px_14px]" />
-              <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full border-[10px] border-ink/15" />
-            </div>
-            {/* the cartoon (head rises above the card) */}
-            {dark && (
-              <div className={`absolute inset-x-[4%] bottom-0 ${cutout ? "top-0" : "top-[22%] overflow-hidden rounded-[36px]"}`}>
-                <Image quality={92} src={dark} alt="Zain Qasim" fill priority sizes="(min-width:1024px) 40vw, 90vw" className={`theme-dark-only object-contain object-bottom ${cutout ? "drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)]" : "object-cover"}`} />
-                {light && <Image quality={92} src={light} alt="" fill priority sizes="(min-width:1024px) 40vw, 90vw" className={`theme-light-only object-contain object-bottom ${cutout ? "drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)]" : "object-cover"}`} />}
-              </div>
-            )}
-            {/* floating glass stat badges */}
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className={`hero-badge absolute z-10 hidden items-center gap-3 sm:flex rounded-2xl border border-line bg-surface/85 px-4 py-3 shadow-[var(--shadow)] backdrop-blur-xl ${s.pos}`}
-                style={{ animationDelay: s.d }}
-              >
-                <span className="font-[family-name:var(--ff-display)] text-[1.7rem] font-semibold leading-none">
-                  <Counter value={s.value} suffix={s.suffix} />
+            <h1 id="hero-title" className="t-display mt-6">
+              <span className="mask-line" style={{ ["--d" as string]: 120 }}>
+                <span>Hi, I&apos;m Zain.</span>
+              </span>
+              <span className="mask-line" style={{ ["--d" as string]: 220 }}>
+                <span>
+                  I design <span className="serif">&amp; build</span>
                 </span>
-                <span className="max-w-[6.5rem] text-[11px] font-semibold uppercase leading-tight tracking-[0.08em] text-fg-3">{s.label}</span>
-              </div>
-            ))}
+              </span>
+              <span className="mask-line" style={{ ["--d" as string]: 320 }}>
+                <span>with AI.</span>
+              </span>
+              <span className="sr-only"> Zain Qasim — {p.title}</span>
+            </h1>
+
+            <p className="t-lead mt-6 max-w-[46ch] text-fg-2" data-reveal style={{ ["--d" as string]: 450 }}>
+              AI Product Designer &amp; Developer. Products, websites, motion and AI agents for brands in Pakistan, the UAE, Saudi Arabia and the UK.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3" data-reveal style={{ ["--d" as string]: 550 }}>
+              <Magnetic>
+                <Link href="/work" className="btn btn-primary">
+                  See my projects <span aria-hidden>→</span>
+                </Link>
+              </Magnetic>
+              <Link href={hasShowreel ? "/motion#showreel" : "/motion"} className="btn btn-ghost">
+                <span aria-hidden>▶</span> Watch videos
+              </Link>
+            </div>
           </div>
-          {/* phones: the numbers as a compact row under the card */}
-          <dl className="mt-4 grid grid-cols-4 gap-2 sm:hidden">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-2xl border border-line bg-surface px-2 py-3 text-center">
-                <dt className="mt-1 text-[9px] font-semibold uppercase leading-tight tracking-[0.06em] text-fg-3">{s.label}</dt>
-                <dd className="font-[family-name:var(--ff-display)] text-xl font-semibold leading-none">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </dd>
+
+          {/* right: real photo card */}
+          <div className="relative mx-auto w-full max-w-[400px] lg:max-w-none" data-reveal style={{ ["--d" as string]: 250 }}>
+            <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[32px] border border-line bg-surface">
+              <Image quality={92} src={p.portrait ?? "/media/profile/zain-portrait.jpg"} alt="Zain Qasim" fill priority sizes="(min-width:1024px) 440px, 90vw" className="object-cover object-[50%_30%]" />
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+                <div>
+                  <p className="font-[family-name:var(--ff-display)] text-2xl font-semibold leading-none">Zain Qasim</p>
+                  <p className="mt-1.5 text-sm text-white/75">{p.title}</p>
+                </div>
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden /> Lahore
+                </span>
               </div>
-            ))}
-          </dl>
+            </div>
+            {/* spinning badge on the card's corner */}
+            <div aria-hidden className="absolute -right-2 -top-8 grid h-[104px] w-[104px] place-items-center rounded-full bg-accent text-ink shadow-[var(--shadow)] sm:-left-10 sm:right-auto sm:-top-8 sm:h-[128px] sm:w-[128px]">
+              <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full">
+                <defs>
+                  <path id="hero-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                </defs>
+                <text fontSize="8.6" fontWeight="700" fill="currentColor" fontFamily="var(--ff-body)">
+                  <textPath href="#hero-ring" textLength="236" lengthAdjust="spacing">
+                    {ring}
+                  </textPath>
+                </text>
+              </svg>
+              <svg width="30" height="30" viewBox="0 0 24 24" className="relative">
+                <path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </div>
         </div>
+
+        {/* the numbers: one clean row */}
+        <dl className="mt-12 grid grid-cols-2 border-t border-line md:mt-16 md:grid-cols-4" data-reveal style={{ ["--d" as string]: 650 }}>
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`flex flex-col-reverse gap-2 py-6 md:py-8 ${i % 2 === 1 ? "pl-5 md:pl-8" : "pr-5"} ${i > 0 ? "md:border-l md:border-line md:pl-8" : ""} ${i % 2 === 1 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line md:border-t-0" : ""}`}
+            >
+              <dt className="text-sm text-fg-3">{s.label}</dt>
+              <dd className="font-[family-name:var(--ff-display)] text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.03em]">
+                <Counter value={s.value} suffix={s.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
