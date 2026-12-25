@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-25 — Hero photo redone from the original, real face restored
+- Repeated ChatGPT edits had changed Zain's face. Started again from his cardigan photo with ONE edit (black blazer and trousers, white tee, hands in pockets, lime light from the right), then `scripts/real-face.py` lines up and blends his original face pixels back in. `scripts/portrait-key.mjs` makes the black-and-white cut-out and keeps only the lime light in colour.
+
 ## 2026-12-25 — One-sided light, sharp dropping letters, calmer Work section
 - Hero photo relit in ChatGPT: the green outline is gone; one lime light from behind on the RIGHT with real falloff, left side neutral (`scripts/portrait-key.mjs` also enforces this). Background glow moved to the same side.
 - PORTFOLIO / MOTION drawn as vector letters (`scripts/word-paths.py` → `word-paths.ts`) so they stay sharp; film grain now sits behind the content.

@@ -87,6 +87,10 @@ reply in English, in simple words.**
    (never a green outline all round); no scroll takeover and nothing that
    needs hover in the Work section (sideways gallery rejected); big words
    must be sharp vectors and drop in randomly on load.
+   PHOTO EDITS: never edit an edited version (his face drifts). Always start
+   from `assets/originals/photos/zain-cardigan.webp`, one ChatGPT edit, then
+   `python scripts/real-face.py <original> <edit> assets/originals/photos/zain-real-face.png`
+   and `node scripts/portrait-key.mjs`.
 
 ## Commands
 
