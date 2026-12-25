@@ -55,7 +55,7 @@ export default function Footer() {
         {/* links row */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:py-16">
           <div className="col-span-2 flex items-start gap-4 md:col-span-1">
-            <Image src={p.portrait ?? "/media/profile/zain-avatar-v4.webp"} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+            <Image src={p.portrait ?? "/media/profile/zain-avatar-v5.webp"} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
             <div>
               <p className="font-[family-name:var(--ff-display)] text-lg font-semibold leading-tight">{p.name}</p>
               <p className="mt-1 text-sm text-fg-3">{p.title}</p>

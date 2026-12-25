@@ -9,7 +9,7 @@ import type { Profile } from "@/lib/content";
 
 /**
  * Hero (after the "design engineer portfolio" reel Zain shared): a giant
- * outlined PORTFOLIO word whose letters fill in one by one, Zain's real
+ * PORTFOLIO word whose letters drop in from above and below, Zain's real
  * black-and-white cut-out standing in front of it, Figma-style live cursors
  * drifting around, "I design it. I build it. I ship it." bottom-left and a
  * self-typing intro in a selection box bottom-right. Numbers row below.
@@ -32,17 +32,17 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
       <div className="relative flex min-h-[100svh] flex-col pt-[var(--header-h)] lg:block lg:h-[100svh] lg:min-h-[680px]">
         {/* grid + glow */}
         <span aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
-        <span aria-hidden className="pointer-events-none absolute bottom-[-20%] left-1/2 h-[70%] w-[70%] -translate-x-1/2 rounded-full bg-[var(--glow)] opacity-70 blur-[120px]" />
+        {/* the lime light: one source, behind him on the right (matches the light on the photo) */}
+        <span aria-hidden className="pointer-events-none absolute left-[56%] top-[22%] h-[62%] w-[38%] rounded-full bg-[var(--glow)] blur-[110px]" />
 
         {/* the giant word */}
-        <p className="relative z-[1] mt-4 text-center text-[15.6vw] leading-[0.8] tracking-[-0.045em] lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+1vh)] lg:mt-0 lg:text-[16.6vw]">
+        <p className="relative z-[1] mt-4 text-center text-[15.6vw] leading-[0.8] tracking-[-0.045em] lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+1vh)] lg:mt-0 lg:text-[16vw]">
           <OutlineWord word={WORD} />
         </p>
 
         {/* Zain, real photo */}
         <div className="pointer-events-none relative z-[2] mx-auto -mt-[12vw] h-[62svh] w-full max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82%] lg:max-w-none lg:-translate-x-1/2" data-reveal style={{ ["--d" as string]: 200 }}>
-          <Image src="/media/profile/zain-hero-v4.webp" alt="Zain Qasim" fill priority quality={92} sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom" />
-          <span aria-hidden className="absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-bg to-transparent" />
+          <Image src="/media/profile/zain-hero-v5.webp" alt="Zain Qasim" fill priority quality={92} sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_20%)]" />
         </div>
 
         <LiveCursors />

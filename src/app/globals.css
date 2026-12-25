@@ -354,7 +354,7 @@ html:not(.js) .clip-reveal {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 0; /* behind the content, so it never speckles text or photos */
   opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -720,36 +720,35 @@ details[open]::details-content {
   mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
   opacity: 0.6;
 }
+.hero-word {
+  display: inline-flex;
+  user-select: none;
+  white-space: nowrap;
+}
 .hero-word > span {
-  display: inline-block;
-  color: color-mix(in srgb, var(--fg) 7%, transparent);
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 45%, transparent);
-  transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1), color 0.25s, -webkit-text-stroke-color 0.25s;
-  cursor: default;
+  display: block;
+  margin-right: -0.018em;
+  transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1);
 }
-.hero-word > span:first-child { color: var(--fg); -webkit-text-stroke-color: var(--fg); }
+.hero-word > span:last-child { margin-right: 0; }
+.hero-word svg { display: block; overflow: visible; }
+html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
+.hero-word path {
+  fill: #1f1f1e;
+  stroke: #5b5b57;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+  transition: fill 0.25s, stroke 0.25s;
+}
+.hero-word > span:first-child path { fill: var(--fg); stroke: var(--fg); }
 /* hover: the letter hops up and lights up in its own colour */
-.hero-word > span:hover {
-  transform: translateY(-9%) rotate(-3deg);
-  color: var(--c);
-  -webkit-text-stroke-color: var(--c);
-  transition-duration: 0.3s, 0.15s, 0.15s;
-}
+.hero-word > span:hover { transform: translateY(-9%) rotate(-3deg); }
 .hero-word > span:nth-child(even):hover { transform: translateY(-9%) rotate(3deg); }
-/* load: letters rise in one by one (inner span, so hover colours still work) */
-.hero-word > span > span {
-  display: inline-block;
-  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(0.35s + var(--i) * 0.09s);
-}
-@keyframes hero-rise {
-  from { transform: translateY(22%); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
+.hero-word > span:hover path { fill: var(--c); stroke: var(--c); transition-duration: 0.12s; }
 @keyframes blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-word > span > span { animation: none; }
-  .hero-word > span { transition: color 0.2s; }
   .hero-word > span:hover { transform: none; }
 }
 

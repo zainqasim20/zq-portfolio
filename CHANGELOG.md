@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — One-sided light, sharp dropping letters, calmer Work section
+- Hero photo relit in ChatGPT: the green outline is gone; one lime light from behind on the RIGHT with real falloff, left side neutral (`scripts/portrait-key.mjs` also enforces this). Background glow moved to the same side.
+- PORTFOLIO / MOTION drawn as vector letters (`scripts/word-paths.py` → `word-paths.ts`) so they stay sharp; film grain now sits behind the content.
+- On every load the letters drop in randomly, half from above and half from below, with spin and bounce.
+- Work section: sideways scroll gallery removed (Zain: frustrating). One lead project + three side by side, everything visible without hover.
+
 ## 2026-12-24 — Dark only, black suit photo, scroll-filled footer name
 - Light theme removed (Zain: dark only; lighter site). Theme toggle deleted; header now shows Lahore local time.
 - Hero photo: matching black blazer + black relaxed trousers (ChatGPT), cut-out now centred on his head (`scripts/portrait-key.mjs`), avatar too.

@@ -69,6 +69,9 @@ true 390×844 phone screen at 3×.
   character, same framing, change ONLY the pose", flat magenta #FF00FF
   background), save to `assets/originals/mascot/<pose>.png`, run
   `node scripts/mascot-key.mjs`.
+- Update 2026-12-25: hero = real B&W cut-out lit from the right + vector
+  PORTFOLIO letters that drop in; projects = one lead card + three side by
+  side (no pinned/sideways scroll, no hover-only content).
 - No floating stat badges, no tilted/overlapping card decks (Zain, Round 6).
 - Section heads: lime index + lime dot + label, then a two-line headline with
   the second line in lime.

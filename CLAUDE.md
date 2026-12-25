@@ -83,6 +83,10 @@ reply in English, in simple words.**
    cut-out, giant outlined word, live Figma cursors, typing intro). Photo
    edits are done in ChatGPT (he asked for that). Free tools only.
    DARK THEME ONLY now (light theme removed on his request).
+   2026-12-25: light on his photo must come from ONE side with real falloff
+   (never a green outline all round); no scroll takeover and nothing that
+   needs hover in the Work section (sideways gallery rejected); big words
+   must be sharp vectors and drop in randomly on load.
 
 ## Commands
 
