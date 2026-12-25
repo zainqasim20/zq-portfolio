@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Avatar from "@/components/Avatar";
 import CopyEmail from "@/components/contact/CopyEmail";
 import BackToTop from "@/components/layout/BackToTop";
 import FootName from "@/components/layout/FootName";
@@ -55,7 +55,7 @@ export default function Footer() {
         {/* links row */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:py-16">
           <div className="col-span-2 flex items-start gap-4 md:col-span-1">
-            <Image src={p.portrait ?? "/media/profile/zain-avatar-v6.webp"} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+            {p.portrait && <Avatar src={p.portrait} name="" size={56} />}
             <div>
               <p className="font-[family-name:var(--ff-display)] text-lg font-semibold leading-tight">{p.name}</p>
               <p className="mt-1 text-sm text-fg-3">{p.title}</p>

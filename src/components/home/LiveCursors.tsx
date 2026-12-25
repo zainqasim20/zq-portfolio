@@ -28,7 +28,7 @@ export default function LiveCursors() {
     const W = () => el.clientWidth, H = () => el.clientHeight;
     // each cursor wanders between random targets in its own zone
     const st = items.map((_, i) => {
-      const zx = (i % 5) / 5, zy = i < 5 ? 0.08 : 0.5;
+      const zx = (i % 5) / 5, zy = i < 5 && i !== 2 ? 0.08 : 0.5; // 2 = middle column: stay below his face
       const p = { x: (zx + 0.05 + Math.random() * 0.15) * W(), y: (zy + Math.random() * 0.3) * H() };
       return { p, t: { ...p }, zx, zy, next: 0 };
     });

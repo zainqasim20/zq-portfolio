@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Hero photo fully made in ChatGPT
+- Zain: all image editing must be done in ChatGPT, never by Claude. New photo made there in one edit from his cardigan original, including the transparent background: full hair (it was sliced flat before) and clean edges. File used unchanged (`public/media/profile/zain-v7.png`); round photos are the same file zoomed with CSS (`components/Avatar.tsx`).
+- Removed `scripts/portrait-key.mjs` and `scripts/real-face.py`.
+
 ## 2026-12-25 — Hero photo redone from the original, real face restored
 - Repeated ChatGPT edits had changed Zain's face. Started again from his cardigan photo with ONE edit (black blazer and trousers, white tee, hands in pockets, lime light from the right), then `scripts/real-face.py` lines up and blends his original face pixels back in. `scripts/portrait-key.mjs` makes the black-and-white cut-out and keeps only the lime light in colour.
 

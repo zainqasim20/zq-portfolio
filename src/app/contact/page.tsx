@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ContactForm from "@/components/contact/ContactForm";
+import Avatar from "@/components/Avatar";
 import CopyEmail from "@/components/contact/CopyEmail";
 import SplitLines from "@/components/motion/SplitLines";
 import { getProfile } from "@/lib/content";
@@ -41,9 +41,7 @@ export default function ContactPage() {
 
           {p.portrait && (
             <div className="mt-10 flex items-center gap-4" data-reveal>
-              <div className="relative h-16 w-16 overflow-hidden rounded-full ring-2 ring-lime/60">
-                <Image quality={90} src={p.portrait} alt="Zain Qasim" fill sizes="64px" className="object-cover object-[50%_20%]" />
-              </div>
+              <Avatar src={p.portrait} name="Zain Qasim" size={64} className="ring-2 ring-lime/60" />
               <div>
                 <p className="font-[family-name:var(--ff-display)] font-semibold">Zain Qasim</p>
                 <p className="flex items-center gap-2 text-sm text-fg-2">
