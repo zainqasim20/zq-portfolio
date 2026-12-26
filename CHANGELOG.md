@@ -3,7 +3,7 @@
 ## 2026-12-26 — Projects shown differently from the disciplines, new order
 - Home projects are no longer boxed cards (they looked the same as "What I do"). Each project is an open scene: a brand-coloured block running off the page edge, live browser + live phone on it, big name beside it, sides alternating.
 - Projects page redesigned: large tiles in the brand colour with the live site playing by itself in full phone and browser mockups (the old phone was a cropped still picture). Filters wrap instead of being cut off.
-- Order set by Zain: The Florist, Safer Driver, GoZowo, Perfect Food (4th), Danyal Editx, Korric, Momentum, Taskerz, Safe Driver UAE, Hadir 247, Apex Skyline, SwiftMEP, then the rest. The home page shows the first four featured ones.
+- Order set by Zain: The Florist, Safer Driver, GoZowo, Perfect Food (4th), Danyal Editx, Korric, Momentum, Taskerz, Safe Driver UAE, Hadir 247, Apex Skyline, SwiftMEP, then the rest. Home shows four chosen by Zain: The Florist, Perfect Food, Momentum, Taskerz.
 - Blue and orange brands get a graphite block (`lib/stage-color.ts`).
 
 ## 2026-12-26 — Zain walks into the hero

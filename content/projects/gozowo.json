@@ -6,7 +6,7 @@
   "region": null,
   "type": "Booking platform",
   "order": 3,
-  "featured": true,
+  "featured": false,
   "accent": "#3355D6",
   "categories": [
     "Product Design",

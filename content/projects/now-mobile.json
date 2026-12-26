@@ -6,7 +6,7 @@
   "region": "United Kingdom",
   "type": "Responsive web interface",
   "order": 14,
-  "featured": true,
+  "featured": false,
   "accent": "#1BB127",
   "categories": [
     "UI/UX Design",

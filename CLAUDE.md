@@ -95,7 +95,8 @@ reply in English, in simple words.**
    "scenes" (no boxes), disciplines stay boxed cards. Phones are always full
    `PhoneFrame` mockups playing the live mobile recording, never cropped
    stills. Zain chose the project order (`order` in content JSON): keep it,
-   add new projects after SwiftMEP unless he says otherwise.
+   add new projects after SwiftMEP unless he says otherwise. Home shows only
+   The Florist, Perfect Food, Momentum, Taskerz (the only `featured: true`).
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

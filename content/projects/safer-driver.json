@@ -6,7 +6,7 @@
   "region": "Dubai, UAE",
   "type": "Booking experience",
   "order": 2,
-  "featured": true,
+  "featured": false,
   "accent": "#00BA61",
   "categories": [
     "Product Design",

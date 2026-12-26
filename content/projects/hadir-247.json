@@ -6,7 +6,7 @@
   "region": "Saudi Arabia",
   "type": "Video campaign",
   "order": 10,
-  "featured": true,
+  "featured": false,
   "accent": "#12896A",
   "categories": [
     "Motion Graphics",

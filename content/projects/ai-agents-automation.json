@@ -6,7 +6,7 @@
   "region": "Internal",
   "type": "AI workflow system",
   "order": 17,
-  "featured": true,
+  "featured": false,
   "accent": "#9474FF",
   "categories": [
     "AI Automation"
