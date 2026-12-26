@@ -26,7 +26,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "content/projects"))) {
   (p.categories || []).forEach((c) => CATS.includes(c) || errors.push(`${where}: unknown category "${c}"`));
   if (p.cover && !exists(p.cover)) errors.push(`${where}: cover missing ${p.cover}`);
   Object.values(p.screenshots || {}).flat().forEach((s) => exists(s) || errors.push(`${where}: screenshot missing ${s}`));
-  (p.videos || []).forEach((v) => [v.src, v.poster, v.preview].forEach((s) => s && !exists(s) && errors.push(`${where}: video file missing ${s}`)));
+  (p.videos || []).forEach((v) => [v.src, v.poster, v.preview].forEach((s) => s && !exists(s) && warnings.push(`${where}: video file missing, hidden on the site ${s}`)));
   if (p.status === "draft-needs-review") warnings.push(`${where}: wording not yet confirmed by Zain`);
 }
 
@@ -37,7 +37,7 @@ if (fs.existsSync(vdir)) for (const f of fs.readdirSync(vdir)) {
   if (!v) continue;
   if (ids.has(v.id)) errors.push(`videos/${f}: duplicate id ${v.id}`);
   ids.add(v.id);
-  for (const k of ["src", "poster"]) if (!exists(v[k])) errors.push(`videos/${f}: ${k} missing ${v[k]}`);
+  for (const k of ["src", "poster"]) if (!exists(v[k])) warnings.push(`videos/${f}: ${k} missing, hidden on the site ${v[k]}`);
   if (!["original", "portfolio-showcase"].includes(v.kind)) errors.push(`videos/${f}: kind must be original or portfolio-showcase`);
   if (v.project && !slugs.has(v.project)) errors.push(`videos/${f}: unknown project ${v.project}`);
   if (v.needsReview) warnings.push(`videos/${f}: needs review`);

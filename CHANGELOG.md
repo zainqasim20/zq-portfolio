@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — Broken videos hidden
+- Six showcase videos (AI workflow, GoZowo, Momentum x2, NOW Mobile x2) were listed but their files were never uploaded. Videos without files are now hidden until the files exist. They still carry the old 3D logo, so they wait for a re-render.
+
 ## 2026-12-26 — Live-linked projects, navbar, WhatsApp, About and AI Lab fixes
 - Project screens are linked to the live sites. Sites that allow it (`embed: true`: ZQ Portfolio, Momentum, Danyal Editx) load for real inside the mockups; the others forbid framing, so `.github/workflows/refresh-live.yml` checks them daily and re-records any that changed (`scripts/refresh-live.mjs`).
 - Projects page: bright colour per project (`stage` in JSON, no grey), browser and phone on every website project.

@@ -127,12 +127,17 @@ export const getExperience = () => readJSON<Experience[]>("experience.json");
 export const getEducation = () => readJSON<Education>("education.json");
 export const getCapabilities = () => readJSON<Capabilities>("capabilities.json");
 
+/** A video whose file or poster was never uploaded stays hidden, so nothing on the site is broken. */
+const uploaded = (v: { src: string; poster?: string }) =>
+  [v.src, v.poster].every((f) => !f || /^https?:/.test(f) || fs.existsSync(path.join(process.cwd(), "public", f)));
+
 export function getProjects(): Project[] {
   const dir = path.join(ROOT, "projects");
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => readJSON<Project>(`projects/${f}`))
+    .map((p) => ({ ...p, videos: p.videos.filter(uploaded) }))
     .sort((a, b) => a.order - b.order);
 }
 
@@ -147,6 +152,7 @@ export function getVideos(): Video[] {
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => readJSON<Video>(`videos/${f}`))
+    .filter(uploaded)
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 }
 
