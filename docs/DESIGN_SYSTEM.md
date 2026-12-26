@@ -30,17 +30,13 @@ Theme-specific images: classes `theme-dark-only` / `theme-light-only`.
   in `src/fonts/` via `next/font/local`.
 - `.serif` = key phrase as a tilted lime tag (always `--accent` fill).
 
-## Logo (v4 — Zain: "no cuts, no overlap, real depth")
+## Logo (v5, chosen by Zain 2026-12-26)
 
-**ZQ** from Unbounded ExtraBold: **Z** warm white, **Q** lime, with a clear gap.
-- The font's raw outlines overlap themselves (that caused visible "cuts" in 3D).
-  `scripts/blender/clean-outlines.mjs` merges them into clean solid shapes →
-  `scripts/blender/zq-clean.svg` and `src/components/brand/zq-paths.ts`.
-- Flat SVG: `Monogram.tsx` (favicon `src/app/icon.svg`, footer, OG image).
-- The 3D ZQ logo was rejected (2026-12-22); the header shows a "Zain Qasim."
-  text wordmark until Zain sends his new logo.
-- Re-render: `blender -b -P scripts/blender/render_logo.py -- scripts/blender/zq-clean.svg <out-dir> 160`,
-  then trim into `public/brand/` under a NEW file name (image cache).
+**ZQ**: a white Z linked through a lime Q ring. The final logo: never redraw it.
+- `src/components/brand/Monogram.tsx` holds the shapes (white parts follow the
+  text colour). Used in the header, About, 404 page and OG image; browser and
+  phone icons are `src/app/icon.svg` and `src/app/apple-icon.png`.
+- Master files, also with the name "ZQ Assists": `Downloads/Videos/Logo`.
 
 ## Cursor
 

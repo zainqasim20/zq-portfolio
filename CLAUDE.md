@@ -103,6 +103,9 @@ reply in English, in simple words.**
    `assets/originals/photos/zain-cardigan.webp`, one prompt for everything,
    and use ChatGPT's file on the site unchanged (position it with CSS only).
 
+   LINKED FOLDERS (2026-12-26): approved videos arrive on `main` by themselves
+   from `Downloads/Videos` (see UPDATE_WORKFLOW). Pull before you push.
+
 ## Commands
 
 ```bash

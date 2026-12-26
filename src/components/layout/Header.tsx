@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
+import Monogram from "@/components/brand/Monogram";
 import LocalTime from "./LocalTime";
 
 export default function Header({ cv }: { cv: string }) {
@@ -58,10 +59,7 @@ export default function Header({ cv }: { cv: string }) {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
-            {/* Text wordmark until Zain's new logo arrives */}
-            <span className="font-[family-name:var(--ff-display)] text-[1.25rem] font-semibold leading-none">
-              Zain Qasim<span className="text-lime">.</span>
-            </span>
+            <Monogram size={34} title="" className="text-fg" />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full items-stretch gap-1 md:flex">

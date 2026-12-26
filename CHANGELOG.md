@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — New ZQ logo, Videos folder linked
+- Zain's chosen logo (Z linked through a lime Q ring) in the header instead of the "Zain Qasim." text, on About, the 404 page, the share image and the browser and phone icons. Old logo files and scripts removed.
+- Videos approved in `Downloads/Videos` now go live on Motion by themselves. First one: the ZQ Assists Reel.
+
 ## 2026-12-26 — Projects shown differently from the disciplines, new order
 - Home projects are no longer boxed cards (they looked the same as "What I do"). Each project is an open scene: a brand-coloured block running off the page edge, live browser + live phone on it, big name beside it, sides alternating.
 - Projects page redesigned: large tiles in the brand colour with the live site playing by itself in full phone and browser mockups (the old phone was a cropped still picture). Filters wrap instead of being cut off.

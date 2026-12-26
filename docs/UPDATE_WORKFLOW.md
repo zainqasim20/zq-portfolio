@@ -28,6 +28,15 @@ commit. Publish only when Zain says so.
 3. Fix titles/brand/category in the generated JSON, remove `needsReview`.
 4. Client work is `"kind": "original"`. Studio-made is `"portfolio-showcase"`.
 
+## Videos made in the Videos folder (linked, 2026-12-26)
+
+Zain's Reels are made in `Downloads/Videos` with the `zq-video-studio` skill.
+When he approves one there, that skill's `scripts/publish.mjs` puts it live by
+itself: web copy, preview and poster in `public/media/videos/<brand>/`, entry in
+`content/videos/<id>.json`, commit and push to `main`. It works in a clean copy
+of `main`, so unfinished work in this folder is never published. Before pushing
+from here, run `git pull --rebase --autostash origin main`.
+
 ## "Create a cinematic video / 3D phone presentation / 30-second reel for X"
 
 See `VIDEO_PRODUCTION.md`. Reuse templates in `video-studio/src/compositions`.

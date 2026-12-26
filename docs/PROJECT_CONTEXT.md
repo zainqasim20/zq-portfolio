@@ -18,9 +18,8 @@ Audience: international clients, recruiters, freelance leads.
 - **Look:** premium dark, editorial, oversized Geist type, warm white on
   near-black, electric blue `#456BFF` + violet `#9474FF` accents. Details in
   `DESIGN_SYSTEM.md`.
-- **Identity:** ZQ monogram — a ring (Q) holding a Z whose base runs out
-  through the ring as the Q's tail (blue). SVG in `src/components/brand/Monogram.tsx`;
-  3D version in `src/components/three/ZQScene.tsx`.
+- **Identity:** ZQ monogram, a white Z linked through a lime Q ring
+  (`src/components/brand/Monogram.tsx`, see DESIGN_SYSTEM "Logo").
 - **3D narrative on the homepage** (one fixed WebGL canvas, scroll-driven):
   0 ZQ → 1 design layers → 2 code lines → 3 AI node network → 4 film-frame
   carousel → 5 ZQ reassembled. Sections opt in with `data-scene="n"`;

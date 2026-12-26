@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { ZQ_Q, ZQ_VIEWBOX, ZQ_Z } from "@/components/brand/zq-paths";
+import { ZQ_BOX, ZQ_LETTERS, ZQ_RING } from "@/components/brand/Monogram";
 
 export const alt = "Zain Qasim — AI Product Designer & Developer";
 export const size = { width: 1200, height: 630 };
@@ -21,9 +21,9 @@ export default function OG() {
           fontFamily: "sans-serif",
         }}
       >
-        <svg width="164" height="84" viewBox={`0 0 ${ZQ_VIEWBOX.w} ${ZQ_VIEWBOX.h}`}>
-          <path d={ZQ_Z} fill="#EDEDE8" />
-          <path d={ZQ_Q} fill="#C8FF3D" />
+        <svg width="164" height="103" viewBox={`${ZQ_BOX.x} ${ZQ_BOX.y} ${ZQ_BOX.w} ${ZQ_BOX.h}`}>
+          <path d={ZQ_LETTERS} fill="#EDEDE8" />
+          <path d={ZQ_RING} fill="#C8FF3D" />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 132, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>ZAIN QASIM<span style={{ color: "#C8FF3D" }}>.</span></div>
