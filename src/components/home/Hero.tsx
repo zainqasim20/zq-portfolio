@@ -47,6 +47,10 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
             {/* ChatGPT's file as it is; the box only shifts so his head sits on the page centre */}
             <div className="relative mx-auto aspect-[2/3] h-full max-w-full translate-x-[3.7%] [mask-image:linear-gradient(to_top,transparent,#000_20%)]">
               <Image src="/media/profile/zain-v7.png" alt="Zain Qasim" fill priority quality={90} sizes="(min-width:1024px) 45vw, 90vw" className="object-contain object-bottom" />
+              {/* the same photo, darker and brighter: fades in with the lamp's flicker (.lit) */}
+              {["lit-dark", "lit-bright"].map((c) => (
+                <Image key={c} src="/media/profile/zain-v7.png" alt="" aria-hidden fill quality={90} sizes="(min-width:1024px) 45vw, 90vw" className={`lit ${c} object-contain object-bottom`} />
+              ))}
             </div>
           </HeroWalk>
         </div>

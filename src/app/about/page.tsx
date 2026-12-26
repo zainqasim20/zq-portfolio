@@ -44,9 +44,8 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-          <div className="clip-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-bg-2">
-            {/* the light that is on him in the photo */}
-            {p.portrait && <span aria-hidden className="hero-lamp lamp-card" />}
+          {/* lime light from the right wall: the source of the light on him in the photo */}
+          <div className="clip-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] border border-line bg-[linear-gradient(100deg,#0d0d0d_30%,#2c3a0c_58%,#8fbd24_86%,#c8ff3d)]">
             {p.portrait ? (
               <Image quality={90} src="/media/profile/zain-v7.png" alt="Zain Qasim" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-contain object-bottom pt-6" priority />
             ) : (
