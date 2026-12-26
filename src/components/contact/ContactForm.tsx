@@ -19,7 +19,7 @@ export default function ContactForm({ email }: { email: string }) {
     const details = String(f.get("details") || "").trim();
     if (name.length < 2) e.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) e.email = "Please enter a valid email address.";
-    if (!f.get("type")) e.type = "Please choose a project type.";
+    if (!f.get("type")) e.type = "Please choose at least one project type.";
     if (details.length < 20) e.details = "Please tell me a little more (at least 20 characters).";
     return e;
   };
@@ -35,6 +35,7 @@ export default function ContactForm({ email }: { email: string }) {
       return;
     }
     const data = Object.fromEntries(f.entries()) as Record<string, string>;
+    data.type = f.getAll("type").join(", "); // several can be ticked
     const body = `Name: ${data.name}\nEmail: ${data.email}\nProject type: ${data.type}\nBudget: ${data.budget || "—"}\n\n${data.details}`;
     const mailto = `mailto:${email}?subject=${encodeURIComponent(`Project enquiry: ${data.type}`)}&body=${encodeURIComponent(body)}`;
     setState({ kind: "sending" });
@@ -89,12 +90,13 @@ export default function ContactForm({ email }: { email: string }) {
       </div>
 
       <fieldset>
-        <legend className="text-sm text-fg-2">Project type</legend>
+        <legend className="text-sm text-fg-2">Project type <span className="text-fg-3">(choose one or more)</span></legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {TYPES.map((t) => (
-            <label key={t} className="cursor-pointer">
-              <input type="radio" name="type" value={t} className="peer sr-only" aria-describedby={errors.type ? "type-err" : undefined} />
+            <label key={t} className="group cursor-pointer">
+              <input type="checkbox" name="type" value={t} onChange={() => setErrors((x) => ({ ...x, type: undefined }))} className="peer sr-only" aria-describedby={errors.type ? "type-err" : undefined} />
               <span className="block rounded-full border border-line-strong px-4 py-2.5 text-sm text-fg-2 transition-colors peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-hi hover:border-fg">
+                <span aria-hidden className="mr-1.5 hidden group-has-checked:inline">✓</span>
                 {t}
               </span>
             </label>
@@ -105,12 +107,18 @@ export default function ContactForm({ email }: { email: string }) {
 
       <label className="block">
         <span className="text-sm text-fg-2">Budget range (optional)</span>
-        <select name="budget" defaultValue="" className={`${field} border-line-strong`}>
+        <span className="relative block">
+        <select name="budget" defaultValue="" className={`${field} cursor-pointer appearance-none border-line-strong pr-14`}>
           <option value="">Select a range</option>
           {BUDGETS.map((b) => (
             <option key={b}>{b}</option>
           ))}
         </select>
+          {/* own arrow, with room around it: the browser's sits right on the edge */}
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-5 bottom-[1.1rem] h-5 w-5 fill-none stroke-fg-2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
       </label>
 
       <label className="block">

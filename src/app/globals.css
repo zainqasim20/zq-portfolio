@@ -117,7 +117,7 @@ html.lenis body {
     padding: 0 0.18em 0.04em;
     border-radius: 0.14em;
     transform: rotate(-2deg);
-    box-shadow: 0 0.12em 0.4em -0.12em rgba(200, 255, 61, 0.55);
+    box-shadow: 0 0.12em 0.4em -0.12em rgba(200, 255, 61, 0.55); /* turns with the box: no overflow:hidden around it */
     margin-block: 0.06em;
   }
   .grad-text {
@@ -240,10 +240,22 @@ html.lenis body {
 }
 .mask-line {
   display: block;
-  overflow: hidden;
+  clip-path: inset(0);
   padding: 0.1em 0.08em 0.1em 0;
   margin: -0.1em -0.08em -0.1em 0;
+  transition: clip-path 0.5s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 0.7s);
 }
+/* The mask opens once the line is in place, so the tilted tag's glow is never sliced off straight */
+[data-in="true"] .mask-line,
+.mask-line[data-in="true"],
+html:not(.js) .mask-line { clip-path: inset(-0.8em); }
+.hero-load .mask-line {
+  transition: none;
+  animation: mask-open 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 0.6ms + 0.6s);
+}
+@keyframes mask-open { from { clip-path: inset(0); } to { clip-path: inset(-0.8em); } }
 .mask-line > span {
   display: inline-block;
   transform: translate3d(0, 105%, 0);
@@ -484,6 +496,7 @@ html:not(.js) .clip-reveal {
     scroll-behavior: auto !important;
   }
   [data-reveal],
+  .mask-line,
   .mask-line > span,
   .clip-reveal {
     opacity: 1 !important;

@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
   const name = String(data.name || "").trim().slice(0, 120);
   const email = String(data.email || "").trim().slice(0, 200);
-  const type = String(data.type || "").trim().slice(0, 120);
+  const type = String(data.type || "").trim().slice(0, 240);
   const budget = String(data.budget || "").trim().slice(0, 60);
   const details = String(data.details || "").trim().slice(0, 5000);
   if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !type || details.length < 20) {

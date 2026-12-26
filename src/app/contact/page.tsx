@@ -3,7 +3,9 @@ import ContactForm from "@/components/contact/ContactForm";
 import Avatar from "@/components/Avatar";
 import CopyEmail from "@/components/contact/CopyEmail";
 import SplitLines from "@/components/motion/SplitLines";
+import { siBehance } from "simple-icons";
 import { getProfile } from "@/lib/content";
+import { WHATSAPP_FILLED } from "@/lib/whatsapp-icon";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,17 +13,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+// Filled icons, drawn with fill-rule evenodd (details are cut out of the shape)
 const ICONS = {
-  mail: '<path d="M3 6h18v12H3z" /><path d="m3 7 9 6 9-6" />',
-  wa: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.7.2-7.3-3.3-7.1-7l1.6-.4.8 1.8z" />',
-  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />',
-  in: '<rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />',
-  be: '<path d="M3 7h5a2.5 2.5 0 0 1 0 5H3zM3 12h5.5a2.5 2.5 0 0 1 0 5H3zM14 8h5M13 14h8a4 4 0 1 0-1 2.6" />',
-  cv: '<path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M12 12v6M9.5 15.5 12 18l2.5-2.5" />',
+  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM20 8l-8 5-8-5V6l8 5 8-5z",
+  wa: WHATSAPP_FILLED,
+  phone: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+  in: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  be: siBehance.path,
+  cv: "M6 2h7.5v6.5H20V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM15 2.5 19.5 7H15zM11 11h2v4h2.5L12 18.5 8.5 15H11z",
 };
 
 function Icon({ d }: { d: string }) {
-  return <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{ __html: d }} />;
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden>
+      <path d={d} fillRule="evenodd" />
+    </svg>
+  );
 }
 
 export default function ContactPage() {
@@ -53,7 +60,7 @@ export default function ContactPage() {
           )}
 
           <div className="mt-8 rounded-[22px] border border-line bg-bg-2 p-6" data-reveal>
-            <p className="t-label flex items-center gap-2 text-fg-3"><Icon d={ICONS.mail} /> Email</p>
+            <p className="t-label flex items-center gap-2 text-fg-3"><span className="text-lime"><Icon d={ICONS.mail} /></span> Email</p>
             <div className="mt-3">
               <CopyEmail email={p.email} className="font-[family-name:var(--ff-display)] text-[clamp(0.9rem,4vw,1.35rem)] font-semibold" />
             </div>

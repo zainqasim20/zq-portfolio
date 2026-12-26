@@ -2,6 +2,8 @@
 
 ## 2026-12-26 — WhatsApp button
 - Filled white icon, black ring removed.
+- Tilted lime tags: the glow follows the tilt on every page (the line mask opens after the reveal).
+- Contact: several project types can be ticked, more room around the budget arrow, filled icons on the contact cards.
 
 ## 2026-12-26 — Motion page: fewer tabs, size switch
 - Zain: too many tabs. Now All, Motion Graphics, 3D Animation, Ads & Explainers, Video Editing.
