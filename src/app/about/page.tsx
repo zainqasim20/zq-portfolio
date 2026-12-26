@@ -28,7 +28,7 @@ export default function AboutPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             About
           </p>
-          <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="serif">and make it move.</span>]} className="t-display" />
+          <SplitLines as="h1" lines={["I design it,", "build it,", <span key="c" className="serif whitespace-nowrap">bring it to life.</span>]} className="t-display max-[350px]:text-[2.4rem]" />
           <div className="t-lead mt-12 max-w-[50ch] space-y-6 text-fg-2" data-reveal>
             {p.about.map((para) => (
               <p key={para.slice(0, 20)}>{para}</p>
