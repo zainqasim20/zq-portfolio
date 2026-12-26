@@ -1,44 +1,38 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import VideoGallery from "@/components/media/VideoGallery";
+import VideoTabs from "@/components/media/VideoTabs";
 import MotionHero from "@/components/motionpage/MotionHero";
 import Marquees from "@/components/motionpage/Marquees";
-import ReelExpand from "@/components/motionpage/ReelExpand";
 import SectionHead from "@/components/SectionHead";
-import { getCapabilities, getVideos } from "@/lib/content";
+import { getCapabilities, getMotionTabs, getVideos } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Motion",
-  description: "Motion graphics, 2D and 3D animation, kinetic typography, website walkthroughs and short-form video by Zain Qasim.",
+  description: "Motion graphics, 2D and 3D animation, kinetic typography, explainers and short-form video by Zain Qasim.",
   alternates: { canonical: "/motion" },
 };
 
-/**
- * A page that never sits still: floating shapes, kinetic type, a showreel that
- * grows as you scroll, opposite-direction marquees, and a gallery whose tiles
- * fly in from alternating sides.
- */
+/** Videos only (Zain, 2026-12-26): hero, then every video sorted into tabs by kind. */
 export default function MotionPage() {
   const videos = getVideos();
-  const reel = videos.find((v) => v.id === "showreel") ?? videos.find((v) => v.aspect === "16:9");
-  const cats = Array.from(new Set(videos.map((v) => v.category)));
+  const tabs = getMotionTabs();
   const tools = getCapabilities().tools.flatMap((g) => g.items);
 
   return (
     <div className="page-enter overflow-hidden">
       <MotionHero />
-      {reel && <ReelExpand v={reel} />}
-      <Marquees a={["Motion graphics", "Kinetic type", "UI walkthroughs", "3D animation"]} b={cats.length ? cats : ["Short-form video", "Explainers"]} />
 
-      <section className="wrap pb-14 md:pb-20" id="showreel">
-        <SectionHead index="01" label={`${videos.length} videos`} lines={["Every video,", <span key="b" className="serif">all moving.</span>]} aside={<p className="max-w-[40ch]">Hover a tile to preview it, click to play with sound. Showcase videos are made in my own video studio from the live websites.</p>} />
+      <section className="wrap pb-14 pt-6 md:pb-20" id="videos">
+        <SectionHead index="01" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">Hover a video to preview it, click to play it with sound.</p>} />
         <div className="mt-8 md:mt-12">
           <Suspense>
-            <VideoGallery videos={videos} />
+            <VideoTabs tabs={tabs} videos={videos} />
           </Suspense>
         </div>
       </section>
+
+      <Marquees a={tabs.slice(0, 5).map((t) => t.label)} b={tabs.slice(5).map((t) => t.label)} />
 
       <section className="border-y border-line bg-bg-2 py-8" aria-label="Tools I animate with">
         <div className="flex overflow-hidden whitespace-nowrap" aria-hidden style={{ ["--marquee-speed" as string]: "50s" }}>

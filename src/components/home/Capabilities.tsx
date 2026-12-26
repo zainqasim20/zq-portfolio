@@ -1,7 +1,7 @@
 import Image from "next/image";
 import AutoVideo from "@/components/media/AutoVideo";
 import SectionHead from "@/components/SectionHead";
-import type { Capabilities as Caps, Project, Video } from "@/lib/content";
+import type { Capabilities as Caps, Project } from "@/lib/content";
 
 /**
  * Four disciplines as a bento grid (tiles of different sizes, each with a real
@@ -9,11 +9,11 @@ import type { Capabilities as Caps, Project, Video } from "@/lib/content";
  * development = wide tile with a live site; AI agents = animated agent map;
  * Motion = a showcase clip playing edge to edge. A moving strip of tools below.
  */
-export default function Capabilities({ caps, projects, videos }: { caps: Caps; projects: Project[]; videos: Video[] }) {
+export default function Capabilities({ caps, projects }: { caps: Caps; projects: Project[] }) {
   const s = Object.fromEntries(caps.services.map((x) => [x.id, x]));
   const phones = projects.filter((p) => p.screenshots.mobile[0]).slice(0, 3).map((p) => p.screenshots.mobile[0]);
   const site = projects.find((p) => p.live?.desktop && /momentum/.test(p.slug)) ?? projects.find((p) => p.live?.desktop);
-  const clip = videos.find((v) => v.preview && v.aspect === "16:9" && /florist/.test(v.id)) ?? videos.find((v) => v.preview && v.aspect === "16:9");
+  const clip = projects.flatMap((p) => p.videos).find((v) => v.preview && v.aspect === "16:9");
   const tools = caps.tools.flatMap((g) => g.items);
   const AGENTS = ["Research", "Design", "Code", "Video", "Content", "QA"];
 
@@ -84,7 +84,7 @@ export default function Capabilities({ caps, projects, videos }: { caps: Caps; p
 
           {/* Motion & video — clip edge to edge */}
           <article className="group relative min-h-[300px] overflow-hidden rounded-[32px] border border-line bg-black p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
-            {clip && <AutoVideo src={clip.preview!} poster={clip.poster} label="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
+            {clip && <AutoVideo src={clip.preview!} poster={clip.poster ?? ""} label="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
             <div className="relative flex h-full flex-col justify-between">
               <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur">Showcase video</span>

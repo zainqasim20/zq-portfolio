@@ -25,7 +25,7 @@ commit. Publish only when Zain says so.
    makes web MP4 + preview + poster in `public/media/videos/<brand>/`, writes
    draft entries to `content/videos/` with `"needsReview": true` and a guessed
    brand/category. Duplicates are skipped by content hash.
-3. Fix titles/brand/category in the generated JSON, remove `needsReview`.
+3. Fix titles/brand/category/`tabs` in the generated JSON, remove `needsReview`.
 4. Client work is `"kind": "original"`. Studio-made is `"portfolio-showcase"`.
 
 ## Videos made in the Videos folder (linked, 2026-12-26)
@@ -36,6 +36,14 @@ itself: web copy, preview and poster in `public/media/videos/<brand>/`, entry in
 `content/videos/<id>.json`, commit and push to `main`. It works in a clean copy
 of `main`, so unfinished work in this folder is never published. Before pushing
 from here, run `git pull --rebase --autostash origin main`.
+
+## Tabs on the Motion page
+
+Motion shows videos and motion graphics only, never website walkthroughs (those
+play on their project page). Tabs live in `content/motion-tabs.json`; each video
+lists its tabs in `"tabs": ["3d-animation", ...]` and can be in several. A tab
+with no videos says "New videos are coming here soon". Link to one tab with
+`/motion?tab=3d-animation`.
 
 ## "Create a cinematic video / 3D phone presentation / 30-second reel for X"
 

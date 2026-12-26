@@ -84,7 +84,7 @@ true 390×844 phone screen at 3×.
 | `Magnetic` wrapper for primary CTAs | motion/Magnetic.tsx |
 | `BrowserFrame`, `PhoneFrame`, `BrandPlate` | work/Devices.tsx |
 | `SectionHead`, `PageHero` | components/ |
-| `VideoTile`, `Theatre` (player), `VideoGallery` | media/ |
+| `VideoTile`, `Theatre` (player), `VideoTabs` (Motion, by kind), `TabShape` (drawing for an empty tab), `ProjectVideos` | media/ |
 | `AgentGraph` (interactive SVG node map) | ai/ |
 | `ContactForm`, `CopyEmail` | contact/ |
 

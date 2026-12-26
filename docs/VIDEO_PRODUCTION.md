@@ -40,8 +40,8 @@ Per video it produces:
 | Hover preview | `…/<id>-preview.mp4` | 6 s, muted, 640/360 wide |
 | Poster | `…/<id>.jpg` | frame at 5.5 s |
 
-It then writes `content/videos/<id>.json` (`kind: "portfolio-showcase"`) and adds
-the video to the project JSON, so it appears on `/motion` and the case study.
+It then adds the video to the project JSON, so it plays on the case study.
+Walkthroughs are not shown on `/motion` (Zain, 2026-12-26).
 
 Captions, colours and order live in `video-studio/configurations/<slug>.json`.
 Edit that file and re-render; the script keeps your edits.

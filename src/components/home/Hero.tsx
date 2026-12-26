@@ -17,7 +17,7 @@ import type { Profile } from "@/lib/content";
  */
 const WORD = "PORTFOLIO";
 
-export default function Hero({ p, projectCount }: { p: Profile; projectCount: number; hasShowreel: boolean }) {
+export default function Hero({ p, projectCount }: { p: Profile; projectCount: number }) {
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
   const brands = pick(/brands/i);
   const videos = pick(/videos/i);

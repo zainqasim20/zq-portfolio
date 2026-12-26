@@ -1,0 +1,12 @@
+[
+  { "id": "motion-graphics", "label": "Motion Graphics", "shape": "morph", "text": "Icons, shapes, text and screens that turn into each other to tell one clear story." },
+  { "id": "3d-animation", "label": "3D Animation", "shape": "cube", "text": "Objects, logos and products with real depth, light and shadow." },
+  { "id": "2d-animation", "label": "2D Animation", "shape": "bounce", "text": "Flat, isometric and illustrated scenes that move." },
+  { "id": "kinetic-typography", "label": "Kinetic Typography", "shape": "type", "text": "Words that move with the voice and the beat." },
+  { "id": "logo-animation", "label": "Logo Animation", "shape": "ring", "text": "Logos that build, lock and land. Made for intros and end cards." },
+  { "id": "explainers", "label": "Explainers", "shape": "steps", "text": "A product or an idea made simple, one step at a time." },
+  { "id": "ads-promos", "label": "Ads & Promos", "shape": "burst", "text": "Short videos with one message and one call to action." },
+  { "id": "reels-shorts", "label": "Reels & Shorts", "shape": "phone", "text": "Vertical 9:16 videos made for Instagram, TikTok and YouTube Shorts." },
+  { "id": "product-app", "label": "Product & App Videos", "shape": "window", "text": "Apps and products shown in use, screen by screen." },
+  { "id": "video-editing", "label": "Video Editing", "shape": "cut", "text": "Real footage: cut, colour, captions, music and graphics." }
+]

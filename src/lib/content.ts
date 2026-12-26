@@ -92,8 +92,12 @@ export type Project = {
   status: string;
 };
 
+export type MotionTab = { id: string; label: string; shape: string; text: string };
+
 export type Video = {
   id: string;
+  /** Motion page tabs it belongs to: ids from content/motion-tabs.json. */
+  tabs: string[];
   title: string;
   brand: string;
   project?: string;
@@ -145,6 +149,9 @@ export function getProject(slug: string) {
   return getProjects().find((p) => p.slug === slug) ?? null;
 }
 
+export const getMotionTabs = () => readJSON<MotionTab[]>("motion-tabs.json");
+
+/** Videos on the Motion page. Website walkthroughs are not here: they live in their project's JSON and page. */
 export function getVideos(): Video[] {
   const dir = path.join(ROOT, "videos");
   if (!fs.existsSync(dir)) return [];

@@ -11,7 +11,7 @@ const RATIO: Record<Video["aspect"], string> = { "16:9": "16/9", "9:16": "9/16",
  * Poster + muted hover preview (fine pointers only). The preview file is only
  * requested on first hover; nothing heavy loads with the page.
  */
-export default function VideoTile({ v, onOpen, href }: { v: Video; onOpen?: () => void; href?: string }) {
+export default function VideoTile({ v, onOpen, href }: { v: Omit<Video, "tabs">; onOpen?: () => void; href?: string }) {
   const vid = useRef<HTMLVideoElement>(null);
 
   const enter = (e: React.PointerEvent) => {

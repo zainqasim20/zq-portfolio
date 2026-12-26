@@ -10,7 +10,7 @@
 //     edits to captions/colours survive re-renders)
 //  3. Render the master MP4 into renders/
 //  4. Make web, preview and poster files in ../public/media/videos/<slug>/
-//  5. Register the video in ../content/videos and the project's JSON
+//  5. Register the video in the project's JSON
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -92,7 +92,7 @@ if (args.includes("--reel") || args.includes("--ai")) {
 ▶ ${id}`);
       run(npx, ["remotion", "render", "src/index.ts", `Showreel-${fmt}`, master, `--props=${cfg}`, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
       const d = derivatives(master, "showreel", fmt === "16x9" ? "showreel" : id, fmt, 8);
-      writeVideo({ id: fmt === "16x9" ? "showreel" : id, title: `Showreel${fmt === "9x16" ? " (vertical)" : ""}`, brand: "Zain Qasim", category: "Showreel", aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Personal showreel built from screenshots of shipped websites.", order: 0 });
+      writeVideo({ id: fmt === "16x9" ? "showreel" : id, title: `Showreel${fmt === "9x16" ? " (vertical)" : ""}`, brand: "Zain Qasim", category: "Showreel", tabs: ["motion-graphics"], aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Personal showreel built from screenshots of shipped websites.", order: 0 });
       console.log(`✓ ${id}`);
     }
     if (args.includes("--ai")) {
@@ -102,7 +102,7 @@ if (args.includes("--reel") || args.includes("--ai")) {
 ▶ ${id}`);
       run(npx, ["remotion", "render", "src/index.ts", `AIWorkflow-${fmt}`, master, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
       const d = derivatives(master, "ai-workflow", id, fmt, 20);
-      writeVideo({ id, title: `How I work with AI agents${fmt === "9x16" ? " (vertical)" : ""}`, brand: "AI Lab", project: "ai-agents-automation", category: "AI workflow", aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Illustrative animation of my AI-assisted workflow. Not a screen recording.", order: 5 });
+      writeVideo({ id, title: `How I work with AI agents${fmt === "9x16" ? " (vertical)" : ""}`, brand: "AI Lab", project: "ai-agents-automation", category: "AI workflow", tabs: ["motion-graphics", "explainers"], aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Illustrative animation of my AI-assisted workflow. Not a screen recording.", order: 5 });
       console.log(`✓ ${id}`);
     }
   }
@@ -170,7 +170,7 @@ for (const slug of slugs) {
     // 4. derivatives
     const d = derivatives(master, slug, id, fmt);
 
-    // 5. register
+    // 5. register on the project page only (walkthroughs are not on Motion: Zain, 2026-12-26)
     const entry = {
       id,
       title: `${p.name} — website showcase${fmt === "9x16" ? " (vertical)" : ""}`,
@@ -183,8 +183,6 @@ for (const slug of slugs) {
       description: "A portfolio showcase video made from the live website. Not an original client campaign.",
       order: 100 + (p.order ?? 50),
     };
-    fs.mkdirSync(path.join(SITE, "content/videos"), { recursive: true });
-    fs.writeFileSync(path.join(SITE, "content/videos", `${id}.json`), JSON.stringify(entry, null, 2) + "\n");
     const pf = path.join(projDir, `${slug}.json`);
     const pj = JSON.parse(fs.readFileSync(pf, "utf8"));
     pj.videos = (pj.videos || []).filter((v) => v.src !== entry.src);

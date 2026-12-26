@@ -62,9 +62,9 @@ export default function MotionHero() {
           that <span className="serif">explains something.</span>
         </p>
         <p className="mx-auto mt-5 max-w-[52ch] text-fg-2" data-reveal style={{ ["--d" as string]: 650 }}>
-          Video ads, explainers, kinetic typography and UI walkthroughs. 9:16 for social, 16:9 for the web, mastered to -14 LUFS.
+          Motion graphics, 3D, explainers, ads and kinetic typography. 9:16 for social, 16:9 for the web, mastered to -14 LUFS.
         </p>
-        <a href="#reel" className="t-label mt-10 inline-flex flex-col items-center gap-2 text-fg-3" data-reveal style={{ ["--d" as string]: 800 }}>
+        <a href="#videos" className="t-label mt-10 inline-flex flex-col items-center gap-2 text-fg-3" data-reveal style={{ ["--d" as string]: 800 }}>
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-line-strong">
             <span className="absolute inset-x-0 top-0 h-1/2 bg-fg [animation:scrollcue_1.6s_var(--ease-in-out)_infinite]" />

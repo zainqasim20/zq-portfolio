@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SplitLines from "@/components/motion/SplitLines";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
-import VideoTile from "@/components/media/VideoTile";
+import ProjectVideos from "@/components/media/ProjectVideos";
 import { getProject, getProjects } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -191,15 +191,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         {p.videos.length > 0 && (
           <Row label="Video">
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-              {p.videos.map((v, k) => (
-                <VideoTile
-                  key={k}
-                  href={`/motion?v=${p.slug}-${k}`}
-                  v={{ id: `${p.slug}-${k}`, title: v.title, brand: p.name, category: p.type, aspect: v.aspect, src: v.src, poster: v.poster ?? p.cover ?? "", preview: v.preview, kind: v.kind }}
-                />
-              ))}
-            </div>
+            <ProjectVideos
+              videos={p.videos.map((v, k) => ({ id: `${p.slug}-${k}`, title: v.title, brand: p.name, category: p.type, aspect: v.aspect, src: v.src, poster: v.poster ?? p.cover ?? "", preview: v.preview, kind: v.kind }))}
+            />
           </Row>
         )}
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — Motion page: tabs by kind of video
+- Tabs: All, Motion Graphics, 3D, 2D, Kinetic Typography, Logo Animation, Explainers, Ads & Promos, Reels & Shorts, Product & App, Video Editing (`content/motion-tabs.json`). A video can be in several; each tab has its own link. Empty tabs say new videos are coming, with a small drawing.
+- Website walkthroughs taken off Motion (Zain: videos and motion graphics only). They now play on their project page, where their links did not open before. The AI workflow animation is off too: it was never uploaded and showed the old logo.
+
 ## 2026-12-26 — Broken videos hidden
 - Six showcase videos (AI workflow, GoZowo, Momentum x2, NOW Mobile x2) were listed but their files were never uploaded. Videos without files are now hidden until the files exist. They still carry the old 3D logo, so they wait for a re-render.
 

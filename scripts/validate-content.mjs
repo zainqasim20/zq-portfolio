@@ -30,6 +30,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "content/projects"))) {
   if (p.status === "draft-needs-review") warnings.push(`${where}: wording not yet confirmed by Zain`);
 }
 
+const TABS = (read(path.join(ROOT, "content/motion-tabs.json")) || []).map((t) => t.id);
 const ids = new Set();
 const vdir = path.join(ROOT, "content/videos");
 if (fs.existsSync(vdir)) for (const f of fs.readdirSync(vdir)) {
@@ -39,6 +40,7 @@ if (fs.existsSync(vdir)) for (const f of fs.readdirSync(vdir)) {
   ids.add(v.id);
   for (const k of ["src", "poster"]) if (!exists(v[k])) warnings.push(`videos/${f}: ${k} missing, hidden on the site ${v[k]}`);
   if (!["original", "portfolio-showcase"].includes(v.kind)) errors.push(`videos/${f}: kind must be original or portfolio-showcase`);
+  if (!v.tabs?.length || v.tabs.some((t) => !TABS.includes(t))) errors.push(`videos/${f}: tabs must be ids from content/motion-tabs.json`);
   if (v.project && !slugs.has(v.project)) errors.push(`videos/${f}: unknown project ${v.project}`);
   if (v.needsReview) warnings.push(`videos/${f}: needs review`);
 }

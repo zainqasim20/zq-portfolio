@@ -3,6 +3,11 @@
   "title": "ZQ Assists: your day, back",
   "brand": "ZQ Assists",
   "category": "Motion Graphics",
+  "tabs": [
+    "motion-graphics",
+    "ads-promos",
+    "reels-shorts"
+  ],
   "aspect": "9:16",
   "src": "/media/videos/zq-assists/zq-assists-reel-9ececd.mp4",
   "preview": "/media/videos/zq-assists/zq-assists-reel-9ececd-preview.mp4",

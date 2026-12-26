@@ -20,7 +20,7 @@ export default function Theatre({
   onClose,
   onIndex,
 }: {
-  list: Video[];
+  list: Omit<Video, "tabs">[];
   index: number;
   onClose: () => void;
   onIndex: (i: number) => void;
