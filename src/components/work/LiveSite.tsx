@@ -29,7 +29,7 @@ export default function LiveSite({ url, width, poster, alt, sizes }: { url: stri
         setNear(e.isIntersecting);
         if (!e.isIntersecting) setReady(false);
       },
-      { rootMargin: "50% 0px" },
+      { rootMargin: "100% 0px" },
     );
     ro.observe(el);
     io.observe(el);
@@ -39,11 +39,24 @@ export default function LiveSite({ url, width, poster, alt, sizes }: { url: stri
     };
   }, [width]);
 
+  // This site's own page can be watched from here: show it as soon as it is
+  // readable instead of waiting for its last video to download.
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!own || !near || ready) return;
+    const id = setInterval(() => {
+      const doc = frame.current?.contentDocument;
+      if (doc && doc.URL !== "about:blank" && doc.readyState !== "loading") setTimeout(() => setReady(true), 500);
+    }, 200);
+    return () => clearInterval(id);
+  }, [own, near, ready]);
+
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden">
       <Image quality={90} src={poster} alt={alt} fill sizes={sizes} className="object-cover object-top" />
       {near && size.scale > 0 && (
         <iframe
+          ref={frame}
           src={own ? "/" : url}
           title={alt || "Live website"}
           aria-hidden
