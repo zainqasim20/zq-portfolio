@@ -1,36 +1,56 @@
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
+import { stageColor } from "@/lib/stage-color";
 import type { Project } from "@/lib/content";
 
 /**
- * Featured projects: one big lead project (story + live browser + live phone),
- * then three smaller ones side by side. Plain page scroll, and nothing is
- * hidden behind a hover: name, type and "View case study" always show.
+ * Featured projects as open "scenes", on purpose nothing like the boxed cards
+ * of the disciplines section: a block in the project's own colour runs off the
+ * page edge, the live site and phone stand on it, and the name sits big in the
+ * free space beside it. Sides alternate. Plain page scroll, nothing needs
+ * hover; the devices only drift a little while scrolling (.scene in globals.css).
  */
-function Cta() {
+const meta = (p: Project) => [p.type, p.region].filter(Boolean).join(" · ");
+
+function Scene({ p, n }: { p: Project; n: number }) {
+  const flip = n % 2 === 1; // devices on the left
+  const desk = p.screenshots.desktop[0];
+  const mob = p.screenshots.mobile[0];
   return (
-    <span className="inline-flex w-fit items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-bold text-ink">
-      View case study <span aria-hidden>→</span>
-    </span>
+    <li className={`scene ${flip ? "scene-flip" : ""}`} style={{ ["--accent-p" as string]: stageColor(p.accent) }}>
+      <Link href={`/work/${p.slug}`} className="scene-link group">
+        <div aria-hidden className="scene-stage">
+          <span className="scene-block" />
+          <div className="scene-desk">
+            {desk ? <BrowserFrame src={desk} video={p.live?.desktop} alt="" url={p.url} sizes="(min-width:1024px) 55vw, 90vw" /> : <BrandPlate name={p.name} accent={p.accent} />}
+          </div>
+          {mob && (
+            <div className="scene-phone">
+              <PhoneFrame src={mob} video={p.live?.mobile} alt="" sizes="(min-width:1024px) 12vw, 22vw" />
+            </div>
+          )}
+        </div>
+        <div className="scene-text" data-reveal>
+          <p className="text-sm text-fg-3 md:text-base">{meta(p)}</p>
+          <h3 className="scene-name">{p.name}</h3>
+          <p className="mt-4 max-w-[38ch] leading-relaxed text-fg-2 md:mt-5">{p.summary}</p>
+          <span className="mt-6 inline-flex items-center gap-4 font-bold md:mt-7">
+            <span aria-hidden className="grid h-14 w-14 place-items-center rounded-full bg-accent text-xl text-ink transition-transform duration-300 group-hover:translate-x-1.5">
+              →
+            </span>
+            View case study
+          </span>
+        </div>
+      </Link>
+    </li>
   );
 }
 
-function Screen({ p, sizes }: { p: Project; sizes: string }) {
-  const desk = p.screenshots.desktop[0];
-  return desk ? <BrowserFrame src={desk} video={p.live?.desktop} alt="" url={p.url} sizes={sizes} /> : <BrandPlate name={p.name} accent={p.accent} />;
-}
-
-const meta = (p: Project) => [p.type, p.region].filter(Boolean).join(" · ");
-const card = "relative overflow-hidden rounded-[28px] border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
-
 export default function SelectedWork({ projects, total }: { projects: Project[]; total: number }) {
-  const [lead, ...rest] = projects;
-  if (!lead) return null;
-  const mob = lead.screenshots.mobile[0];
-
+  if (!projects.length) return null;
   return (
-    <section className="relative z-10 py-14 md:py-20" aria-labelledby="work-title">
+    <section className="relative z-10 overflow-x-clip py-14 md:py-20" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHead
           index="01"
@@ -42,56 +62,12 @@ export default function SelectedWork({ projects, total }: { projects: Project[];
             </Link>
           }
         />
-
-        {/* lead project */}
-        <Link href={`/work/${lead.slug}`} className={`${card} mt-10 grid md:mt-14 lg:grid-cols-[0.72fr_1.28fr]`} data-reveal>
-          <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(60% 90% at 100% 100%, ${lead.accent}40, transparent 70%)` }} />
-          <div className="relative flex flex-col justify-center p-6 md:p-10">
-            <p className="text-sm text-fg-3">{meta(lead)}</p>
-            <h3 className="mt-3 font-[family-name:var(--ff-display)] text-[clamp(2.1rem,3.6vw,3.6rem)] font-semibold leading-[0.96] tracking-[-0.02em]">{lead.name}</h3>
-            <p className="mt-5 max-w-[42ch] leading-relaxed text-fg-2">{lead.summary}</p>
-            <ul className="mb-8 mt-6 flex flex-wrap gap-1.5">
-              {lead.services.slice(0, 4).map((s) => (
-                <li key={s} className="rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold text-fg-2">
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <Cta />
-          </div>
-          <div aria-hidden className="relative px-6 pb-8 md:px-10 md:pb-12 lg:py-10 lg:pl-0">
-            <div className="relative lg:pr-[7%]">
-              <Screen p={lead} sizes="(min-width:1024px) 55vw, 90vw" />
-              {mob && (
-                <div className="absolute -bottom-[5%] right-0 w-[21%]">
-                  <PhoneFrame src={mob} video={lead.live?.mobile} alt="" sizes="(min-width:1024px) 12vw, 20vw" />
-                </div>
-              )}
-            </div>
-          </div>
-        </Link>
-
-        {/* the other three */}
-        <ul className="mt-4 grid gap-4 md:mt-5 md:grid-cols-3 md:gap-5">
-          {rest.map((p, i) => (
-            <li key={p.slug} data-reveal style={{ ["--d" as string]: i * 80 }}>
-              <Link href={`/work/${p.slug}`} className={`${card} flex h-full flex-col`}>
-                <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(90% 55% at 50% 0%, ${p.accent}38, transparent 75%)` }} />
-                <div aria-hidden className="relative p-4 pb-0 md:p-5 md:pb-0">
-                  <Screen p={p} sizes="(min-width:768px) 32vw, 90vw" />
-                </div>
-                <div className="relative flex flex-1 flex-col p-6">
-                  <p className="text-sm text-fg-3">{meta(p)}</p>
-                  <h3 className="mb-6 mt-2 font-[family-name:var(--ff-display)] text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.05]">{p.name}</h3>
-                  <div className="mt-auto">
-                    <Cta />
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
+      <ul className="mt-10 grid gap-16 md:mt-16 lg:gap-8">
+        {projects.map((p, i) => (
+          <Scene key={p.slug} p={p} n={i} />
+        ))}
+      </ul>
     </section>
   );
 }

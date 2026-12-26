@@ -784,3 +784,95 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Home project scenes (SelectedWork.tsx) */
+.scene-link { display: grid; gap: 1.75rem; }
+.scene-stage { position: relative; padding: 2rem var(--gutter) 2.25rem; }
+.scene-block {
+  position: absolute;
+  inset: 0 0 0 calc(var(--gutter) * 2.5);
+  border-radius: 32px 0 0 32px;
+  background: color-mix(in oklab, var(--accent-p) 58%, #0a0a0a);
+}
+.scene-flip .scene-block { inset: 0 calc(var(--gutter) * 2.5) 0 0; border-radius: 0 32px 32px 0; }
+.scene-desk { position: relative; width: 90%; }
+.scene-flip .scene-desk { margin-left: 10%; }
+.scene-phone { position: absolute; bottom: 1rem; right: var(--gutter); width: 23%; }
+.scene-flip .scene-phone { right: auto; left: var(--gutter); }
+.scene-text { padding-inline: var(--gutter); }
+.scene-name {
+  margin-top: 0.6rem;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 4.9vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.scene-link:focus-visible { outline: none; }
+.scene-link:focus-visible .scene-name { outline: 2px solid var(--color-accent, #c8ff3d); outline-offset: 8px; }
+@media (min-width: 1024px) {
+  .scene-link { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); align-items: center; gap: 0; }
+  .scene-flip .scene-link { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); }
+  .scene-text { order: -1; padding-right: 2.5rem; }
+  .scene-flip .scene-text { order: 0; padding: 0 var(--gutter) 0 3.5rem; }
+  /* the block is only the outer part; the browser steps out of it towards the name */
+  .scene-stage { padding-block: 2.25rem; }
+  .scene-block { left: 22%; border-radius: 40px 0 0 40px; }
+  .scene-flip .scene-block { right: 22%; border-radius: 0 40px 40px 0; }
+  .scene-stage { padding-inline: 0 var(--gutter); }
+  .scene-flip .scene-stage { padding-inline: var(--gutter) 0; }
+  .scene-desk { width: 92%; }
+  .scene-flip .scene-desk { margin-left: 8%; }
+  .scene-phone { bottom: 1.25rem; width: 18%; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene { --from: 9vw; view-timeline: --scene block; }
+    .scene-flip { --from: -9vw; }
+    .scene-block { animation: scene-slide linear both; animation-timeline: --scene; animation-range: entry 0% cover 40%; }
+    .scene-desk { animation: scene-desk linear both; animation-timeline: --scene; animation-range: entry 0% cover 40%; }
+    .scene-phone { animation: scene-phone linear both; animation-timeline: --scene; animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes scene-slide { from { transform: translateX(calc(var(--from) * 2.4)); } }
+@keyframes scene-desk { from { transform: translateX(var(--from)); } }
+@keyframes scene-phone { from { transform: translateY(70px); } to { transform: translateY(-26px); } }
+
+/* Projects page tiles (WorkArchive.tsx) */
+.work-tile { display: block; }
+.work-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 7% 6%;
+  border-radius: 28px;
+  background: color-mix(in oklab, var(--accent-p) 52%, #0a0a0a);
+}
+.work-desk { width: 88%; }
+.work-phone { position: absolute; right: 5%; bottom: 7%; width: 22%; }
+.work-words {
+  padding: 1.5rem 0.5rem;
+  max-width: 24ch;
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.work-tile:focus-visible { outline: 2px solid #c8ff3d; outline-offset: 8px; border-radius: 28px; }
+@media (min-width: 1024px) {
+  .work-stage { height: clamp(400px, 34vw, 600px); padding: 0 4.5%; }
+  .work-stage[data-wide="false"] { justify-content: center; }
+  .work-stage[data-wide="false"] .work-desk { display: none; }
+  .work-stage[data-wide="false"] .work-phone { position: static; width: clamp(166px, 14.2vw, 250px); }
+  .work-stage[data-wide="true"] .work-desk { width: 86%; }
+  .work-stage[data-wide="true"] .work-phone { right: 4.5%; bottom: 7%; width: 21%; }
+  .lg\:col-span-12 > .work-tile .work-stage { justify-content: center; }
+  .lg\:col-span-12 > .work-tile .work-desk { width: clamp(560px, 46vw, 820px); }
+  .lg\:col-span-12 > .work-tile .work-phone { right: 16%; width: 13%; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-span-12 > .work-tile .work-stage:has(.work-words) { height: auto; justify-content: flex-start; padding-block: 2.5rem; }
+  .lg\:col-span-12 > .work-tile .work-words { max-width: 40ch; }
+}

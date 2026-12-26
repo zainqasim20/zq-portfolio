@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Projects shown differently from the disciplines, new order
+- Home projects are no longer boxed cards (they looked the same as "What I do"). Each project is an open scene: a brand-coloured block running off the page edge, live browser + live phone on it, big name beside it, sides alternating.
+- Projects page redesigned: large tiles in the brand colour with the live site playing by itself in full phone and browser mockups (the old phone was a cropped still picture). Filters wrap instead of being cut off.
+- Order set by Zain: The Florist, Safer Driver, GoZowo, Perfect Food (4th), Danyal Editx, Korric, Momentum, Taskerz, Safe Driver UAE, Hadir 247, Apex Skyline, SwiftMEP, then the rest. The home page shows the first four featured ones.
+- Blue and orange brands get a graphite block (`lib/stage-color.ts`).
+
 ## 2026-12-26 — Zain walks into the hero
 - On page load he walks in from the left, puts his hands in his pockets, turns to the "P" as it lands, follows the other letters across, then looks at the visitor. About 7 seconds, once per page load.
 - Two Google Flow clips (free daily credits, AI-made from `zain-v7.png`). Both end on the real photo, so the face stays anchored and the still photo takes over invisibly. `scripts/hero-video.py` removes the blue and joins them into `public/media/hero/zain-walk.mp4` (0.65 MB).

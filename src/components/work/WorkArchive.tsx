@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { BrandPlate } from "./Devices";
+import { stageColor } from "@/lib/stage-color";
+import { BrandPlate, BrowserFrame, PhoneFrame } from "./Devices";
 
 export type ArchiveItem = {
   slug: string;
@@ -15,9 +16,46 @@ export type ArchiveItem = {
   categories: string[];
   cover: string | null;
   mobile: string | null;
-  /** Screen recording of the live site, played on hover. */
+  url: string | null;
+  /** Screen recordings of the live site; both play by themselves while on screen. */
   live: string | null;
+  liveMobile: string | null;
 };
+
+/**
+ * One project: a stage in the project's own colour with the real site playing
+ * in real device mockups, name underneath. Rows alternate wide (browser +
+ * phone) and narrow (one big phone); on small screens all show both.
+ */
+function Tile({ p, wide, full }: { p: ArchiveItem; wide: boolean; full: boolean }) {
+  return (
+    <Link href={`/work/${p.slug}`} className="work-tile group" data-cursor="View">
+      <div className="work-stage" data-wide={wide || full} style={{ ["--accent-p" as string]: stageColor(p.accent) }}>
+        {p.cover ? (
+          <>
+            <div className="work-desk">
+              <BrowserFrame src={p.cover} video={p.live} alt={`${p.name} website`} url={p.url} sizes="(min-width:1024px) 45vw, 80vw" />
+            </div>
+            {p.mobile && (
+              <div className="work-phone">
+                <PhoneFrame src={p.mobile} video={p.liveMobile} alt={`${p.name} on mobile`} sizes="(min-width:1024px) 16vw, 24vw" />
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="work-words">{p.summary}</p>
+        )}
+      </div>
+      <div className="mt-5 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-[family-name:var(--ff-display)] text-[clamp(1.6rem,2.4vw,2.4rem)] font-semibold leading-none tracking-[-0.02em] transition-colors group-hover:text-lime">{p.name}</h2>
+          <p className="mt-2.5 text-fg-2">{[p.type, p.region].filter(Boolean).join(" · ")}</p>
+        </div>
+        <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-lg text-ink transition-transform duration-500 group-hover:-rotate-45">→</span>
+      </div>
+    </Link>
+  );
+}
 
 export default function WorkArchive({ items, categories }: { items: ArchiveItem[]; categories: readonly string[] }) {
   const [cat, setCat] = useState("All Work");
@@ -43,8 +81,8 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-line pb-6 lg:flex-row lg:items-center">
-        <div className="no-scrollbar -mx-[var(--gutter)] flex min-w-0 gap-2 overflow-x-auto px-[var(--gutter)] lg:order-2 lg:mx-0 lg:flex-1 lg:px-0" role="group" aria-label="Filter by category">
+      <div className="flex flex-col gap-4 border-b border-line pb-6">
+        <div className="no-scrollbar -mx-[var(--gutter)] flex min-w-0 gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label="Filter by category">
           {cats.map((c) => {
             const n = c === "All Work" ? items.length : items.filter((i) => i.categories.includes(c)).length;
             return (
@@ -62,7 +100,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
             );
           })}
         </div>
-        <div className="flex items-center gap-3 lg:order-1">
+        <div className="flex items-center gap-3">
           <label className="relative flex-1 lg:w-64 lg:flex-none">
             <span className="sr-only">Search projects</span>
             <input
@@ -96,60 +134,16 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
       {list.length === 0 && <p className="mt-16 text-fg-2">No projects match that search. Try another word or category.</p>}
 
       {view === "grid" ? (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {list.map((p, i) => (
-            <li key={p.slug} className="[animation:page-in_.6s_var(--ease-out)_both]" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
-              <Link
-                href={`/work/${p.slug}`}
-                onPointerEnter={(e) => {
-                  const v = e.currentTarget.querySelector("video");
-                  if (!v || e.pointerType !== "mouse") return;
-                  if (!v.src) v.src = v.dataset.src ?? "";
-                  v.play().catch(() => {});
-                }}
-                onPointerLeave={(e) => e.currentTarget.querySelector("video")?.pause()}
-                className="group block overflow-hidden rounded-[22px] border border-line bg-surface transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/40"
-                data-cursor="View"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: `radial-gradient(120% 90% at 80% 0%, ${p.accent}55, transparent 60%), var(--surface)` }}>
-                  {p.cover ? (
-                    <Image quality={90} src={p.cover} alt={`${p.name} website`} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
-                  ) : null}
-                  {p.cover && p.live ? (
-                    <video
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      aria-hidden
-                      data-src={p.live}
-                      className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    />
-                  ) : !p.cover ? (
-                    <div className="absolute inset-0 grid place-items-center p-6">
-                      <span className="t-h2 text-center">{p.name}</span>
-                    </div>
-                  ) : null}
-                  {p.mobile && (
-                    <div className="absolute bottom-[-18%] right-[5%] w-[24%] overflow-hidden rounded-[14px] border-[3px] border-[#2c2c2e] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[14%]">
-                      <div className="relative aspect-[390/844] bg-white">
-                        <Image quality={90} src={p.mobile} alt="" fill sizes="120px" className="object-cover object-top" />
-                      </div>
-                    </div>
-                  )}
-                  <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink">{p.categories[0]}</span>
-                  {p.region && <span className="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">{p.region}</span>}
-                </div>
-                <div className="flex items-start justify-between gap-4 p-5">
-                  <div className="min-w-0">
-                    <h2 className="font-[family-name:var(--ff-display)] text-2xl leading-none transition-colors group-hover:text-lime">{p.name}</h2>
-                    <p className="mt-2 truncate text-sm text-fg-2">{p.type}</p>
-                  </div>
-                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-accent group-hover:text-ink">→</span>
-                </div>
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-8 grid gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-y-16">
+          {list.map((p, i) => {
+            const wide = i % 4 === 0 || i % 4 === 3;
+            const full = i === list.length - 1 && i % 2 === 0;
+            return (
+              <li key={p.slug} className={`[animation:page-in_.6s_var(--ease-out)_both] ${full ? "lg:col-span-12" : wide ? "lg:col-span-7" : "lg:col-span-5"}`} style={{ animationDelay: `${Math.min(i, 6) * 50}ms` }}>
+                <Tile p={p} wide={wide} full={full} />
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <ul className="mt-8 border-t border-line" onPointerMove={movePreview} onPointerLeave={() => setHover(null)}>

@@ -91,6 +91,11 @@ reply in English, in simple words.**
    realistic with his face 100% the same; if a clip changes his face or
    expression, don't publish it. Clips are made in Google Flow (his Chrome,
    50 free credits a day), always starting AND ending on the approved photo.
+   Projects must never look like the disciplines bento: home projects are open
+   "scenes" (no boxes), disciplines stay boxed cards. Phones are always full
+   `PhoneFrame` mockups playing the live mobile recording, never cropped
+   stills. Zain chose the project order (`order` in content JSON): keep it,
+   add new projects after SwiftMEP unless he says otherwise.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

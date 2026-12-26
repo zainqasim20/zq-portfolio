@@ -69,6 +69,8 @@ true 390×844 phone screen at 3×.
   character, same framing, change ONLY the pose", flat magenta #FF00FF
   background), save to `assets/originals/mascot/<pose>.png`, run
   `node scripts/mascot-key.mjs`.
+- Update 2026-12-26: home projects = open alternating scenes (`.scene`),
+  Projects page = big brand-coloured tiles (`.work-tile`), both with live mockups.
 - Update 2026-12-26: hero opens with Zain walking in and watching the letters
   land (`HeroWalk.tsx`); the still photo is the end state and the fallback.
 - Update 2026-12-25: hero = real B&W cut-out lit from the right + vector
