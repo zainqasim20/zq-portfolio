@@ -101,7 +101,8 @@ reply in English, in simple words.**
    must follow the live sites by themselves (`embed: true` where the site allows
    framing, else the daily GitHub job re-records it). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
-   box, Download CV prominent; floating WhatsApp button stays.
+   box, Download CV prominent; floating WhatsApp button stays. Wherever his full
+   photo is shown, the tube light (`.hero-lamp`) hangs on the lit side.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

@@ -980,3 +980,6 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 @keyframes ts-cut-a { 0%, 20% { transform: none; } 80%, 100% { transform: translateX(-12px); } }
 @keyframes ts-cut-b { 0%, 20% { transform: none; } 80%, 100% { transform: translateX(12px); } }
 @media (prefers-reduced-motion: reduce) { .tab-panel, .ts *, .ts-morph { animation: none !important; } }
+
+/* Same lamp inside the About photo card */
+.hero-lamp.lamp-card { left: 89%; height: 74%; width: 9px; }
