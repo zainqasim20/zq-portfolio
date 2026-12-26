@@ -53,7 +53,7 @@ export default function LiveCursors() {
   }, []);
 
   return (
-    <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
+    <div ref={root} aria-hidden className="live-cursors pointer-events-none absolute inset-0 z-[3] overflow-hidden">
       {TAGS.map((t, i) => (
         <div key={t.name} data-cur className={`absolute left-0 top-0 will-change-transform ${i > 4 ? "max-md:hidden" : ""}`}>
           <svg width="16" height="18" viewBox="0 0 16 18" className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">

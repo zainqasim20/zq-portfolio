@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Zain walks into the hero
+- On page load he walks in from the left, puts his hands in his pockets, turns to the "P" as it lands, follows the other letters across, then looks at the visitor. About 7 seconds, once per page load.
+- Two Google Flow clips (free daily credits, AI-made from `zain-v7.png`). Both end on the real photo, so the face stays anchored and the still photo takes over invisibly. `scripts/hero-video.py` removes the blue and joins them into `public/media/hero/zain-walk.mp4` (0.65 MB).
+- `HeroWalk.tsx` plays it with transparency in every browser (WebGL). Reduced motion, data saver, slow network or no autoplay: the photo and letters show as before.
+
 ## 2026-12-25 — Hero photo fully made in ChatGPT
 - Zain: all image editing must be done in ChatGPT, never by Claude. New photo made there in one edit from his cardigan original, including the transparent background: full hair (it was sliced flat before) and clean edges. File used unchanged (`public/media/profile/zain-v7.png`); round photos are the same file zoomed with CSS (`components/Avatar.tsx`).
 - Removed `scripts/portrait-key.mjs` and `scripts/real-face.py`.

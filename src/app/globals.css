@@ -720,6 +720,29 @@ details[open]::details-content {
   mask-image: radial-gradient(70% 60% at 50% 55%, #000 30%, transparent 80%);
   opacity: 0.6;
 }
+/* Hero walk-in (HeroWalk.tsx). The canvas is the video's 16:9 frame placed so
+   its last frame sits exactly on the photo (photo = 1000px of a 1080px frame). */
+.hero-walk canvas {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -48.73% 0; /* "transform" is left free for the walk */
+  height: 108%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  visibility: hidden;
+  mask-image: linear-gradient(to top, transparent, #000 18.5%);
+}
+html.js .hero-still { animation: walk-fallback 0.6s 3.4s both; } /* safety net if the script never settles */
+html.js .hero-walk[data-walk="on"] .hero-still { animation: none; opacity: 0; }
+html.js .hero-walk[data-walk="on"] canvas { visibility: visible; }
+html.js .hero-walk[data-walk="skip"] .hero-still { animation: walk-fallback 0.7s both; }
+html.js .hero-walk[data-walk="end"] .hero-still { animation: none; }
+html.js .hero-walk[data-walk="end"] canvas { visibility: hidden; opacity: 0; transition: opacity 0.5s, visibility 0s 0.5s; }
+/* tool cursors pass behind him while he moves, so none crosses his face */
+.hero-load:has(.hero-walk[data-walk="on"]) .live-cursors { z-index: 1; }
+@keyframes walk-fallback { from { opacity: 0; } }
 .hero-word {
   display: inline-flex;
   user-select: none;

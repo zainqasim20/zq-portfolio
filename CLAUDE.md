@@ -87,6 +87,10 @@ reply in English, in simple words.**
    (never a green outline all round); no scroll takeover and nothing that
    needs hover in the Work section (sideways gallery rejected); big words
    must be sharp vectors and drop in randomly on load.
+   2026-12-26: hero has a walk-in video (`HeroWalk.tsx`). He wants it ultra
+   realistic with his face 100% the same; if a clip changes his face or
+   expression, don't publish it. Clips are made in Google Flow (his Chrome,
+   50 free credits a day), always starting AND ending on the approved photo.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from
@@ -103,6 +107,7 @@ node scripts/record-site.mjs <slug>           # screen-record the live site (des
 node scripts/mascot3d-mask.mjs                # 3D mascot: cut out assets/originals/mascot3d/apose.png
 blender -b -P scripts/blender/mascot3d_build.py -- assets/originals/mascot3d/apose-cut.png scripts/blender/mascot_landmarks.json public/media/mascot3d/zain.glb
 node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
+python scripts/hero-video.py w l j out         # hero walk-in video (steps are at the top of the file)
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
 node scripts/qa-screens.mjs http://localhost:3000 --pages /,/work --widths 390,1440 --full

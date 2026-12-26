@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { whenHeroStarts } from "@/lib/hero-intro";
 import { CAP, GLYPHS, UPM } from "./word-paths";
 
 /**
@@ -8,7 +9,8 @@ import { CAP, GLYPHS, UPM } from "./word-paths";
  * it stays sharp at every size. On every load the letters drop into place in a
  * random order: some fall from above, some shoot up from below, each with its
  * own spin and a small bounce. Hovering a letter makes it hop and light up in
- * its own colour. Styles: .hero-word in globals.css.
+ * its own colour. With `followHero` the drop waits for the hero walk-in: the
+ * first letter lands as Zain turns to it, the rest while he looks across. Styles: .hero-word in globals.css.
  */
 // hover colour per letter (no blue/orange, Zain's palette rule)
 const HUES = ["#c8ff3d", "#3ddc84", "#b69cff", "#ff7ab6", "#fde047", "#5eead4", "#f87171", "#e879f9", "#a3e635"];
@@ -22,7 +24,7 @@ const shuffle = <T,>(a: T[]) => {
   return a;
 };
 
-export default function OutlineWord({ word }: { word: string }) {
+export default function OutlineWord({ word, followHero = false }: { word: string; followHero?: boolean }) {
   const root = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
@@ -34,7 +36,17 @@ export default function OutlineWord({ word }: { word: string }) {
     // always a real mix: about half from above, half from below, shuffled
     const fromTop = shuffle(letters.map((_, i) => i < Math.ceil(n / 2)));
     const turn = shuffle(letters.map((_, i) => i));
-    const anims = letters.map((l, i) => {
+    let gone = false;
+    let anims: Animation[] = [];
+    const drop = (walking: boolean) => {
+      if (gone) return;
+      if (walking) {
+        // the letter he looks at first goes first
+        turn[turn.indexOf(0)] = turn[0];
+        turn[0] = 0;
+      }
+      const [base, gap] = walking ? [2100, 290] : [150, 95];
+      anims = letters.map((l, i) => {
       const r = l.getBoundingClientRect();
       const top = fromTop[i];
       const y = top ? -(r.bottom + rand(40, 260)) : innerHeight - r.top + rand(40, 260);
@@ -52,11 +64,17 @@ export default function OutlineWord({ word }: { word: string }) {
           { transform: "none" },
         ],
         // "backwards" only: once landed the letter is plain, un-layered and sharp
-        { duration: rand(950, 1350), delay: 150 + turn[i] * 95 + rand(0, 90), fill: "backwards" },
+        { duration: rand(950, 1350), delay: base + turn[i] * gap + rand(0, 90), fill: "backwards" },
       );
-    });
-    return () => anims.forEach((a) => a.cancel());
-  }, [word]);
+      });
+    };
+    if (followHero) whenHeroStarts().then(drop);
+    else drop(false);
+    return () => {
+      gone = true;
+      anims.forEach((a) => a.cancel());
+    };
+  }, [word, followHero]);
 
   return (
     <span ref={root} aria-hidden className="hero-word">

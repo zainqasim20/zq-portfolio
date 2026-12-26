@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
+import HeroWalk from "./HeroWalk";
 import LiveCursors from "./LiveCursors";
 import TypedIntro from "./TypedIntro";
 import OutlineWord from "@/components/motion/OutlineWord";
@@ -37,15 +38,17 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
 
         {/* the giant word */}
         <p className="relative z-[1] mt-4 text-center text-[15.6vw] leading-[0.8] tracking-[-0.045em] lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+1vh)] lg:mt-0 lg:text-[16vw]">
-          <OutlineWord word={WORD} />
+          <OutlineWord word={WORD} followHero />
         </p>
 
-        {/* Zain, real photo */}
-        <div className="pointer-events-none relative z-[2] mx-auto -mt-[12vw] h-[62svh] w-full max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82%] lg:max-w-none lg:-translate-x-1/2" data-reveal style={{ ["--d" as string]: 200 }}>
-{/* ChatGPT's file as it is; the box only shifts so his head sits on the page centre */}
-          <div className="relative mx-auto aspect-[2/3] h-full max-w-full translate-x-[3.7%] [mask-image:linear-gradient(to_top,transparent,#000_20%)]">
-            <Image src="/media/profile/zain-v7.png" alt="Zain Qasim" fill priority quality={90} sizes="(min-width:1024px) 45vw, 90vw" className="object-contain object-bottom" />
-          </div>
+        {/* Zain, real photo; HeroWalk plays his walk-in once, then hands over to it */}
+        <div className="pointer-events-none relative z-[2] mx-auto -mt-[12vw] h-[62svh] w-full max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82%] lg:max-w-none lg:-translate-x-1/2">
+          <HeroWalk>
+            {/* ChatGPT's file as it is; the box only shifts so his head sits on the page centre */}
+            <div className="relative mx-auto aspect-[2/3] h-full max-w-full translate-x-[3.7%] [mask-image:linear-gradient(to_top,transparent,#000_20%)]">
+              <Image src="/media/profile/zain-v7.png" alt="Zain Qasim" fill priority quality={90} sizes="(min-width:1024px) 45vw, 90vw" className="object-contain object-bottom" />
+            </div>
+          </HeroWalk>
         </div>
 
         <LiveCursors />
