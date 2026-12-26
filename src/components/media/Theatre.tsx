@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Video } from "@/lib/content";
 
 const fmt = (s: number) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
@@ -90,7 +91,8 @@ export default function Theatre({
   // Swipe
   const sx = useRef<number | null>(null);
 
-  return (
+  // Rendered on <body>: inside the page, the page-in animation's transform makes "fixed" follow the page, so the player opened off screen and under the header.
+  return createPortal(
     <div
       ref={box}
       role="dialog"
@@ -196,6 +198,7 @@ export default function Theatre({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
