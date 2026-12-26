@@ -102,7 +102,7 @@ if (args.includes("--reel") || args.includes("--ai")) {
 ▶ ${id}`);
       run(npx, ["remotion", "render", "src/index.ts", `AIWorkflow-${fmt}`, master, "--codec=h264", "--crf=17", "--audio-bitrate=192k", "--overwrite", "--concurrency=50%", "--log=error"]);
       const d = derivatives(master, "ai-workflow", id, fmt, 20);
-      writeVideo({ id, title: `How I work with AI agents${fmt === "9x16" ? " (vertical)" : ""}`, brand: "AI Lab", project: "ai-agents-automation", category: "AI workflow", tabs: ["motion-graphics", "explainers"], aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Illustrative animation of my AI-assisted workflow. Not a screen recording.", order: 5 });
+      writeVideo({ id, title: `How I work with AI agents${fmt === "9x16" ? " (vertical)" : ""}`, brand: "AI Lab", project: "ai-agents-automation", category: "AI workflow", tabs: ["motion-graphics", "ads-explainers"], aspect: ASPECT[fmt], ...d, kind: "portfolio-showcase", description: "Illustrative animation of my AI-assisted workflow. Not a screen recording.", order: 5 });
       console.log(`✓ ${id}`);
     }
   }

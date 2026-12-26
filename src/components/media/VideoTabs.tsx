@@ -9,18 +9,26 @@ import TabShape from "./TabShape";
 import type { MotionTab, Video } from "@/lib/content";
 
 /**
- * Motion page: one tab per kind of video (content/motion-tabs.json). A video
- * sits in every tab named in its `tabs`. The open tab and video are in the URL
- * (?tab=3d-animation&v=id), so each can be shared. A tab with no videos yet
- * says so instead of showing an empty grid.
+ * Motion page: one tab per kind of video (content/motion-tabs.json) and a
+ * separate size switch that works with every tab. A video sits in every tab
+ * named in its `tabs`; its size comes from `aspect`. Tab, size and open video
+ * are in the URL (?tab=3d-animation&size=vertical&v=id), so each can be shared.
+ * Nothing to show yet = it says so instead of showing an empty grid.
  */
+const SIZES: { id: string; label: string; ratio?: string; aspects?: Video["aspect"][]; box?: string }[] = [
+  { id: "all", label: "All sizes" },
+  { id: "vertical", label: "Vertical", ratio: "9:16", aspects: ["9:16", "4:5"], box: "h-4 w-[9px]" },
+  { id: "wide", label: "Wide", ratio: "16:9", aspects: ["16:9"], box: "h-[9px] w-4" },
+];
+
 export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos: Video[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const bar = useRef<HTMLDivElement>(null);
   const all: MotionTab = { id: "all", label: "All videos", shape: "play", text: "Everything in one place. Pick a tab to see one kind of video." };
   const list = [all, ...tabs];
-  const inTab = (id: string) => (id === "all" ? videos : videos.filter((v) => v.tabs.includes(id)));
+  const size = SIZES.find((s) => s.id === params.get("size")) ?? SIZES[0];
+  const inTab = (id: string) => videos.filter((v) => (id === "all" || v.tabs.includes(id)) && (!size.aspects || size.aspects.includes(v.aspect)));
   const tab = list.find((t) => t.id === params.get("tab")) ?? all;
   const shown = inTab(tab.id);
 
@@ -28,7 +36,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
   const theatre = shown.some((v) => v.id === open) ? shown : videos;
   const idx = open ? theatre.findIndex((v) => v.id === open) : -1;
 
-  const set = (key: "tab" | "v", value: string | null) => {
+  const set = (key: "tab" | "size" | "v", value: string | null) => {
     const u = new URL(window.location.href);
     if (value) u.searchParams.set(key, value);
     else u.searchParams.delete(key);
@@ -48,6 +56,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
 
   return (
     <>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div ref={bar} role="tablist" aria-label="Kinds of video" className="flex flex-wrap gap-2">
         {list.map((t, i) => {
           const on = t.id === tab.id, n = inTab(t.id).length;
@@ -71,7 +80,27 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
         })}
       </div>
 
-      <div key={tab.id} id="video-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="tab-panel grid-12 mt-8 gap-y-8 md:mt-12">
+        <div role="group" aria-label="Video size" className="flex w-full rounded-full border border-line p-1 sm:w-fit">
+          {SIZES.map((s) => {
+            const on = s.id === size.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => set("size", s.id === "all" ? null : s.id)}
+                className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors duration-300 sm:flex-none sm:px-4 ${on ? "bg-fg text-bg" : "text-fg-2 hover:text-fg"}`}
+              >
+                {s.box && <span aria-hidden className={`rounded-[2px] border-2 border-current ${s.box}`} />}
+                {s.label}
+                {s.ratio && <span className="hidden text-xs opacity-60 sm:inline">{s.ratio}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div key={tab.id + size.id} id="video-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="tab-panel grid-12 mt-8 gap-y-8 md:mt-12">
         <div className="col-span-12 lg:col-span-4">
           <h3 className="t-h2">{tab.label}</h3>
           <p className="mt-3 max-w-[38ch] text-fg-2">{tab.text}</p>
@@ -90,7 +119,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
             <div className="flex min-h-[320px] flex-col justify-between gap-10 rounded-[24px] border border-line bg-bg-2 p-6 md:min-h-[400px] md:p-10">
               <TabShape kind={tab.shape} />
               <div className="flex flex-wrap items-end justify-between gap-5">
-                <p className="max-w-[24ch] font-[family-name:var(--ff-display)] text-xl font-semibold leading-tight md:text-2xl">New videos are coming here soon.</p>
+                <p className="max-w-[24ch] font-[family-name:var(--ff-display)] text-xl font-semibold leading-tight md:text-2xl">{size.aspects ? `${size.label} videos are coming here soon.` : "New videos are coming here soon."}</p>
                 <Link href="/contact" className="btn btn-primary">
                   Ask for one <span aria-hidden>→</span>
                 </Link>

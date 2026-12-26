@@ -32,7 +32,7 @@ export default function MotionPage() {
         </div>
       </section>
 
-      <Marquees a={tabs.slice(0, 5).map((t) => t.label)} b={tabs.slice(5).map((t) => t.label)} />
+      <Marquees a={tabs.map((t) => t.label)} b={["Kinetic Typography", "Logo Animation", "Product Videos", "Reels & Shorts"]} />
 
       <section className="border-y border-line bg-bg-2 py-8" aria-label="Tools I animate with">
         <div className="flex overflow-hidden whitespace-nowrap" aria-hidden style={{ ["--marquee-speed" as string]: "50s" }}>

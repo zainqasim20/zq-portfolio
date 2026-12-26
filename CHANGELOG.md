@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — Motion page: fewer tabs, size switch
+- Zain: too many tabs. Now All, Motion Graphics, 3D Animation, Ads & Explainers, Video Editing.
+- New size switch beside them: All sizes, Vertical 9:16, Wide 16:9. It works together with the open tab.
+
 ## 2026-12-26 — Motion page: tabs by kind of video
 - Tabs: All, Motion Graphics, 3D, 2D, Kinetic Typography, Logo Animation, Explainers, Ads & Promos, Reels & Shorts, Product & App, Video Editing (`content/motion-tabs.json`). A video can be in several; each tab has its own link. Empty tabs say new videos are coming, with a small drawing.
 - Website walkthroughs taken off Motion (Zain: videos and motion graphics only). They now play on their project page, where their links did not open before. The AI workflow animation is off too: it was never uploaded and showed the old logo.

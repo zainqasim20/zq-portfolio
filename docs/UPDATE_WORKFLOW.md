@@ -43,7 +43,9 @@ Motion shows videos and motion graphics only, never website walkthroughs (those
 play on their project page). Tabs live in `content/motion-tabs.json`; each video
 lists its tabs in `"tabs": ["3d-animation", ...]` and can be in several. A tab
 with no videos says "New videos are coming here soon". Link to one tab with
-`/motion?tab=3d-animation`.
+`/motion?tab=3d-animation`. The size switch (All / Vertical 9:16 / Wide 16:9) is
+separate and reads `aspect`, so size is never a tab. Keep tabs few: Zain cut 10
+to 4 (2026-12-26). Add one only when he asks.
 
 ## "Create a cinematic video / 3D phone presentation / 30-second reel for X"
 

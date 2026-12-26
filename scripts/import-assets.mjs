@@ -43,7 +43,7 @@ function guessCategory(rel) {
   if (/reel|tiktok|short/.test(n)) return "Short-form";
   return "Motion Graphics";
 }
-const guessTab = (rel) => ({ "3D Animation": "3d-animation", Explainers: "explainers", "Website walkthroughs": "product-app", Advertisements: "ads-promos", "Short-form": "reels-shorts" })[guessCategory(rel)] ?? "motion-graphics"; // a tab on the Motion page
+const guessTab = (rel) => ({ "3D Animation": "3d-animation", Explainers: "ads-explainers", Advertisements: "ads-explainers", "Website walkthroughs": "ads-explainers", "Short-form": "video-editing" })[guessCategory(rel)] ?? "motion-graphics"; // a tab on the Motion page
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.startsWith(".") ? [] : [path.join(d, e.name)]));
 
 const VIDEO = /\.(mp4|mov|m4v|webm|mkv)$/i, IMAGE = /\.(jpe?g|png|webp|avif|gif)$/i;
