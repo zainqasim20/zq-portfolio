@@ -8,6 +8,8 @@
   "order": 7,
   "featured": true,
   "accent": "#3DDC97",
+  "stage": "#12A67C",
+  "embed": true,
   "categories": [
     "Websites",
     "Development",

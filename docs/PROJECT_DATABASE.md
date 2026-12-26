@@ -11,6 +11,8 @@ these at build time.
 | `name`, `url` | Display name, live site (or `null`) |
 | `industry`, `region`, `type` | Short descriptors. `region` is `null` when the CV doesn't say |
 | `order`, `featured` | Sort order; `featured: true` shows it on the homepage (exactly 4, chosen by Zain) |
+| `stage` | Colour behind the mockups; bright, never grey, blue or orange |
+| `embed` | `true` if the site allows framing: mockups then load it live. Check `X-Frame-Options` / `frame-ancestors` first |
 | `accent` | Brand colour for this project's visuals |
 | `categories` | Any of: Product Design, UI/UX Design, Websites, Development, Mobile Applications, E-Commerce, AI Automation, Motion Graphics, 3D Animation, Video Editing |
 | `role`, `services`, `summary`, `contribution[]` | What Zain did, from the CV. Never pad this |

@@ -8,6 +8,8 @@
   "order": 15,
   "featured": false,
   "accent": "#A46BFF",
+  "stage": "#8A4DFF",
+  "embed": true,
   "categories": [
     "Websites",
     "Development",
@@ -18,14 +20,14 @@
   "role": "Designer, developer & director of the AI agents that built it",
   "services": [
     "Brand identity (ZQ mark)",
-    "Real-time 3D (three.js)",
+    "Motion design",
     "Next.js development",
     "Video studio (Remotion)",
     "AI-agent workflow"
   ],
-  "summary": "This website: a 3D, fully animated portfolio with its own ZQ identity and a built-in video studio that turns live websites into showcase videos. Designed and built AI-first, directed by voice.",
+  "summary": "This website: an animated portfolio with its own ZQ identity, project screens that stay linked to the live sites, and a built-in video studio. Designed and built AI-first, directed by voice.",
   "contribution": [
-    "Created the ZQ identity and a real-time 3D version of it that changes as you scroll.",
+    "Created the ZQ identity and the look of the site: type, colour, motion and the walk-in hero.",
     "Built the site in Next.js with a content system so new projects are added without touching code.",
     "Built a Remotion video studio that renders website showcase videos, reels and a showreel from screenshots.",
     "Directed Claude Code agents through the whole build: design, code, screenshots, video and QA."
@@ -48,10 +50,5 @@
   },
   "videos": [],
   "outcomes": [],
-  "status": "draft-needs-review",
-  "live": {
-    "desktop": "/media/projects/zq-portfolio/live-desktop.mp4",
-    "mobile": "/media/projects/zq-portfolio/live-mobile.mp4",
-    "recordedAt": "2026-12-22"
-  }
+  "status": "draft-needs-review"
 }

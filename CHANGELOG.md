@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26 — Live-linked projects, navbar, WhatsApp, About and AI Lab fixes
+- Project screens are linked to the live sites. Sites that allow it (`embed: true`: ZQ Portfolio, Momentum, Danyal Editx) load for real inside the mockups; the others forbid framing, so `.github/workflows/refresh-live.yml` checks them daily and re-records any that changed (`scripts/refresh-live.mjs`).
+- Projects page: bright colour per project (`stage` in JSON, no grey), browser and phone on every website project.
+- Navbar never hides: logo left, links in one frosted-glass box in the middle, lime Download CV right. Local time moved to the footer.
+- Floating WhatsApp button (white icon on green) on every page.
+- About: tool logos all lime on dark tiles; the experience line fills with a lime gradient on scroll and empties on the way up.
+- AI Lab diagram: no more jerky scrolling, jumping card or disappearing lines on hover.
+- Footer name fills with lime. Hero: a hanging tube light shows where the green light on Zain comes from.
+
 ## 2026-12-26 — New ZQ logo, Videos folder linked
 - Zain's chosen logo (Z linked through a lime Q ring) in the header instead of the "Zain Qasim." text, on About, the 404 page, the share image and the browser and phone icons. Old logo files and scripts removed.
 - Videos approved in `Downloads/Videos` now go live on Motion by themselves. First one: the ZQ Assists Reel.

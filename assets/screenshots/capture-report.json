@@ -1,14 +1,12 @@
 [
   {
-    "slug": "zq-portfolio",
+    "slug": "momentum-logistics",
     "ok": true,
-    "seconds": 57,
-    "colors": [
-      "#c8ff3d"
-    ],
+    "seconds": 96,
+    "colors": [],
     "fonts": [
-      "sans",
-      "display"
+      "Inter",
+      "Sora"
     ]
   }
 ]

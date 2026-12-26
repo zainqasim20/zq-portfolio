@@ -4,8 +4,8 @@
 //   node scripts/record-site.mjs                 # every project with a url
 //   node scripts/record-site.mjs the-florist     # one or more slugs
 //
-// Note: Remotion's bundled ffmpeg splits arguments on commas, so no
-// comma-joined filters (use -vf scale=... -r 30 separately).
+// Needs ffmpeg on the PATH. Projects with "embed": true show the live site
+// itself and are skipped unless named.
 // Output: public/media/projects/<slug>/live-desktop.mp4 and live-mobile.mp4
 // (H.264, muted, ~12 s, small). Read-only: it scrolls, never clicks or submits.
 import fs from "node:fs";
@@ -22,10 +22,10 @@ const projects = fs
   .readdirSync(dir)
   .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
   .filter((p) => p.url && /^https?:/.test(p.url) && !/tiktok\.com|instagram\.com/.test(p.url))
-  .filter((p) => !wanted.length || wanted.includes(p.slug));
+  .filter((p) => (wanted.length ? wanted.includes(p.slug) : !p.embed));
 
 fs.mkdirSync(TMP, { recursive: true });
-const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] });
+const browser = await chromium.launch(process.platform === "win32" ? { args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] } : {});
 
 /** Ease the page down like a person reading: smooth scroll over `ms`, with pauses. */
 async function tour(page, ms) {
@@ -96,12 +96,12 @@ async function record(p, kind) {
   await ctx.close();
   const raw = await video.path();
   const w = kind === "desktop" ? 1280 : 390;
-  // Run the bundled ffmpeg from video-studio/ with RELATIVE paths (Windows .cmd shims break on spaces).
-  const vs = path.join(ROOT, "video-studio");
-  const rel = (x) => path.relative(vs, x).split(path.sep).join("/");
-  const args = ["ffmpeg", "-y", "-loglevel", "error", "-ss", lead.toFixed(2), "-i", rel(raw), "-t", "12.5", "-vf", `scale=${w}:-2`, "-r", "30", "-an", "-c:v", "libx264", "-crf", kind === "desktop" ? "29" : "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", rel(out)];
-  // Call the Remotion CLI through node directly: no shell, so arguments arrive intact.
-  execFileSync(process.execPath, [path.join(vs, "node_modules/@remotion/cli/remotion-cli.js"), ...args], { stdio: "inherit", cwd: vs });
+  const tmp = `${raw}.mp4`;
+  execFileSync("ffmpeg", ["-nostdin", "-y", "-loglevel", "error", "-ss", lead.toFixed(2), "-i", raw, "-t", "12.5", "-vf", `scale=${w}:-2`, "-r", "30", "-an", "-c:v", "libx264", "-crf", kind === "desktop" ? "29" : "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp], { stdio: "inherit" });
+  // Only replace the published recording once the new one is complete.
+  if (fs.statSync(tmp).size < 60_000) throw new Error(`${kind} recording looks empty, kept the old one`);
+  fs.copyFileSync(tmp, out);
+  fs.rmSync(tmp, { force: true });
   fs.rmSync(raw, { force: true });
   return `/media/projects/${p.slug}/live-${kind}.mp4`;
 }

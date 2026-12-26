@@ -5,26 +5,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import Monogram from "@/components/brand/Monogram";
-import LocalTime from "./LocalTime";
 
 export default function Header({ cv }: { cv: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
-  // Hide on scroll down, reveal on scroll up. Never hides near the top.
+  // Always visible; a soft shade sits behind it once the page has scrolled.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 240);
-        last = y;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,48 +43,34 @@ export default function Header({ cv }: { cv: string }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          hidden && !open ? "-translate-y-full" : ""
-        } ${scrolled && !open ? "border-b border-line/70 bg-bg/75 backdrop-blur-md" : "border-b border-transparent"}`}
+        className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled && !open ? "is-scrolled" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
             <Monogram size={34} title="" className="text-fg" />
           </Link>
 
-          <nav aria-label="Main" className="hidden h-full items-stretch gap-1 md:flex">
+          <nav aria-label="Main" className="glass hidden items-center gap-1 rounded-[16px] p-1.5 md:flex">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
-                className={`group/n relative flex items-center px-4 text-[0.95rem] font-semibold transition-colors duration-300 ${
-                  isActive(n.href) ? "text-fg" : "text-fg-2 hover:text-fg"
-                }`}
+                className="glass-btn px-3 py-2.5 text-[0.92rem] font-semibold leading-none lg:px-4"
               >
                 {n.label}
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-4 bottom-0 h-[3px] origin-left rounded-t-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    isActive(n.href) ? "scale-x-100" : "scale-x-0 group-hover/n:scale-x-50"
-                  }`}
-                />
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <span className="t-label hidden items-center gap-2 text-fg-3 lg:flex" title="Zain's local time">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
-              Lahore <LocalTime />
-            </span>
-            <a href={cv} download className="btn btn-ghost hidden !min-h-[40px] !px-4 text-[0.85rem] sm:inline-flex">
-              Download CV
+          <div className="flex items-center gap-2 md:justify-self-end">
+            <a href={cv} download className="btn btn-primary !min-h-[44px] !rounded-[14px] !px-4 text-[0.9rem] !font-bold lg:!px-5">
+              Download CV <span aria-hidden>↓</span>
             </a>
             <button
               ref={menuBtn}
               type="button"
-              className="relative grid h-11 w-11 place-items-center rounded-full border border-line-strong md:hidden"
+              className="glass relative grid h-11 w-11 place-items-center rounded-[14px] md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

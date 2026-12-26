@@ -33,8 +33,8 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
       <div className="relative flex min-h-[100svh] flex-col pt-[var(--header-h)] lg:block lg:h-[100svh] lg:min-h-[680px]">
         {/* grid + glow */}
         <span aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
-        {/* the lime light: one source, behind him on the right (matches the light on the photo) */}
-        <span aria-hidden className="pointer-events-none absolute left-[56%] top-[22%] h-[62%] w-[38%] rounded-full bg-[var(--glow)] blur-[110px]" />
+        {/* where the lime light on him comes from: a studio tube light hanging on his left (our right) */}
+        <span aria-hidden className="hero-lamp" />
 
         {/* the giant word */}
         <p className="relative z-[1] mt-4 text-center text-[15.6vw] leading-[0.8] tracking-[-0.045em] lg:absolute lg:inset-x-0 lg:top-[calc(var(--header-h)+1vh)] lg:mt-0 lg:text-[16vw]">

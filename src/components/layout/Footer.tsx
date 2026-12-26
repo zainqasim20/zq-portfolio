@@ -3,6 +3,7 @@ import Avatar from "@/components/Avatar";
 import CopyEmail from "@/components/contact/CopyEmail";
 import BackToTop from "@/components/layout/BackToTop";
 import FootName from "@/components/layout/FootName";
+import LocalTime from "@/components/layout/LocalTime";
 import { getExperience, getProfile } from "@/lib/content";
 import { NAV } from "@/lib/site";
 
@@ -98,6 +99,9 @@ export default function Footer() {
               <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
               Open to freelance work
             </p>
+            <p className="mt-2 text-sm text-fg-3">
+              Lahore, <LocalTime /> my time
+            </p>
           </div>
         </div>
       </div>
@@ -107,7 +111,7 @@ export default function Footer() {
         <FootName />
       </div>
 
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-sm text-fg-3">
+      <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 !pr-24 text-sm text-fg-3">
         <span>© {year} Zain Qasim. Designed and built by Zain, with AI.</span>
         <BackToTop />
       </div>

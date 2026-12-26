@@ -95,7 +95,8 @@ async function brandInfo(page) {
   });
 }
 
-const browser = await chromium.launch();
+// Windows: real GPU, or 3D sites crash the page.
+const browser = await chromium.launch(process.platform === "win32" ? { args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] } : {});
 const report = [];
 
 for (const t of targets) {

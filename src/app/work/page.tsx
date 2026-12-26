@@ -17,6 +17,8 @@ export default function WorkPage() {
     region: p.region,
     summary: p.summary,
     accent: p.accent,
+    stage: p.stage,
+    embed: p.embed ?? false,
     categories: p.categories,
     cover: p.cover,
     mobile: p.screenshots.mobile[0] ?? null,

@@ -1,0 +1,44 @@
+# Every day: look at the projects' live websites and, if one changed, make its
+# screenshots and recordings again and publish. Free on a public repository.
+name: Refresh live sites
+on:
+  schedule:
+    - cron: "30 1 * * *" # 06:30 in Lahore
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: "Refresh these now (slugs, space separated). Empty = check all."
+        default: ""
+  push:
+    branches: [main]
+    paths: [".github/workflows/refresh-live.yml", "scripts/refresh-live.mjs"]
+permissions:
+  contents: write
+concurrency: refresh-live
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: node scripts/refresh-live.mjs $PROJECTS
+        env:
+          PROJECTS: ${{ inputs.projects }}
+      - run: node scripts/validate-content.mjs
+      - name: Publish what changed
+        run: |
+          git add public/media/projects content/projects assets/screenshots
+          git diff --cached --quiet && exit 0
+          # Same author as the owner's commits, so Vercel deploys it.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Live sites changed: new screenshots and recordings"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
-import { stageColor } from "@/lib/stage-color";
 import type { Project } from "@/lib/content";
 
 /**
@@ -18,16 +17,16 @@ function Scene({ p, n }: { p: Project; n: number }) {
   const desk = p.screenshots.desktop[0];
   const mob = p.screenshots.mobile[0];
   return (
-    <li className={`scene ${flip ? "scene-flip" : ""}`} style={{ ["--accent-p" as string]: stageColor(p.accent) }}>
+    <li className={`scene ${flip ? "scene-flip" : ""}`} style={{ ["--accent-p" as string]: p.stage }}>
       <Link href={`/work/${p.slug}`} className="scene-link group">
         <div aria-hidden className="scene-stage">
           <span className="scene-block" />
           <div className="scene-desk">
-            {desk ? <BrowserFrame src={desk} video={p.live?.desktop} alt="" url={p.url} sizes="(min-width:1024px) 55vw, 90vw" /> : <BrandPlate name={p.name} accent={p.accent} />}
+            {desk ? <BrowserFrame src={desk} video={p.live?.desktop} embed={p.embed ? p.url : null} alt="" url={p.url} sizes="(min-width:1024px) 55vw, 90vw" /> : <BrandPlate name={p.name} accent={p.accent} />}
           </div>
           {mob && (
             <div className="scene-phone">
-              <PhoneFrame src={mob} video={p.live?.mobile} alt="" sizes="(min-width:1024px) 12vw, 22vw" />
+              <PhoneFrame src={mob} video={p.live?.mobile} embed={p.embed ? p.url : null} alt="" sizes="(min-width:1024px) 12vw, 22vw" />
             </div>
           )}
         </div>

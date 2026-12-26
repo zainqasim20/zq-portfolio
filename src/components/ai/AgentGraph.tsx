@@ -28,19 +28,20 @@ const COLOR: Record<Node["kind"], string> = { io: "#edede8", core: "#c8ff3d", ag
 
 export default function AgentGraph() {
   const [active, setActive] = useState("main");
-  const node = NODES.find((n) => n.id === active)!;
   const by = Object.fromEntries(NODES.map((n) => [n.id, n]));
   const lit = new Set(EDGES.filter(([a, b]) => a === active || b === active).flat());
 
   return (
     <div className="grid-12 gap-y-10">
       <div className="col-span-12 lg:col-span-8">
-        <div className="relative overflow-x-auto rounded-[14px] border border-line bg-bg-2" data-lenis-prevent>
+        {/* no data-lenis-prevent here: it made page scrolling jerky over the diagram */}
+        <div className="relative overflow-x-auto rounded-[14px] border border-line bg-bg-2 lg:overflow-hidden">
           <svg viewBox="0 0 1210 520" className="block min-w-[760px]" role="img" aria-label="Diagram of the AI workflow, from voice input through agents, checks and human review to delivery">
             <defs>
-              <linearGradient id="edge" x1="0" x2="1">
-                <stop offset="0" stopColor="#c8ff3d" stopOpacity=".15" />
-                <stop offset="1" stopColor="#c8ff3d" stopOpacity=".8" />
+              {/* userSpaceOnUse: a box-relative gradient does not paint on perfectly straight lines */}
+              <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1210" y2="0">
+                <stop offset="0" stopColor="#c8ff3d" stopOpacity=".55" />
+                <stop offset="1" stopColor="#c8ff3d" stopOpacity=".95" />
               </linearGradient>
             </defs>
             {EDGES.map(([a, b]) => {
@@ -73,12 +74,16 @@ export default function AgentGraph() {
                   onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setActive(n.id))}
                   onPointerEnter={(e) => e.pointerType === "mouse" && setActive(n.id)}
                 >
+                  {/* fixed hover area; nothing that grows or pulses may catch the pointer */}
+                  <circle r="40" fill="transparent" />
+                  <g className="pointer-events-none">
                   <circle r={on ? 30 : 24} fill="#0f0f0f" stroke={COLOR[n.kind]} strokeOpacity={on || near ? 1 : 0.35} strokeWidth={on ? 2 : 1.2} className="transition-all duration-300" />
-                  {on && <circle r="40" fill="none" stroke={COLOR[n.kind]} strokeOpacity=".25"><animate attributeName="r" values="32;46;32" dur="2.4s" repeatCount="indefinite" /></circle>}
+                  {on && <circle r="40" fill="none" stroke={COLOR[n.kind]} strokeOpacity=".25"><animate attributeName="r" values="34;42;34" dur="2.4s" repeatCount="indefinite" /></circle>}
                   <circle r="5" fill={COLOR[n.kind]} />
                   <text y={n.y > 400 ? 52 : n.y < 100 ? -40 : 52} textAnchor="middle" fill={on ? "#f4f1ea" : "#aeacb6"} fontSize="15" fontFamily="var(--ff-body)" fontWeight={on ? 600 : 400}>
                     {n.label}
                   </text>
+                  </g>
                 </g>
               );
             })}
@@ -89,18 +94,25 @@ export default function AgentGraph() {
 
       <div className="col-span-12 lg:col-span-4" aria-live="polite">
         <div className="sticky top-[calc(var(--header-h)+24px)] rounded-[14px] border border-line p-7">
-          <p className="t-label" style={{ color: COLOR[node.kind] }}>
-            {node.kind === "human" ? "You are here: the human" : node.kind === "agent" ? "Sub-agent" : node.kind === "core" ? "Orchestrator" : node.kind === "check" ? "Automated check" : "Input / output"}
-          </p>
-          <h3 className="t-h2 mt-3">{node.label}</h3>
-          <p className="mt-4 text-fg-2">{node.text}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {node.tools.map((t) => (
-              <li key={t} className="rounded-full bg-surface px-3 py-1.5 text-sm text-fg-2">
-                {t}
-              </li>
+          {/* All texts share one grid cell, so the card is always as tall as the longest and never jumps. */}
+          <div className="grid">
+            {NODES.map((n) => (
+              <div key={n.id} className={`col-start-1 row-start-1 transition-opacity duration-300 ${n.id === active ? "" : "invisible opacity-0"}`}>
+                <p className="t-label" style={{ color: COLOR[n.kind] }}>
+                  {n.kind === "human" ? "You are here: the human" : n.kind === "agent" ? "Sub-agent" : n.kind === "core" ? "Orchestrator" : n.kind === "check" ? "Automated check" : "Input / output"}
+                </p>
+                <h3 className="t-h2 mt-3">{n.label}</h3>
+                <p className="mt-4 text-fg-2">{n.text}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {n.tools.map((t) => (
+                    <li key={t} className="rounded-full bg-surface px-3 py-1.5 text-sm text-fg-2">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Steps">
             {NODES.map((n) => (
               <button

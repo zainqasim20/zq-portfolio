@@ -115,15 +115,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {desk[0] ? (
               <div className="flex items-end gap-[3.5%]">
                 <div className="min-w-0 flex-1">
-                  <BrowserFrame src={desk[0]} video={p.live?.desktop} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="72vw" />
+                  <BrowserFrame src={desk[0]} video={p.live?.desktop} embed={p.embed ? p.url : null} alt={`${p.name} homepage on desktop`} url={p.url} priority sizes="72vw" />
                 </div>
-                {mob[0] && <PhoneFrame src={mob[0]} video={p.live?.mobile} alt={`${p.name} homepage on mobile`} className="w-[22%] shrink-0" sizes="22vw" />}
+                {mob[0] && <PhoneFrame src={mob[0]} video={p.live?.mobile} embed={p.embed ? p.url : null} alt={`${p.name} homepage on mobile`} className="w-[22%] shrink-0" sizes="22vw" />}
               </div>
             ) : (
               <BrandPlate name={p.name} accent={p.accent} label={p.type} />
             )}
           </div>
-          {p.live && <p className="t-label mt-3 text-fg-3">Screen recording of the live site, recorded {p.live.recordedAt}.</p>}
+          {p.embed ? (
+            <p className="t-label mt-3 text-fg-3">This is the live website itself, always the current version.</p>
+          ) : (
+            p.live && <p className="t-label mt-3 text-fg-3">Recorded from the live site on {p.live.recordedAt}. Updated automatically when the site changes.</p>
+          )}
         </div>
       </header>
 
@@ -177,7 +181,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         {mob.length > 0 && (
           <Row label="Mobile experience">
             <div className="grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:gap-10">
-              {p.live?.mobile && <PhoneFrame src={mob[0]} video={p.live.mobile} alt={`${p.name} live on a phone`} className="sm:w-[240px]" sizes="240px" />}
+              {(p.embed || p.live?.mobile) && <PhoneFrame src={mob[0]} video={p.live?.mobile} embed={p.embed ? p.url : null} alt={`${p.name} live on a phone`} className="sm:w-[240px]" sizes="240px" />}
               {mob.map((s) => (
                 <PhoneFrame key={s} src={s} alt={`${p.name} on a phone`} className="sm:w-[240px]" sizes="240px" />
               ))}

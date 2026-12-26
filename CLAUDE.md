@@ -97,6 +97,11 @@ reply in English, in simple words.**
    stills. Zain chose the project order (`order` in content JSON): keep it,
    add new projects after SwiftMEP unless he says otherwise. Home shows only
    The Florist, Perfect Food, Momentum, Taskerz (the only `featured: true`).
+   Projects page: never grey blocks, always browser AND phone. Project screens
+   must follow the live sites by themselves (`embed: true` where the site allows
+   framing, else the daily GitHub job re-records it). The job commits to `main`,
+   so run `git pull --rebase` before pushing. Navbar always visible, links in one
+   box, Download CV prominent; floating WhatsApp button stays.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from
@@ -117,6 +122,7 @@ node scripts/mascot3d-mask.mjs                # 3D mascot: cut out assets/origin
 blender -b -P scripts/blender/mascot3d_build.py -- assets/originals/mascot3d/apose-cut.png scripts/blender/mascot_landmarks.json public/media/mascot3d/zain.glb
 node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
 python scripts/hero-video.py w l j out         # hero walk-in video (steps are at the top of the file)
+node scripts/refresh-live.mjs [slug]          # check live sites, re-record changed ones (runs daily on GitHub)
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
 node scripts/qa-screens.mjs http://localhost:3000 --pages /,/work --widths 390,1440 --full

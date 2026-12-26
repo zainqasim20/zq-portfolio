@@ -1,10 +1,12 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import AutoVideo from "@/components/media/AutoVideo";
+import LiveSite from "./LiveSite";
 
 /*
  * Realistic device mockups. Pass `video` (a screen recording of the live site)
- * and the frame plays the real website with all its animations; otherwise it
+ * and the frame plays the real website with all its animations, or `embed` (a
+ * url) to load the real website itself, always up to date; otherwise it
  * shows the screenshot. Sizes use container units (cqw) so the chrome scales.
  */
 
@@ -12,6 +14,7 @@ import AutoVideo from "@/components/media/AutoVideo";
 export function BrowserFrame({
   src,
   video,
+  embed,
   alt,
   url,
   priority = false,
@@ -22,6 +25,8 @@ export function BrowserFrame({
   src: string;
   /** Screen recording of the live site (plays muted, loops while visible). */
   video?: string | null;
+  /** Load this address live in the screen (site must allow framing). */
+  embed?: string | null;
   alt: string;
   url?: string | null;
   priority?: boolean;
@@ -53,7 +58,9 @@ export function BrowserFrame({
         <span className="w-[4cqw]" />
       </div>
       <div className="relative aspect-[16/10] bg-white">
-        {video ? (
+        {embed ? (
+          <LiveSite url={embed} width={1440} poster={src} alt={alt} sizes={sizes} />
+        ) : video ? (
           <AutoVideo src={video} poster={src} label={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
         ) : (
           <Image quality={90} src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
@@ -67,6 +74,7 @@ export function BrowserFrame({
 export function PhoneFrame({
   src,
   video,
+  embed,
   alt,
   className = "",
   sizes = "(min-width: 1024px) 18vw, 40vw",
@@ -74,6 +82,8 @@ export function PhoneFrame({
 }: {
   src: string;
   video?: string | null;
+  /** Load this address live in the screen (site must allow framing). */
+  embed?: string | null;
   alt: string;
   className?: string;
   sizes?: string;
@@ -100,7 +110,9 @@ export function PhoneFrame({
             </span>
           </div>
           <div className="relative min-h-0 flex-1">
-            {video ? (
+            {embed ? (
+              <LiveSite url={embed} width={390} poster={src} alt={alt} sizes={sizes} />
+            ) : video ? (
               <AutoVideo src={video} poster={src} label={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
             ) : (
               <Image quality={90} src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />

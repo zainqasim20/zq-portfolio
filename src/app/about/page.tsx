@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Monogram from "@/components/brand/Monogram";
+import ScrollFill from "@/components/motion/ScrollFill";
 import Counter from "@/components/motion/Counter";
 import SectionHead from "@/components/SectionHead";
 import SplitLines from "@/components/motion/SplitLines";
@@ -88,9 +89,9 @@ export default function AboutPage() {
 
       <section className="wrap border-t border-line py-16 md:py-24">
         <SectionHead label="Experience" lines={["Four roles,", <span key="b" className="serif">one direction.</span>]} />
-        <ol className="relative mt-10 md:mt-14">
-          {/* timeline rail */}
-          <span aria-hidden className="absolute bottom-6 left-[7px] top-3 w-px bg-gradient-to-b from-lime via-line-strong to-transparent md:left-[calc(25%+7px)]" />
+        <ScrollFill className="relative mt-10 md:mt-14">
+          {/* rail: fills with lime on scroll */}
+          <li role="presentation" aria-hidden className="journey-rail absolute bottom-6 left-[6px] top-3 w-[3px] rounded-full md:left-[calc(25%+6px)]" />
           {exp.map((e) => {
             const current = !e.end;
             return (
@@ -101,10 +102,8 @@ export default function AboutPage() {
                   </p>
                   {current && <span className="mt-2 inline-flex rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-lime">Now</span>}
                 </div>
-                <span aria-hidden className={`absolute left-0 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border md:left-[25%] ${current ? "border-lime bg-accent/20" : "border-line-strong bg-bg"}`}>
-                  <span className={`h-[5px] w-[5px] rounded-full ${current ? "bg-accent" : "bg-fg-3"}`} />
-                </span>
-                <div className="rounded-[22px] border border-line bg-bg-2 p-6 transition-colors duration-500 hover:border-lime/40 md:ml-12 md:p-8">
+                <span aria-hidden className="journey-dot absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full md:left-[25%]" />
+                <div className="journey-card rounded-[22px] border border-line bg-bg-2 p-6 md:ml-12 md:p-8">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.3rem,2.2vw,2rem)] font-semibold tracking-[-0.01em]">{e.company}</h3>
                     <p className="text-sm text-fg-3">{e.type}</p>
@@ -122,7 +121,7 @@ export default function AboutPage() {
               </li>
             );
           })}
-        </ol>
+        </ScrollFill>
       </section>
 
       <section className="wrap border-t border-line py-16 md:py-24">
@@ -137,7 +136,7 @@ export default function AboutPage() {
               <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
                 {g.items.map((t) => (
                   <li key={t} className="group flex h-[108px] flex-col items-center justify-center gap-2.5 rounded-[20px] border border-line bg-surface px-2 text-center transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.34,1.6,0.5,1)] hover:-translate-y-1.5 hover:rotate-[-2deg] hover:border-lime/60 hover:bg-surface-2">
-                    <ToolLogo name={t} className="text-fg transition-colors duration-300 group-hover:text-lime" />
+                    <ToolLogo name={t} tile size={38} />
                     <span className="text-[13px] font-semibold text-fg-2 group-hover:text-fg">{t}</span>
                   </li>
                 ))}

@@ -8,6 +8,7 @@
   "order": 4,
   "featured": true,
   "accent": "#C8262B",
+  "stage": "#C4262B",
   "categories": [
     "Websites",
     "Development",

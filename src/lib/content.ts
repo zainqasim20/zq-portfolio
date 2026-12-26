@@ -73,6 +73,10 @@ export type Project = {
   order: number;
   featured: boolean;
   accent: string;
+  /** Colour behind the mockups on Home and Projects (never grey, blue or orange). */
+  stage: string;
+  /** The site allows framing, so mockups load it live instead of a recording. */
+  embed?: boolean;
   categories: string[];
   role: string;
   services: string[];
