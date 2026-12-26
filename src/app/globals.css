@@ -895,7 +895,7 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   border-radius: 50%;
   background: #17a84b; /* WhatsApp green, deep enough for the white icon to read */
   color: #fff;
-  box-shadow: 0 0 0 4px var(--bg), 0 14px 34px -8px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s var(--ease-out);
 }
 .wa-float:hover { transform: translateY(-4px); }

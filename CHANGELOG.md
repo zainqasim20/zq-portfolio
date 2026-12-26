@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — WhatsApp button
+- Filled white icon, black ring removed.
+
 ## 2026-12-26 — Motion page: fewer tabs, size switch
 - Zain: too many tabs. Now All, Motion Graphics, 3D Animation, Ads & Explainers, Video Editing.
 - New size switch beside them: All sizes, Vertical 9:16, Wide 16:9. It works together with the open tab.
