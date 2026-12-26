@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — Video player fixed
+- Motion: the player opened far down the page and under the header, so videos could be heard but not seen. It now covers the screen (`Theatre.tsx` renders on the body).
+
 ## 2026-12-26 — New ZQ logo, Videos folder linked
 - Zain's chosen logo (Z linked through a lime Q ring) in the header instead of the "Zain Qasim." text, on About, the 404 page, the share image and the browser and phone icons. Old logo files and scripts removed.
 - Videos approved in `Downloads/Videos` now go live on Motion by themselves. First one: the ZQ Assists Reel.
