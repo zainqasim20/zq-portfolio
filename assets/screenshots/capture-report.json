@@ -1,15 +1,18 @@
 [
   {
-    "slug": "zq-portfolio",
+    "slug": "hadir-247",
     "ok": true,
-    "seconds": 40,
+    "seconds": 42,
     "colors": [
-      "#c8ff3d",
-      "#17a84b"
+      "#09533f",
+      "#043d2f",
+      "#0d6f55",
+      "#b6ddce",
+      "#7c6329",
+      "#d9c187"
     ],
     "fonts": [
-      "sans",
-      "display"
+      "IBM Plex Sans Arabic"
     ]
   }
 ]
