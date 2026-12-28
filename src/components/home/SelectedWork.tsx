@@ -13,14 +13,13 @@ import ReelStage from "./ReelStage";
  * Timing and scroll live in ReelStage.tsx, looks in globals.css (.reel).
  */
 const MORE = ["See more", "projects"];
-/** Frames in one loop of a row: enough to cover very wide screens. */
+/** Frames in one loop of a row: enough to cover very wide screens. ReelStage adds the second loop. */
 const ROW = 8;
 
 function Row({ items, reverse = false }: { items: Project[]; reverse?: boolean }) {
-  const loop = Array.from({ length: ROW }, (_, i) => items[i % items.length]);
   return (
     <div className={`reel-row ${reverse ? "reel-row-rev" : ""}`}>
-      {[...loop, ...loop].map((p, i) => (
+      {Array.from({ length: ROW }, (_, i) => items[i % items.length]).map((p, i) => (
         <BrowserFrame key={i} src={p.screenshots.desktop[0]} alt="" url={p.url} sizes="(min-width:1024px) 26vw, 60vw" className="reel-thumb" />
       ))}
     </div>

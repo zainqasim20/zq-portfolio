@@ -1,6 +1,7 @@
 // Content loader. All portfolio data lives in /content as JSON so routine
 // updates never touch component code. Read at build time (server only).
 import "server-only";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -8,6 +9,27 @@ const ROOT = path.join(process.cwd(), "content");
 
 function readJSON<T>(rel: string): T {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8")) as T;
+}
+
+/**
+ * Adds the file's own fingerprint to every /media link ("…/live.mp4?v=1a2b3c4d").
+ * Browsers and Vercel may then keep a file for good (next.config.ts), and a
+ * changed file gets a new link at once: fast repeat visits, never an old picture.
+ */
+const prints = new Map<string, string>();
+function stamp<T>(x: T): T {
+  if (typeof x === "string") {
+    if (!x.startsWith("/media/")) return x;
+    const file = path.join(process.cwd(), "public", x);
+    const info = fs.statSync(file, { throwIfNoEntry: false });
+    if (!info) return x;
+    const key = `${x}:${info.size}:${info.mtimeMs}`;
+    if (!prints.has(key)) prints.set(key, createHash("md5").update(fs.readFileSync(file)).digest("hex").slice(0, 8));
+    return `${x}?v=${prints.get(key)}` as T;
+  }
+  if (Array.isArray(x)) return x.map(stamp) as T;
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, stamp(v)])) as T;
+  return x;
 }
 
 export type Stat = { value: number; prefix?: string; suffix?: string; label: string };
@@ -142,7 +164,7 @@ export const CATEGORIES = [
   "Video Editing",
 ] as const;
 
-export const getProfile = () => readJSON<Profile>("profile.json");
+export const getProfile = () => stamp(readJSON<Profile>("profile.json"));
 export const getExperience = () => readJSON<Experience[]>("experience.json");
 export const getEducation = () => readJSON<Education>("education.json");
 export const getCapabilities = () => readJSON<Capabilities>("capabilities.json");
@@ -161,6 +183,7 @@ export function getProjects(): Project[] {
     .filter((f) => f.endsWith(".json"))
     .map((f) => readJSON<Project>(`projects/${f}`))
     .map((p) => ({ ...p, videos: p.videos.filter(uploaded) }))
+    .map(stamp)
     .sort((a, b) => a.order - b.order);
 }
 
@@ -194,6 +217,7 @@ export function getVideos(): Video[] {
     .filter((f) => f.endsWith(".json"))
     .map((f) => readJSON<Video>(`videos/${f}`))
     .filter(uploaded)
+    .map(stamp)
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 }
 

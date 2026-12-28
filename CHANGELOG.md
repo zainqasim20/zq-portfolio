@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — AI Lab inside Motion, Services dropdown, faster media
+- AI Lab moved to the Motion page, above the videos (old /ai-lab links forward there), and left the menus.
+- Services has an arrow that lists all four service pages, in the navbar and the phone menu.
+- Speed: images and videos are kept by the browser for a year and refresh by themselves when a file changes (before: downloaded again every day). Far fewer image conversions on Vercel. The home projects section no longer prepares all its pictures at once. Same quality.
+
 ## 2026-12-28 — Services in the menu
 - Zain did not notice the new service pages, so "Services" is now in the navbar, the phone menu and the phone tab bar.
 - New Services page: four cards with real work playing on top, each opens its service page.

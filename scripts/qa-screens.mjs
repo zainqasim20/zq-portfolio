@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 const args = process.argv.slice(2);
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const base = args.find((a) => a.startsWith("http")) ?? "http://localhost:3000";
-const pages = flag("--pages", "/,/work,/work/the-florist,/motion,/ai-lab,/about,/contact").split(",");
+const pages = flag("--pages", "/,/work,/work/the-florist,/services,/motion,/about,/contact").split(",");
 const widths = flag("--widths", "390,1440").split(",").map(Number);
 const full = args.includes("--full");
 const out = path.resolve(flag("--out", "qa/screens"));

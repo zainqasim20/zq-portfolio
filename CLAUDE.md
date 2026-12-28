@@ -118,7 +118,10 @@ reply in English, in simple words.**
    vercel.app address (no domain purchase). Four service pages in
    `content/services.json`; new content must be SEO friendly and true (see
    UPDATE_WORKFLOW). "Services" is in every menu: new content must be easy to
-   find from the menu or home page, and tell him where to look.
+   find from the menu or home page, and tell him where to look. Services has an
+   arrow with a dropdown. AI Lab lives on the Motion page above the videos.
+   He will add a lot more media: speed must hold, and image/video quality is
+   never lowered to get it.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

@@ -9,7 +9,7 @@ import BottomTabs from "@/components/layout/BottomTabs";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import Cursor from "@/components/motion/Cursor";
-import { getProfile } from "@/lib/content";
+import { getProfile, getServices } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 // Clash Display + Satoshi (Fontshare, ITF Free Font Licence: free for commercial use). Self-hosted.
@@ -107,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <SmoothScroll />
         <RevealObserver />
-        <Header cv={p.cv} />
+        <Header cv={p.cv} services={getServices().map((s) => ({ href: `/services/${s.slug}`, label: s.name }))} />
         <main id="main" tabIndex={-1} className="relative outline-none">
           {children}
         </main>

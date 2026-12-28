@@ -2,29 +2,32 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import VideoTabs from "@/components/media/VideoTabs";
+import AILab from "@/components/ai/AILab";
 import MotionHero from "@/components/motionpage/MotionHero";
 import Marquees from "@/components/motionpage/Marquees";
 import SectionHead from "@/components/SectionHead";
 import { getCapabilities, getMotionTabs, getVideos } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Motion Graphics & Animation Videos",
-  description: "Motion graphics, 2D and 3D animation, kinetic typography, explainers and short-form video by Zain Qasim.",
+  title: "Motion Graphics Videos & AI Lab",
+  description: "Motion graphics, 2D and 3D animation, explainers and short-form video by Zain Qasim, and the AI Lab: how his Claude and OpenAI agents work together.",
   alternates: { canonical: "/motion" },
 };
 
-/** Videos only (Zain, 2026-12-26): hero, then every video sorted into tabs by kind. */
+/** Hero, AI Lab, then every video sorted into tabs by kind. Videos only, no website walkthroughs. */
 export default function MotionPage() {
   const videos = getVideos();
   const tabs = getMotionTabs();
   const tools = getCapabilities().tools.flatMap((g) => g.items);
 
   return (
-    <div className="page-enter overflow-hidden">
+    <div className="page-enter overflow-clip">
       <MotionHero />
 
-      <section className="wrap pb-14 pt-6 md:pb-20" id="videos">
-        <SectionHead index="01" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">Hover a video to preview it, click to play it with sound.</p>} />
+      <AILab />
+
+      <section className="wrap scroll-mt-[var(--header-h)] border-t border-line py-14 md:py-20" id="videos">
+        <SectionHead index="02" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">Hover a video to preview it, click to play it with sound.</p>} />
         <div className="mt-8 md:mt-12">
           <Suspense>
             <VideoTabs tabs={tabs} videos={videos} />

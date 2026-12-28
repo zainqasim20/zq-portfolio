@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
+import ServicesMenu, { Chevron, type ServiceLink } from "./ServicesMenu";
 import Monogram from "@/components/brand/Monogram";
 
-export default function Header({ cv }: { cv: string }) {
+export default function Header({ cv, services }: { cv: string; services: ServiceLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(false); // services list in the phone menu
   const [scrolled, setScrolled] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
@@ -51,7 +53,9 @@ export default function Header({ cv }: { cv: string }) {
           </Link>
 
           <nav aria-label="Main" className="glass hidden items-center gap-1 rounded-[16px] p-1.5 md:flex">
-            {NAV.map((n) => (
+            {NAV.map((n) => n.href === "/services" ? (
+              <ServicesMenu key={n.href} services={services} active={isActive(n.href)} className="whitespace-nowrap px-2 py-2.5 text-[0.85rem] font-semibold leading-none lg:px-4 lg:text-[0.92rem]" />
+            ) : (
               <Link
                 key={n.href}
                 href={n.href}
@@ -92,10 +96,11 @@ export default function Header({ cv }: { cv: string }) {
         aria-hidden={!open}
         inert={!open}
       >
-        <nav aria-label="Mobile" className="wrap flex h-full flex-col justify-between pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+24px)]">
+        <nav aria-label="Mobile" className="wrap flex h-full flex-col justify-between gap-6 overflow-y-auto pb-[calc(88px+env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+24px)]">
           <ul className="space-y-1">
             {[{ href: "/", label: "Home" }, ...NAV].map((n, i) => (
-              <li key={n.href} className="overflow-hidden">
+              <li key={n.href}>
+                <div className="flex items-center justify-between overflow-hidden">
                 <Link
                   href={n.href}
                   className={`block py-1 font-[family-name:var(--ff-display)] text-[2.4rem] font-semibold leading-[1.1] tracking-[-0.01em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -105,6 +110,23 @@ export default function Header({ cv }: { cv: string }) {
                 >
                   {n.label}
                 </Link>
+                {n.href === "/services" && (
+                  <button type="button" aria-expanded={more} aria-controls="mobile-services" aria-label="Show all services" onClick={() => setMore((v) => !v)} className="grid h-11 w-11 place-items-center rounded-full border border-line-strong [&_svg]:h-4 [&_svg]:w-4">
+                    <Chevron open={more} />
+                  </button>
+                )}
+                </div>
+                {n.href === "/services" && (
+                  <ul id="mobile-services" hidden={!more} className="mb-2 border-l-2 border-lime pl-4">
+                    {services.map((s) => (
+                      <li key={s.href}>
+                        <Link href={s.href} className={`block py-2.5 text-lg font-semibold ${pathname === s.href ? "text-lime" : "text-fg-2"}`}>
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

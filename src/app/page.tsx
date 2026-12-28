@@ -6,7 +6,7 @@ import { getCapabilities, getProfile, getProjects, getServices } from "@/lib/con
 
 /**
  * Short homepage: hero + numbers, a few featured projects, services, videos,
- * contact. Everything else has its own page (Projects, Motion, AI Lab, About).
+ * contact. Everything else has its own page (Projects, Services, Motion, About).
  */
 export default function Home() {
   const p = getProfile();

@@ -74,3 +74,10 @@ Every new section, animation or video follows these rules:
    them, never on a parent with many children.
 7. **Video tiles** (`VideoTile`) show a picture; the preview exists only while
    the mouse is on it.
+8. **Media links carry a fingerprint** (`?v=`, added by `src/lib/content.ts`), so
+   browsers and Vercel keep files for a year and a changed file still shows at
+   once. Put new media in the content JSON, not hard-coded in components.
+   Vercel's free plan converts about 5,000 images and sends about 100 GB a
+   month: keep one good master per picture, never several versions of it.
+9. **Never load many pictures at one moment** during an animation: one after
+   another (see `warm` in `ReelStage.tsx`).

@@ -31,7 +31,22 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     let shuffle = 0;
 
     // The rows of the closing halves are off screen, so lazy loading would show them blank.
-    const warm = () => sec.querySelectorAll<HTMLImageElement>(".reel-row img").forEach((img) => (img.loading = "eager"));
+    // Speed: the second round of each endless row is copied here instead of being sent with
+    // the page, and the pictures load one after another, never all during the opening.
+    let warming = 0;
+    const warm = () => {
+      if (warming) return;
+      sec.querySelectorAll<HTMLElement>(".reel-row:not([data-doubled])").forEach((row) => {
+        row.dataset.doubled = "";
+        row.append(...[...row.children].map((el) => el.cloneNode(true)));
+      });
+      const imgs = [...sec.querySelectorAll<HTMLImageElement>(".reel-row img")];
+      warming = window.setInterval(() => {
+        const img = imgs.shift();
+        if (img) img.loading = "eager";
+        else clearInterval(warming);
+      }, 60);
+    };
     const finish = () => {
       if (sec.dataset.load === "done") return;
       warm();
@@ -94,6 +109,7 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     sec.addEventListener("focusin", onFocus);
     return () => {
       clearTimeout(loadTimer);
+      clearInterval(warming);
       clearInterval(shuffle);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);

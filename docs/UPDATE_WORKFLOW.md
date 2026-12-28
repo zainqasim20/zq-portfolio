@@ -39,7 +39,8 @@ from here, run `git pull --rebase --autostash origin main`.
 
 ## Tabs on the Motion page
 
-Motion shows videos and motion graphics only, never website walkthroughs (those
+Motion opens with the AI Lab (`components/ai/AILab.tsx`), then the videos.
+The tabs show videos and motion graphics only, never website walkthroughs (those
 play on their project page). Tabs live in `content/motion-tabs.json`; each video
 lists its tabs in `"tabs": ["3d-animation", ...]` and can be in several. A tab
 with no videos says "New videos are coming here soon". Link to one tab with

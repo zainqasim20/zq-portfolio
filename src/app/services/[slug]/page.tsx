@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {s.id === "ai" && (
         <section className="wrap border-t border-line py-16 md:py-24">
-          <SectionHead label="Workflow" lines={["How my AI agents", <span key="b" className="serif">work together.</span>]} aside={<Link href="/ai-lab" className="link-u text-fg">See my AI workflow in the AI Lab →</Link>} />
+          <SectionHead label="Workflow" lines={["How my AI agents", <span key="b" className="serif">work together.</span>]} aside={<Link href="/motion#ai-lab" className="link-u text-fg">See my AI workflow in the AI Lab →</Link>} />
           <div className="mt-10 md:mt-14">
             <AgentGraph />
           </div>
