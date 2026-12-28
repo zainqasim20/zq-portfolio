@@ -47,7 +47,7 @@ export default function SelectedWork({ projects, others, total }: { projects: Pr
             <Link href={`/work/${p.slug}`} className="reel-strip group">
               <span className="reel-screen">
                 {p.screenshots.mobile[0] ? (
-                  <PhoneFrame src={p.screenshots.mobile[0]} video={p.live?.mobile} embed={p.embed ? p.url : null} alt="" className="reel-phone" sizes="(min-width:1024px) 18vw, 36vw" />
+                  <PhoneFrame src={p.screenshots.mobile[0]} video={p.live?.mobile} alt="" className="reel-phone" sizes="(min-width:1024px) 18vw, 36vw" />
                 ) : (
                   <BrandPlate name={p.name} accent={p.accent} />
                 )}

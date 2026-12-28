@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-28 — Speed: smooth on every page
+- Zain: the site is slow, lags and gets stuck. Same design, new loading.
+- One manager for all looping clips (`src/lib/player.ts`): 4 play at once (2 on phones, before up to 12), none start while scrolling, far ones are unloaded.
+- Whole websites are no longer loaded inside the mockups (`embed` removed). ZQ Portfolio, Momentum and Danyal Editx now play recordings, refreshed daily when the site changes.
+- Light pictures behind the clips instead of full-size screenshots; media stays in the visitor's browser for a day.
+- Off-screen animations pause; blur removed from reveals, the header shade and the phone tab bar; hero cursors glide without JavaScript.
+- Motion page tested with 202 videos.
+
+## 2026-12-28 — New video: Agents draft. I decide.
+- Website-theme version published on the Motion page (Motion Graphics, Ads & Explainers).
+
 ## 2026-12-28 — Home projects cut like a reel
 - Zain shared a travel reel. "Work that shipped, for real brands." is now "Now Live": the title opens from the centre to both sides, the four projects flash in behind it one by one (full height, live site on each phone), and the title flashes out.
 - Next scroll: one half comes from the top, one from the bottom, they close over the projects, and letters shuffle into "See more projects" (opens /work), between two moving rows of the other projects.

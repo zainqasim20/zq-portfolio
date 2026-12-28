@@ -28,7 +28,37 @@ export default function RevealObserver() {
       },
       { rootMargin: "0px 0px -6% 0px", threshold: 0 },
     );
-    const scan = () =>
+    // Speed: endless animations in a part of the page that is off screen stand
+    // still, new ones included. Done on the animations themselves: a class or
+    // attribute would make the browser restyle everything inside.
+    const asleep = new Map<Element, Animation[]>();
+    const endless = (el: Element) =>
+      el.getAnimations({ subtree: true }).filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity);
+    const sleep = (el: Element) => {
+      const list = endless(el);
+      list.forEach((a) => a.pause());
+      asleep.set(el, [...(asleep.get(el) ?? []), ...list]);
+    };
+    const idle = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (target instanceof SVGSVGElement) target[isIntersecting ? "unpauseAnimations" : "pauseAnimations"]();
+          else if (!isIntersecting) sleep(target);
+          else {
+            asleep.get(target)?.forEach((a) => a.playState === "paused" && a.play());
+            asleep.delete(target);
+          }
+        }
+      },
+      { rootMargin: "80px 0px" },
+    );
+    const started = (e: AnimationEvent) => {
+      for (const el of asleep.keys()) if (el.contains(e.target as Node)) sleep(el);
+    };
+    document.addEventListener("animationstart", started);
+    const scan = () => {
+      document.querySelectorAll("main section, main header, .marquee, footer").forEach((el) => idle.observe(el));
+      document.querySelectorAll("animate, animateMotion").forEach((a) => idle.observe((a as SVGElement).ownerSVGElement!));
       document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
         const watch = el.classList.contains("clip-reveal") || el.classList.contains("mask-line") ? el.parentElement ?? el : el;
         const list = targets.get(watch);
@@ -39,6 +69,7 @@ export default function RevealObserver() {
           io.observe(watch);
         }
       });
+    };
     scan();
     // Pick up content rendered after hydration (filters, client lists).
     let queued = false;
@@ -52,6 +83,9 @@ export default function RevealObserver() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
+      idle.disconnect();
+      document.removeEventListener("animationstart", started);
+      asleep.forEach((list) => list.forEach((a) => a.playState === "paused" && a.play()));
       io.disconnect();
       mo.disconnect();
     };

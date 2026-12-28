@@ -30,6 +30,8 @@ export default function Cursor() {
           visible = true;
           cx = x;
           cy = y;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(loop);
         }
         el.style.opacity = "1";
         setLabel(t.dataset.cursor);
@@ -44,13 +46,14 @@ export default function Cursor() {
       visible = false;
       el.style.opacity = "0";
     };
+    // runs only while the label shows
     const loop = () => {
+      if (!visible) return;
       cx += (x - cx) * 0.22;
       cy += (y - cy) * 0.22;
       el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     return () => {

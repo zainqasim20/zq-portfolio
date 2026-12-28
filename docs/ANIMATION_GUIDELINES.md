@@ -53,3 +53,24 @@ CSS does the animation, so there's no per-frame JavaScript.
 - Adaptive resolution via drei `PerformanceMonitor` (DPR steps down on weak GPUs).
 - Measured on Intel UHD 620 (the dev laptop): 48–61 fps.
 - Pointer tilt on desktop only.
+
+## Speed (Zain, 2026-12-28: "the site must never stop anywhere")
+
+Every new section, animation or video follows these rules:
+
+1. **Looping clips only through `AutoVideo`.** `src/lib/player.ts` plays the
+   few nearest the middle of the screen (4, on phones 2), starts nothing while
+   the visitor scrolls, and unloads clips that are far away.
+2. **Never load a whole website in an iframe.** Mockups play a recording; the
+   daily GitHub job records a site again when it changes.
+3. **Pictures through `next/image`** with a true `sizes`, also behind a video.
+   Never the raw file as a `poster`.
+4. **Animate only `transform` and `opacity`.** No animated `blur`, no
+   `backdrop-filter` on anything wide (only the small glass nav has it).
+5. **Endless animations** in a `main section`, `main header`, `.marquee` or
+   `footer` pause by themselves off screen (`RevealObserver.tsx`). A JavaScript
+   loop must stop itself off screen; prefer CSS.
+6. **Values that change on every scroll step** go on the one element that uses
+   them, never on a parent with many children.
+7. **Video tiles** (`VideoTile`) show a picture; the preview exists only while
+   the mouse is on it.

@@ -9,7 +9,6 @@
   "featured": false,
   "accent": "#E63027",
   "stage": "#EFE7D6",
-  "embed": true,
   "categories": [
     "Motion Graphics",
     "Video Editing"
@@ -43,5 +42,10 @@
   },
   "videos": [],
   "outcomes": [],
-  "status": "draft-needs-review"
+  "status": "draft-needs-review",
+  "live": {
+    "desktop": "/media/projects/danyal-editx/live-desktop.mp4",
+    "mobile": "/media/projects/danyal-editx/live-mobile.mp4",
+    "recordedAt": "2026-12-28"
+  }
 }

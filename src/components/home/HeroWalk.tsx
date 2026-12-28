@@ -82,9 +82,11 @@ export default function HeroWalk({ children }: { children: React.ReactNode }) {
     video.playsInline = true;
     video.preload = "auto";
     video.src = "/media/hero/zain-walk.mp4";
+    // once per video frame (24 a second), not once per screen refresh
     const loop = () => {
       if (video.readyState >= 2) paint();
-      raf = requestAnimationFrame(loop);
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(loop);
+      else raf = requestAnimationFrame(loop);
     };
     video.oncanplaythrough = () => {
       if (started || heroWalkOver()) return;

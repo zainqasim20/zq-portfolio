@@ -4,9 +4,6 @@
 //   node scripts/refresh-live.mjs --baseline    # only store what the sites look like now
 //   node scripts/refresh-live.mjs korric        # refresh these now, changed or not
 //
-// Sites shown live (`embed: true`) only get new still pictures: those show for
-// a moment while the live page loads.
-//
 // Runs every day on GitHub (.github/workflows/refresh-live.yml). For each site
 // it compares headings, texts, pictures and colours
 // with last time (assets/screenshots/<slug>/fingerprint.json). If the site
@@ -26,7 +23,7 @@ const dir = path.join(ROOT, "content/projects");
 const projects = fs
   .readdirSync(dir)
   .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
-  .filter((p) => (p.live || p.embed) && (!forced.length || forced.includes(p.slug)));
+  .filter((p) => p.live && (!forced.length || forced.includes(p.slug)));
 
 const file = (slug) => path.join(ROOT, "assets/screenshots", slug, "fingerprint.json");
 const hash = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 10);
@@ -84,7 +81,7 @@ await Promise.all(
         const diff = old ? old.filter((x) => !seen.has(x)).length + stable.filter((x) => !old.includes(x)).length : Infinity;
         console.log(`${p.slug}: ${stable.length} items, ${old ? `${diff} different` : "first look"}`);
         if (baselineOnly) fs.writeFileSync(file(p.slug), JSON.stringify(stable) + "\n");
-        else if (forced.length || diff >= CHANGED_AT) changed.push({ slug: p.slug, embed: p.embed, stable });
+        else if (forced.length || diff >= CHANGED_AT) changed.push({ slug: p.slug, stable });
       } catch (e) {
         console.log(`${p.slug}: skipped, kept as it is (${String(e.message || e).split("\n")[0]})`);
       }
@@ -94,13 +91,13 @@ await Promise.all(
 await browser.close();
 
 const shotAt = (slug) => JSON.parse(fs.readFileSync(path.join(ROOT, "assets/screenshots", slug, "meta.json"), "utf8")).capturedAt;
-for (const { slug, embed, stable } of changed) {
+for (const { slug, stable } of changed) {
   const lastShot = shotAt(slug);
   const before = fs.readFileSync(path.join(dir, `${slug}.json`), "utf8");
-  for (const s of embed ? ["capture-website.mjs"] : ["capture-website.mjs", "record-site.mjs"]) execFileSync(process.execPath, [path.join("scripts", s), slug], { stdio: "inherit" });
+  for (const s of ["capture-website.mjs", "record-site.mjs"]) execFileSync(process.execPath, [path.join("scripts", s), slug], { stdio: "inherit" });
   const now = JSON.parse(fs.readFileSync(path.join(dir, `${slug}.json`), "utf8"));
   // Remember the new look only if the files were really made, else try again tomorrow.
-  const done = shotAt(slug) !== lastShot && (embed || now.live?.recordedAt === new Date().toISOString().slice(0, 10));
+  const done = shotAt(slug) !== lastShot && now.live?.recordedAt === new Date().toISOString().slice(0, 10);
   if (done) fs.writeFileSync(file(slug), JSON.stringify(stable) + "\n");
   else {
     fs.writeFileSync(path.join(dir, `${slug}.json`), before);

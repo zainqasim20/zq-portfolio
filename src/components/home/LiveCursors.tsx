@@ -25,31 +25,36 @@ export default function LiveCursors() {
     const el = root.current;
     if (!el) return;
     const items = [...el.querySelectorAll<HTMLElement>("[data-cur]")];
-    const W = () => el.clientWidth, H = () => el.clientHeight;
-    // each cursor wanders between random targets in its own zone
-    const st = items.map((_, i) => {
-      const zx = (i % 5) / 5, zy = i < 5 && i !== 2 ? 0.08 : 0.5; // 2 = middle column: stay below his face
-      const p = { x: (zx + 0.05 + Math.random() * 0.15) * W(), y: (zy + Math.random() * 0.3) * H() };
-      return { p, t: { ...p }, zx, zy, next: 0 };
-    });
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
-      st.forEach((s, i) => {
-        if (now > s.next) {
-          s.t = { x: (s.zx + Math.random() * 0.22) * W(), y: (s.zy + 0.02 + Math.random() * 0.34) * H() };
-          s.next = now + 1400 + Math.random() * 2600;
-        }
-        if (!reduced) {
-          s.p.x += (s.t.x - s.p.x) * 0.018;
-          s.p.y += (s.t.y - s.p.y) * 0.018;
-        }
-        items[i].style.transform = `translate3d(${s.p.x}px, ${s.p.y}px, 0)`;
-      });
+    const timers: number[] = [];
+    let on = false;
+    // Each cursor wanders between random targets in its own zone. Only the
+    // target is set here; the browser glides there by itself (CSS transition).
+    const go = (i: number, first = false) => {
+      const zx = (i % 5) / 5, zy = i < 5 && i !== 2 ? 0.08 : 0.5; // 2 = middle column: stay below his face
+      const x = (zx + (first ? 0.05 : 0) + Math.random() * (first ? 0.15 : 0.22)) * el.clientWidth;
+      const y = (zy + 0.02 + Math.random() * (first ? 0.28 : 0.34)) * el.clientHeight;
+      items[i].style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const next = (i: number) => {
+      timers[i] = window.setTimeout(() => {
+        go(i);
+        next(i);
+      }, 1400 + Math.random() * 2600);
+    };
+    items.forEach((_, i) => go(i, true));
+    if (reduced) return;
+    requestAnimationFrame(() => items.forEach((it) => (it.style.transition = "transform 3.6s cubic-bezier(0.16, 0.7, 0.3, 1)")));
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === on) return;
+      on = e.isIntersecting;
+      items.forEach((_, i) => (on ? next(i) : clearTimeout(timers[i])));
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
   }, []);
 
   return (

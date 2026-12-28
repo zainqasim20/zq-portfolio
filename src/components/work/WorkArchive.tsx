@@ -13,7 +13,6 @@ export type ArchiveItem = {
   summary: string;
   accent: string;
   stage: string;
-  embed: boolean;
   categories: string[];
   cover: string | null;
   mobile: string | null;
@@ -34,11 +33,11 @@ function Tile({ p }: { p: ArchiveItem }) {
         {p.cover ? (
           <>
             <div className="work-desk">
-              <BrowserFrame src={p.cover} video={p.live} embed={p.embed ? p.url : null} alt={`${p.name} website`} url={p.url} sizes="(min-width:1024px) 45vw, 80vw" />
+              <BrowserFrame src={p.cover} video={p.live} alt={`${p.name} website`} url={p.url} sizes="(min-width:1024px) 45vw, 80vw" />
             </div>
             {p.mobile && (
               <div className="work-phone">
-                <PhoneFrame src={p.mobile} video={p.liveMobile} embed={p.embed ? p.url : null} alt={`${p.name} on mobile`} sizes="(min-width:1024px) 16vw, 24vw" />
+                <PhoneFrame src={p.mobile} video={p.liveMobile} alt={`${p.name} on mobile`} sizes="(min-width:1024px) 16vw, 24vw" />
               </div>
             )}
           </>
@@ -137,7 +136,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
         <ul className="mt-8 grid gap-x-6 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
           {list.map((p, i) => (
             // An odd count opens with one full-width project, so no row is ever left half empty.
-            <li key={p.slug} className={`[animation:page-in_.6s_var(--ease-out)_both] ${i === 0 && list.length % 2 ? "work-lead lg:col-span-2" : ""}`} style={{ animationDelay: `${Math.min(i, 6) * 50}ms` }}>
+            <li key={p.slug} className={`[animation:page-in_.6s_var(--ease-out)_backwards] ${i === 0 && list.length % 2 ? "work-lead lg:col-span-2" : ""}`} style={{ animationDelay: `${Math.min(i, 6) * 50}ms` }}>
               <Tile p={p} />
             </li>
           ))}

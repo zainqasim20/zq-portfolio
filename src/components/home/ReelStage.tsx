@@ -13,7 +13,7 @@ const LOAD_MS = 3300;
  * Drives the home projects section (SelectedWork.tsx). Page scroll stays
  * native: the stage is only `position: sticky`.
  *  - data-load: idle → run (once, when it reaches the screen) → done
- *  - --c: 0..1, how far the top and bottom halves have closed over the projects
+ *  - --close (on the halves): 0..1, how far the top and bottom halves have closed over the projects
  *  - data-closed: the letters of [data-letter] shuffle into the words
  * Without JS or with reduced motion the CSS shows a plain, static section.
  */
@@ -25,6 +25,8 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const stage = sec.querySelector<HTMLElement>(".reel-stage")!;
     const letters = [...sec.querySelectorAll<HTMLElement>("[data-letter]")];
+    const halves = sec.querySelectorAll<HTMLElement>(".reel-half");
+    let last = -1;
     let loadTimer = 0;
     let shuffle = 0;
 
@@ -64,7 +66,8 @@ export default function ReelStage({ children }: { children: ReactNode }) {
       const top = sec.getBoundingClientRect().top;
       const h = stage.offsetHeight;
       const c = Math.min(1, Math.max(0, (-top - HOLD * h) / (CLOSE * h)));
-      sec.style.setProperty("--c", c.toFixed(4));
+      if (c !== last) halves.forEach((el) => el.style.setProperty("--close", c.toFixed(4)));
+      last = c;
       if (c > 0) finish();
       else if (sec.dataset.load === "idle" && top < h * 0.35) {
         sec.dataset.load = "run";

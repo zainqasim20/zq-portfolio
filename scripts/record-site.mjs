@@ -4,8 +4,7 @@
 //   node scripts/record-site.mjs                 # every project with a url
 //   node scripts/record-site.mjs the-florist     # one or more slugs
 //
-// Needs ffmpeg on the PATH. Projects with "embed": true show the live site
-// itself and are skipped unless named.
+// Needs ffmpeg on the PATH.
 // Output: public/media/projects/<slug>/live-desktop.mp4 and live-mobile.mp4
 // (H.264, muted, ~12 s, small). Read-only: it scrolls, never clicks or submits.
 import fs from "node:fs";
@@ -22,7 +21,7 @@ const projects = fs
   .readdirSync(dir)
   .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
   .filter((p) => p.url && /^https?:/.test(p.url) && !/tiktok\.com|instagram\.com/.test(p.url))
-  .filter((p) => (wanted.length ? wanted.includes(p.slug) : !p.embed));
+  .filter((p) => (wanted.length ? wanted.includes(p.slug) : true));
 
 fs.mkdirSync(TMP, { recursive: true });
 const browser = await chromium.launch(process.platform === "win32" ? { args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] } : {});

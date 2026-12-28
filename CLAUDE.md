@@ -98,8 +98,8 @@ reply in English, in simple words.**
    add new projects after SwiftMEP unless he says otherwise. Home shows only
    The Florist, Perfect Food, Momentum, Taskerz (the only `featured: true`).
    Projects page: never grey blocks, always browser AND phone. Project screens
-   must follow the live sites by themselves (`embed: true` where the site allows
-   framing, else the daily GitHub job re-records it). The job commits to `main`,
+   must follow the live sites by themselves (the daily GitHub job re-records a
+   changed site; never an iframe, it made the site lag). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
    box, Download CV prominent; floating WhatsApp button stays (filled white icon on green, no black ring).
    Contact icons are filled, not outlined. The green light
@@ -110,6 +110,10 @@ reply in English, in simple words.**
    from the centre, projects flash in one by one, top and bottom halves close,
    letters shuffle into "See more projects"). This replaces the open "scenes"
    and is the one place where a sticky scroll section is wanted.
+   2026-12-28: SPEED FIRST. He found the site slow and stuck. It must never lag
+   on any page, also with many more videos and animations. Follow the Speed
+   rules in `docs/ANIMATION_GUIDELINES.md` for everything new, and check
+   scrolling on a phone size before publishing.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

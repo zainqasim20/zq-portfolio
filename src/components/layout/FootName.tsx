@@ -10,9 +10,9 @@ import { useEffect, useRef } from "react";
 export default function FootName() {
   const ref = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return el.style.setProperty("--p", "1");
+    const el = ref.current!;
+    const fill = el.querySelector<HTMLElement>(".foot-fill")!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fill.style.setProperty("--p", "1");
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -22,17 +22,27 @@ export default function FootName() {
       const toEnd = doc - (r.top + scrollY);
       const left = doc - scrollY - innerHeight;
       const p = 1 - left / Math.max(1, toEnd);
-      el.style.setProperty("--p", String(Math.max(0, Math.min(1, p))));
+      fill.style.setProperty("--p", String(Math.max(0, Math.min(1, p))));
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
-    addEventListener("scroll", on, { passive: true });
-    addEventListener("resize", on);
-    return () => {
+    // Measuring costs time on every scroll step, so only while the name is on screen.
+    const stop = () => {
       removeEventListener("scroll", on);
       removeEventListener("resize", on);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      stop();
+      on();
+      if (!e.isIntersecting) return;
+      addEventListener("scroll", on, { passive: true });
+      addEventListener("resize", on);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
       cancelAnimationFrame(raf);
     };
   }, []);

@@ -76,7 +76,7 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
                   <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
                 </div>
                 <div className="relative aspect-[16/11] bg-black">
-                  <AutoVideo src={site.live!.desktop} poster={site.screenshots.desktop[0]} label="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                  <AutoVideo src={site.live!.desktop} poster={site.screenshots.desktop[0]} label="" sizes="(min-width:768px) 30vw, 90vw" className="absolute inset-0 object-top" />
                 </div>
               </div>
             )}
@@ -84,10 +84,10 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
 
           {/* Motion & video — clip edge to edge */}
           <article className="group relative min-h-[300px] overflow-hidden rounded-[32px] border border-line bg-black p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
-            {clip && <AutoVideo src={clip.preview!} poster={clip.poster ?? ""} label="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
+            {clip && <AutoVideo src={clip.preview!} poster={clip.poster ?? ""} label="" sizes="(min-width:768px) 30vw, 90vw" className="absolute inset-0 opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
             <div className="relative flex h-full flex-col justify-between">
-              <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur">Showcase video</span>
+              <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">Showcase video</span>
               <div>
                 <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.motion?.number}</span>
                 <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em]">{s.motion?.title}</h3>
