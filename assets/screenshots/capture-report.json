@@ -1,18 +1,17 @@
 [
   {
-    "slug": "hadir-247",
+    "slug": "the-florist",
     "ok": true,
-    "seconds": 42,
+    "seconds": 41,
     "colors": [
-      "#09533f",
-      "#043d2f",
-      "#0d6f55",
-      "#b6ddce",
-      "#7c6329",
-      "#d9c187"
+      "#93712a",
+      "#c99e43",
+      "#8f6a22",
+      "#6f5018"
     ],
     "fonts": [
-      "IBM Plex Sans Arabic"
+      "Jost",
+      "Playfair Display"
     ]
   }
 ]
