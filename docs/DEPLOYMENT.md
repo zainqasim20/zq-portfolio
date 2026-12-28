@@ -41,6 +41,12 @@ git push                      # Vercel builds and deploys
 Only push when Zain says to publish. Previews: push to a branch and use the
 preview URL Vercel posts.
 
+## Google Search Console
+
+Property `https://zainqasim.vercel.app/` in Zain's Google account (URL prefix,
+2026-12-28). `public/google8521e7cf0a022f04.html` proves ownership: never delete
+it. If the address changes, add the new one there and submit its sitemap.
+
 ## What gets deployed
 
 The Next.js app and `public/` (including optimised videos). Not deployed:
