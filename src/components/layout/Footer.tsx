@@ -4,7 +4,7 @@ import CopyEmail from "@/components/contact/CopyEmail";
 import BackToTop from "@/components/layout/BackToTop";
 import FootName from "@/components/layout/FootName";
 import LocalTime from "@/components/layout/LocalTime";
-import { getExperience, getProfile } from "@/lib/content";
+import { getExperience, getProfile, getServices } from "@/lib/content";
 import { NAV } from "@/lib/site";
 
 /**
@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         {/* links row */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-5 md:py-16">
           <div className="col-span-2 flex items-start gap-4 md:col-span-1">
             {p.portrait && <Avatar src={p.portrait} name="" size={56} />}
             <div>
@@ -69,6 +69,18 @@ export default function Footer() {
                 <li key={n.href}>
                   <Link className={link} href={n.href}>
                     {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Services">
+            <p className="t-label text-fg-3">Services</p>
+            <ul className="mt-4 space-y-2">
+              {getServices().map((s) => (
+                <li key={s.slug}>
+                  <Link className={link} href={`/services/${s.slug}`}>
+                    {s.name}
                   </Link>
                 </li>
               ))}

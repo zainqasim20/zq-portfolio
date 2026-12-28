@@ -67,6 +67,16 @@ Put the image in `public/media/projects/<slug>/` and set `cover` in the project 
 
 Only touch `/content` and `/public/media`. No component or CSS edits.
 
+## "Bring me on Google" / service pages (2026-12-28)
+
+- Words live in `content/services.json`, one entry per service. Simple English,
+  only facts from the CV and projects, no promised rankings or invented prices.
+- Each page targets one search (service + Lahore/Pakistan). `title` at most 47
+  characters (the site adds the name), `description` at most 160. Never copy the
+  same text to many pages or make a page per city: Google treats that as spam.
+- A new project that shows a service well: add it to that service's `work`.
+- `sitemap.ts` picks up new pages by itself.
+
 ## "Improve my website performance"
 
 Measure first (Lighthouse / `scripts/qa-screens.mjs`), change one thing, re-measure.

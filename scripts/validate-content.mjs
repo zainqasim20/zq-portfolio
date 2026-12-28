@@ -30,6 +30,15 @@ for (const f of fs.readdirSync(path.join(ROOT, "content/projects"))) {
   if (p.status === "draft-needs-review") warnings.push(`${where}: wording not yet confirmed by Zain`);
 }
 
+const services = read(path.join(ROOT, "content/services.json")) || [];
+for (const s of services) {
+  const where = `services.json (${s.slug})`;
+  for (const k of ["slug", "id", "name", "title", "description", "h1", "intro", "offer", "steps", "work", "faqs"]) if (!s[k]?.length) errors.push(`${where}: missing ${k}`);
+  if (s.description?.length > 160) warnings.push(`${where}: description is longer than 160 characters`);
+  if (s.title?.length > 47) warnings.push(`${where}: title is longer than 60 characters with the name added`);
+  (s.work || []).forEach((w) => slugs.has(w.slug) || errors.push(`${where}: unknown project ${w.slug}`));
+}
+
 const TABS = (read(path.join(ROOT, "content/motion-tabs.json")) || []).map((t) => t.id);
 const ids = new Set();
 const vdir = path.join(ROOT, "content/videos");

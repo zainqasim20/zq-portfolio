@@ -114,6 +114,10 @@ reply in English, in simple words.**
    on any page, also with many more videos and animations. Follow the Speed
    rules in `docs/ANIMATION_GUIDELINES.md` for everything new, and run
    `scripts/speed-check.mjs` (desktop and phone size) before publishing.
+   2026-12-28: GOOGLE. He wants to be found for his services on the free
+   vercel.app address (no domain purchase). Four service pages in
+   `content/services.json`; new content must be SEO friendly and true (see
+   UPDATE_WORKFLOW).
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

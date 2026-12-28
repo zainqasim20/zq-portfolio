@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "ui-ux-product-design",
+    "id": "design",
+    "name": "UI/UX & Product Design",
+    "title": "UI/UX & Product Designer in Lahore",
+    "description": "Freelance UI/UX and product designer in Lahore, Pakistan. Web and mobile app design, user flows, prototypes and design systems. See real projects.",
+    "h1": ["UI/UX & product designer", "in Lahore, Pakistan."],
+    "intro": "I design websites, web apps and mobile apps that are easy to understand and easy to build. In 4+ years I have worked on e-commerce stores, booking platforms and marketplaces for brands in Pakistan, the UAE and the UK.",
+    "offerHeading": ["What you get from", "a UI/UX project."],
+    "offer": [
+      { "t": "User flows and structure", "d": "I map what people come to do, then plan the pages, menus and steps around it. For The Florist, that meant letting shoppers browse by occasion." },
+      { "t": "Wireframes and prototypes", "d": "Simple layouts first, then a clickable Figma prototype. You can try the product and ask for changes before anyone writes code." },
+      { "t": "Web and mobile app UI", "d": "High-fidelity screens for desktop, tablet and phone, including the empty, loading and error states that are often forgotten." },
+      { "t": "Design systems", "d": "Reusable components, colours, type and spacing rules in Figma. The system I built at Douxl Technologies is reused across 4+ products." },
+      { "t": "E-commerce and booking UX", "d": "Product discovery, checkout and booking steps with less friction. I cut one booking flow from 6 screens to 3." },
+      { "t": "Developer handoff and design QA", "d": "Clear specs for developers, then a check of the finished build against the design. I also write front-end code, so I design what can be built." }
+    ],
+    "steps": [
+      { "t": "Discover", "d": "We talk about your users, your goals and what is not working today. I look at competitors and any feedback you already have." },
+      { "t": "Structure", "d": "Information architecture, user flows and wireframes. We agree on the logic before the look." },
+      { "t": "Design", "d": "High-fidelity UI and a clickable prototype in Figma, built from reusable components." },
+      { "t": "Hand off", "d": "Organised files, developer notes and design QA. If you want, I can build the website too." }
+    ],
+    "workHeading": ["Product design work", "you can open and use."],
+    "work": [
+      { "slug": "the-florist", "note": "End-to-end product design for a luxury flower shop in the UAE, with occasion-based navigation and subscription flows." },
+      { "slug": "taskerz", "note": "Information architecture and the search-to-booking flow for a two-sided service marketplace." },
+      { "slug": "gozowo", "note": "Separate journeys for people booking heavy vehicles and the operators doing the job, with real-time job status." },
+      { "slug": "safer-driver", "note": "A mobile-first booking flow with accessible tap targets for a chauffeur service in Dubai." }
+    ],
+    "faqs": [
+      { "q": "Do you work with clients outside Pakistan?", "a": "Yes. I am based in Lahore (GMT+5) and work remotely. My projects include brands in the UAE, Saudi Arabia and the UK." },
+      { "q": "What is the difference between UI and UX design?", "a": "UX design decides how a product works: the steps, the structure and what happens next. UI design decides how each screen looks and feels. I do both, so the two always match." },
+      { "q": "Can you redesign an existing website or app?", "a": "Yes. I start by finding where people get stuck, then fix the structure and the flow before changing the visual style." },
+      { "q": "How much does a UI/UX design project cost?", "a": "It depends on the number of screens, how much research is needed and whether you also want it built. Send me a short brief with your budget range and I will reply with a clear scope." },
+      { "q": "Which design tools do you use?", "a": "Figma and FigJam for flows, UI, prototypes and design systems, with Photoshop and Illustrator for images and icons. I also use Claude and ChatGPT to speed up research and early ideas." }
+    ]
+  },
+  {
+    "slug": "website-design-development",
+    "id": "development",
+    "name": "Website Design & Development",
+    "title": "Website Designer & Developer in Lahore",
+    "description": "Website designer and developer in Lahore, Pakistan. WordPress, React and Next.js websites, designed in Figma, built responsive and ready for Google.",
+    "h1": ["Website designer & developer", "in Lahore, Pakistan."],
+    "intro": "I design your website and I build it, so nothing gets lost between a designer and a developer. You get a fast, responsive WordPress, React or Next.js website with on-page SEO included.",
+    "offerHeading": ["What is included in", "your website."],
+    "offer": [
+      { "t": "Custom website design", "d": "A design made for your business in Figma, not a ready-made theme with your logo on it. You approve it before I build." },
+      { "t": "WordPress websites", "d": "A good choice when your team wants to edit pages and add content without a developer. I built Perfect Food Industries this way." },
+      { "t": "React and Next.js websites", "d": "For fast, animated or app-like websites. The portfolio you are reading now is built in Next.js." },
+      { "t": "Corporate and service websites", "d": "Clear service pages, trust signals and simple enquiry steps, so visitors know what you do and how to contact you." },
+      { "t": "Responsive on every screen", "d": "Each page is checked on phone, tablet and desktop sizes before launch." },
+      { "t": "On-page SEO", "d": "Page titles, descriptions, headings, internal links, image text and a sitemap, so Google can read and understand your website." }
+    ],
+    "steps": [
+      { "t": "Plan", "d": "We agree on your goals, your pages and the content you have. I turn that into a simple sitemap." },
+      { "t": "Design", "d": "I design the pages in Figma for desktop and phone. You see the real look before development starts." },
+      { "t": "Build", "d": "I build the approved design on WordPress, React or Next.js, then test it on different screens." },
+      { "t": "Launch", "d": "I put the site live with on-page SEO in place. I can also look after content and SEO updates after launch." }
+    ],
+    "workHeading": ["Website projects", "you can visit today."],
+    "work": [
+      { "slug": "perfect-food-industries", "note": "A corporate WordPress website in Pakistan, designed, built and launched by me. I still manage its SEO and content." },
+      { "slug": "momentum-logistics", "note": "A website concept for a Sharjah logistics company, with an interactive 3D globe. Designed and developed by me." },
+      { "slug": "apex-skyline", "note": "Website design for a UAE construction and services company, built around credibility and enquiries." },
+      { "slug": "swiftmep", "note": "Service-page templates and enquiry flows for an MEP services company in the UAE." }
+    ],
+    "faqs": [
+      { "q": "Should I choose WordPress or Next.js?", "a": "Choose WordPress if your team wants to edit pages often in a familiar dashboard. Choose Next.js if speed, animation or custom features matter most. I can build both and will tell you which one fits." },
+      { "q": "Will my website show up on Google?", "a": "I set up the on-page SEO that helps Google find and understand your pages. Nobody can honestly promise a certain position, because ranking also depends on competition, content and links from other websites." },
+      { "q": "Can you redesign my old website?", "a": "Yes. We keep the content and pages that still help you, improve the structure and design, and rebuild it to work well on phones." },
+      { "q": "How much does a website cost?", "a": "The price depends on the number of pages, custom features and whether the content is ready. Tell me your budget range in the contact form and I will suggest what fits it." },
+      { "q": "Do you maintain websites after launch?", "a": "Yes. For Perfect Food Industries, for example, I manage ongoing SEO and content updates." }
+    ]
+  },
+  {
+    "slug": "motion-graphics-video",
+    "id": "motion",
+    "name": "Motion Graphics & Video",
+    "title": "Motion Graphics & 3D Video Ads",
+    "description": "Motion graphics designer in Lahore, Pakistan. 3D and 2D animated video ads, explainers, Reels and TikTok edits with captions and sound design.",
+    "h1": ["Motion graphics designer", "for ads and Reels."],
+    "intro": "I make short videos that explain a product quickly: 3D and 2D animated ads, explainers, app walkthroughs and Reels. I have created 40+ short-form videos for client brands, working from Lahore with clients in other countries.",
+    "offerHeading": ["Videos I can", "make for you."],
+    "offer": [
+      { "t": "3D and 2D animated ads", "d": "Short ads with one clear message and a clear ending. For Safer Driver, I made 12 to 14 second ads that finish on the price and contact details." },
+      { "t": "Explainer videos", "d": "Your service explained in simple steps, with a presenter, with animation, or with both together." },
+      { "t": "App and website walkthroughs", "d": "Your real screens, animated, so people understand the product before they open it. I also design interfaces, so the screens look right." },
+      { "t": "Reels, TikTok and YouTube Shorts", "d": "Vertical 9:16 edits with a strong first second, clean cuts, captions and sound." },
+      { "t": "Kinetic typography", "d": "Moving words timed to the voice or the beat. Useful when people watch without sound." },
+      { "t": "Captions and sound design", "d": "Keyword captions, sound effects and a final mix mastered to -14 LUFS for social platforms." }
+    ],
+    "steps": [
+      { "t": "Message", "d": "We choose one thing the viewer should remember, plus the length, the format and where it will be posted." },
+      { "t": "Storyboard", "d": "I plan the hook, each scene and the ending. You approve the story before animation starts." },
+      { "t": "Animate", "d": "I build the motion or edit your footage. AI can help with first drafts, and I refine every layer by hand." },
+      { "t": "Finish", "d": "Captions, colour, sound effects and mix, exported in the sizes you need, such as 9:16 and 16:9." }
+    ],
+    "workHeading": ["Brands I have made", "videos and ads for."],
+    "work": [
+      { "slug": "taskerz", "note": "3D concept animations and vertical 2D video ads for a service marketplace." },
+      { "slug": "safer-driver", "note": "12 to 14 second 3D and 2D ads for a Dubai chauffeur service, including route-map animations." },
+      { "slug": "hadir-247", "note": "Talking-head explainers with 3D icons and keyword captions, plus a 3D brand campaign, for a Saudi brand." },
+      { "slug": "danyal-editx", "note": "A reusable explainer video series with dark UI dashboards and kinetic typography." }
+    ],
+    "faqs": [
+      { "q": "Can you edit footage I already have?", "a": "Yes. Send me your raw talking-head or product footage and I can cut it, add captions, graphics, B-roll and sound, and prepare it for social media." },
+      { "q": "Which video sizes do you deliver?", "a": "Vertical 9:16 for Reels, TikTok and Shorts, and wide 16:9 for YouTube and websites. If you need another size, tell me at the start so I can plan the layout for it." },
+      { "q": "What is the difference between 2D and 3D animation?", "a": "2D animation is flat, like moving illustrations, maps and text. 3D animation has real depth, light and camera movement. The right one depends on your message, your brand and your budget." },
+      { "q": "How much does a motion graphics video cost?", "a": "It depends on the length, the style and how many versions you need. A simple edit is much less work than a full 3D ad. Send your idea and budget range for a clear scope." },
+      { "q": "Do you use AI to make videos?", "a": "I use AI for first drafts and speed. I then refine timing, captions, colour, sound and branding by hand." }
+    ]
+  },
+  {
+    "slug": "ai-agents-automation",
+    "id": "ai",
+    "name": "AI Agents & Automation",
+    "title": "AI Agent Developer: Claude & OpenAI",
+    "description": "AI agent developer in Lahore, Pakistan. Custom Claude and OpenAI agents, multi-agent workflows and automation for research, design, code and content.",
+    "h1": ["AI agent developer", "Claude & OpenAI."],
+    "intro": "I build custom AI agents that take repeated work off your hands: research, first drafts, code, content and quality checks. I use the same Claude and OpenAI workflows every day in my own projects, from Lahore, Pakistan.",
+    "offerHeading": ["What I can build", "with AI agents."],
+    "offer": [
+      { "t": "Custom Claude and OpenAI agents", "d": "An agent with one clear job, the right instructions and only the tools it needs." },
+      { "t": "Multi-agent workflows", "d": "A lead agent splits a big task between smaller agents that work at the same time, then brings the results together." },
+      { "t": "Claude Code workflows", "d": "Set up project instructions, reusable commands and checks, so AI can help build and update a website or app in a controlled way." },
+      { "t": "Content and video workflows", "d": "First drafts of copy, captions and layered video edits, ready for a person to review and improve." },
+      { "t": "AI chatbots", "d": "A chatbot that answers common questions from the information you approve, and passes the rest to a person." },
+      { "t": "Prompt engineering", "d": "Clear, tested instructions that give more consistent results from Claude and ChatGPT." }
+    ],
+    "steps": [
+      { "t": "Find the task", "d": "We pick one repeated job that takes time and has a clear result. Starting small shows quickly whether AI is worth it." },
+      { "t": "Set the rules", "d": "We decide what the agent may do, what it must never do, and where a person has to approve." },
+      { "t": "Build and test", "d": "I build the agent and test it on real examples from your work, including difficult ones." },
+      { "t": "Hand over", "d": "You get the workflow with simple instructions, so your team knows how to run it and check its output." }
+    ],
+    "workHeading": ["AI-first work", "you can look at."],
+    "work": [
+      { "slug": "zq-portfolio", "note": "This website. I directed Claude Code agents through the design, code, screenshots, video and testing." },
+      { "slug": "korric", "note": "Product discovery and purchase journeys for a riding gear store, with AI-assisted layout and merchandising tests." }
+    ],
+    "faqs": [
+      { "q": "What is an AI agent?", "a": "An AI agent is a program that uses a model such as Claude or ChatGPT to finish a task in several steps. It can read files, use tools and check its own work, while a normal chatbot mostly answers one message at a time." },
+      { "q": "What kind of work can AI agents automate?", "a": "Repeated work with clear rules is the best start: collecting research, sorting information, writing first drafts, preparing content or checking a website. Important decisions should stay with a person." },
+      { "q": "Claude or OpenAI: which one should I use?", "a": "It depends on the task, your current tools and your budget. I work with both, so we can test the same job on each one and choose by the result." },
+      { "q": "Is my data safe with an AI agent?", "a": "We decide at the start what data the agent can see. I keep access as small as possible and check the AI provider's data terms with you before any private information is used." },
+      { "q": "Do you have AI training or certificates?", "a": "Yes. I hold the Claude Code 101 and Claude 101 certificates from Anthropic, both from 2026." }
+    ]
+  }
+]

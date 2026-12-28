@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — Service pages for Google
+- Zain wants people searching for his services to find him, on the free vercel.app address.
+- Four new pages: UI/UX & Product Design, Website Design & Development, Motion Graphics & Video, AI Agents & Automation. Real projects, what you get, process, questions (`content/services.json`).
+- Linked from the home disciplines (the cards open them), the footer and matching case studies. Service and breadcrumb data for Google.
+- Clearer Google titles on Projects, Motion, AI Lab, About and Contact. The sitemap no longer says every page changed at each build.
+
 ## 2026-12-28 — Speed: smooth on every page
 - Zain: the site is slow, lags and gets stuck. Same design, new loading.
 - One manager for all looping clips (`src/lib/player.ts`): 4 play at once (2 on phones, before up to 12), none start while scrolling, far ones are unloaded.

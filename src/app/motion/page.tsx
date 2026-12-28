@@ -8,7 +8,7 @@ import SectionHead from "@/components/SectionHead";
 import { getCapabilities, getMotionTabs, getVideos } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Motion",
+  title: "Motion Graphics & Animation Videos",
   description: "Motion graphics, 2D and 3D animation, kinetic typography, explainers and short-form video by Zain Qasim.",
   alternates: { canonical: "/motion" },
 };

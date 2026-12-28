@@ -3,58 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { BrandPlate, BrowserFrame, PhoneFrame } from "./Devices";
+import { BrandPlate } from "./Devices";
+import ProjectTile, { type TileProject } from "./ProjectTile";
 
-export type ArchiveItem = {
-  slug: string;
-  name: string;
-  type: string;
-  region: string | null;
-  summary: string;
-  accent: string;
-  stage: string;
-  categories: string[];
-  cover: string | null;
-  mobile: string | null;
-  url: string | null;
-  /** Screen recordings of the live site; both play by themselves while on screen. */
-  live: string | null;
-  liveMobile: string | null;
-};
-
-/**
- * One project: a stage in the project's own colour with the real site playing
- * in a browser AND a phone (always both), name underneath.
- */
-function Tile({ p }: { p: ArchiveItem }) {
-  return (
-    <Link href={`/work/${p.slug}`} className="work-tile group" data-cursor="View">
-      <div className="work-stage" style={{ background: p.stage }}>
-        {p.cover ? (
-          <>
-            <div className="work-desk">
-              <BrowserFrame src={p.cover} video={p.live} alt={`${p.name} website`} url={p.url} sizes="(min-width:1024px) 45vw, 80vw" />
-            </div>
-            {p.mobile && (
-              <div className="work-phone">
-                <PhoneFrame src={p.mobile} video={p.liveMobile} alt={`${p.name} on mobile`} sizes="(min-width:1024px) 16vw, 24vw" />
-              </div>
-            )}
-          </>
-        ) : (
-          <p className="work-words">{p.summary}</p>
-        )}
-      </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 className="font-[family-name:var(--ff-display)] text-[clamp(1.6rem,2.4vw,2.4rem)] font-semibold leading-none tracking-[-0.02em] transition-colors group-hover:text-lime">{p.name}</h2>
-          <p className="mt-2.5 text-fg-2">{[p.type, p.region].filter(Boolean).join(" · ")}</p>
-        </div>
-        <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-lg text-ink transition-transform duration-500 group-hover:-rotate-45">→</span>
-      </div>
-    </Link>
-  );
-}
+export type ArchiveItem = TileProject & { accent: string; categories: string[] };
 
 export default function WorkArchive({ items, categories }: { items: ArchiveItem[]; categories: readonly string[] }) {
   const [cat, setCat] = useState("All Work");
@@ -137,7 +89,7 @@ export default function WorkArchive({ items, categories }: { items: ArchiveItem[
           {list.map((p, i) => (
             // An odd count opens with one full-width project, so no row is ever left half empty.
             <li key={p.slug} className={`[animation:page-in_.6s_var(--ease-out)_backwards] ${i === 0 && list.length % 2 ? "work-lead lg:col-span-2" : ""}`} style={{ animationDelay: `${Math.min(i, 6) * 50}ms` }}>
-              <Tile p={p} />
+              <ProjectTile p={p} />
             </li>
           ))}
         </ul>

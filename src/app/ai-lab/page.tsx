@@ -5,7 +5,7 @@ import AgentGraph from "@/components/ai/AgentGraph";
 import SectionHead from "@/components/SectionHead";
 
 export const metadata: Metadata = {
-  title: "AI Lab",
+  title: "AI Lab: My Multi-Agent Workflow",
   description: "How Zain Qasim uses Claude, Claude Code, ChatGPT and custom multi-agent workflows, directed by voice, to design, build and produce video faster.",
   alternates: { canonical: "/ai-lab" },
 };

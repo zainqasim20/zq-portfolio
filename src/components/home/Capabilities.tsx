@@ -1,7 +1,19 @@
 import Image from "next/image";
+import Link from "next/link";
 import AutoVideo from "@/components/media/AutoVideo";
 import SectionHead from "@/components/SectionHead";
-import type { Capabilities as Caps, Project } from "@/lib/content";
+import type { Capabilities as Caps, Project, Service } from "@/lib/content";
+
+/** The whole card opens its service page; the arrow shows it can be clicked. */
+function Open({ service, dark = false }: { service?: Service; dark?: boolean }) {
+  if (!service) return null;
+  return (
+    <Link href={`/services/${service.slug}`} className="absolute inset-0 z-20 rounded-[32px] -outline-offset-4">
+      <span className="sr-only">{service.name}</span>
+      <span aria-hidden className={`absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full transition-transform duration-500 group-hover:-rotate-45 md:right-5 md:top-5 md:h-11 md:w-11 md:text-lg ${dark ? "bg-ink text-[#f2f2ee]" : "bg-accent text-ink"}`}>→</span>
+    </Link>
+  );
+}
 
 /**
  * Four disciplines as a bento grid (tiles of different sizes, each with a real
@@ -9,8 +21,9 @@ import type { Capabilities as Caps, Project } from "@/lib/content";
  * development = wide tile with a live site; AI agents = animated agent map;
  * Motion = a showcase clip playing edge to edge. A moving strip of tools below.
  */
-export default function Capabilities({ caps, projects }: { caps: Caps; projects: Project[] }) {
+export default function Capabilities({ caps, projects, services }: { caps: Caps; projects: Project[]; services: Service[] }) {
   const s = Object.fromEntries(caps.services.map((x) => [x.id, x]));
+  const page = (id: string) => services.find((x) => x.id === id);
   const phones = projects.filter((p) => p.screenshots.mobile[0]).slice(0, 3).map((p) => p.screenshots.mobile[0]);
   const site = projects.find((p) => p.live?.desktop && /momentum/.test(p.slug)) ?? projects.find((p) => p.live?.desktop);
   const clip = projects.flatMap((p) => p.videos).find((v) => v.preview && v.aspect === "16:9");
@@ -60,6 +73,7 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
                 </div>
               ))}
             </div>
+            <Open service={page("design")} dark />
           </article>
 
           {/* Website development — wide tile */}
@@ -80,6 +94,7 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
                 </div>
               </div>
             )}
+            <Open service={page("development")} />
           </article>
 
           {/* Motion & video — clip edge to edge */}
@@ -94,9 +109,10 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
                 <p className="mt-2 text-sm text-white/75">{s.motion?.items.slice(0, 3).join(" · ")}</p>
               </div>
             </div>
+            <Open service={page("motion")} />
           </article>
           {/* AI agents */}
-          <article className="relative overflow-hidden rounded-[32px] border border-line bg-[#0b0b0b] p-7 text-[#f2f2ee]" data-reveal style={{ ["--d" as string]: 160 }}>
+          <article className="group relative overflow-hidden rounded-[32px] border border-line bg-[#0b0b0b] p-7 text-[#f2f2ee]" data-reveal style={{ ["--d" as string]: 160 }}>
             <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.ai?.number}</span>
             <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em]">{s.ai?.title}</h3>
             <svg viewBox="0 0 320 200" className="mt-4 w-full" aria-hidden>
@@ -124,6 +140,7 @@ export default function Capabilities({ caps, projects }: { caps: Caps; projects:
               <text x="160" y="97" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#080808" fontFamily="var(--ff-body)">VOICE</text>
               <text x="160" y="108" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#080808" fontFamily="var(--ff-body)">BRIEF</text>
             </svg>
+            <Open service={page("ai")} />
           </article>
 
         </div>

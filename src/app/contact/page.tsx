@@ -8,7 +8,7 @@ import { getProfile } from "@/lib/content";
 import { WHATSAPP_FILLED } from "@/lib/whatsapp-icon";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact: Start a Project",
   description: "Start a project with Zain Qasim: product design, websites, AI automation or motion. Email, WhatsApp or the contact form.",
   alternates: { canonical: "/contact" },
 };

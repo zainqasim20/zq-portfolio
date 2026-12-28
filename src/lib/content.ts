@@ -54,6 +54,24 @@ export type Capabilities = {
   tools: { group: string; items: string[] }[];
 };
 
+/** One page under /services (content/services.json). `id` matches a service in capabilities.json. */
+export type Service = {
+  slug: string;
+  id: string;
+  name: string;
+  /** Google title (the site adds the name after it) and description. */
+  title: string;
+  description: string;
+  h1: [string, string];
+  intro: string;
+  offerHeading: [string, string];
+  offer: { t: string; d: string }[];
+  steps: { t: string; d: string }[];
+  workHeading: [string, string];
+  work: { slug: string; note: string }[];
+  faqs: { q: string; a: string }[];
+};
+
 export type ProjectVideo = {
   src: string;
   poster?: string;
@@ -129,6 +147,9 @@ export const getExperience = () => readJSON<Experience[]>("experience.json");
 export const getEducation = () => readJSON<Education>("education.json");
 export const getCapabilities = () => readJSON<Capabilities>("capabilities.json");
 
+export const getServices = () => readJSON<Service[]>("services.json");
+export const getService = (slug: string) => getServices().find((s) => s.slug === slug) ?? null;
+
 /** A video whose file or poster was never uploaded stays hidden, so nothing on the site is broken. */
 const uploaded = (v: { src: string; poster?: string }) =>
   [v.src, v.poster].every((f) => !f || /^https?:/.test(f) || fs.existsSync(path.join(process.cwd(), "public", f)));
@@ -146,6 +167,21 @@ export function getProjects(): Project[] {
 export function getProject(slug: string) {
   return getProjects().find((p) => p.slug === slug) ?? null;
 }
+
+/** What a project tile needs (components/work/ProjectTile.tsx). */
+export const toTile = (p: Project) => ({
+  slug: p.slug,
+  name: p.name,
+  type: p.type,
+  region: p.region,
+  summary: p.summary,
+  stage: p.stage,
+  cover: p.cover,
+  mobile: p.screenshots.mobile[0] ?? null,
+  url: p.url,
+  live: p.live?.desktop ?? null,
+  liveMobile: p.live?.mobile ?? null,
+});
 
 export const getMotionTabs = () => readJSON<MotionTab[]>("motion-tabs.json");
 

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import SplitLines from "@/components/motion/SplitLines";
 import { BrandPlate, BrowserFrame, PhoneFrame } from "@/components/work/Devices";
 import ProjectVideos from "@/components/media/ProjectVideos";
-import { getProject, getProjects } from "@/lib/content";
+import { getProject, getProjects, getServices } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -53,6 +53,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const i = all.findIndex((x) => x.slug === p.slug);
   const next = all[(i + 1) % all.length];
   const related = all.filter((x) => x.slug !== p.slug && x.categories.some((c) => p.categories.includes(c))).slice(0, 3);
+  const services = getServices().filter((s) => s.work.some((w) => w.slug === p.slug));
   const meta = siteMeta(p.slug);
   const desk = p.screenshots.desktop;
   const mob = p.screenshots.mobile;
@@ -149,6 +150,20 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ))}
           </ul>
         </Row>
+
+        {services.length > 0 && (
+          <Row label="Need something like this?">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="link-u t-h3">
+                    {s.name} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Row>
+        )}
 
         {meta && meta.colors.length > 0 && (
           <Row label="Brand on the live site">
