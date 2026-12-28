@@ -6,7 +6,7 @@ export const HIDE_OVERLAYS = `
   [class*="whatsapp" i][class*="float" i],[class*="wa-chat" i],[id*="chat-widget" i],
   iframe[src*="tawk"],iframe[title*="chat" i],[class*="intercom" i],#hubspot-messages-iframe-container,
   .modal-backdrop,[aria-modal="true"]{display:none !important;visibility:hidden !important}
-  html,body{overflow:auto !important}
+  html{overflow:hidden auto !important} body{overflow:clip visible !important}
   *{scroll-behavior:auto !important}`;
 
 // Hide floating widgets (chat bubbles, back-to-top) and centred modals that
@@ -25,7 +25,8 @@ export async function hideFloaters(page) {
       const label = String(el.className) + " " + el.id;
       const modal =
         r.width > vw * 0.5 && r.height > vh * 0.3 &&
-        (r.top > 0 || (cs.position === "fixed" && /modal|popup|overlay|dialog|app-bar|deeplink|download|newsletter|subscribe|promo/i.test(label)));
+        cs.position === "fixed" && // a big sticky block is a scroll section of the page, not a pop-up
+        (r.top > 0 || (/modal|popup|overlay|dialog|app-bar|deeplink|download|newsletter|subscribe|promo/i.test(label)));
       const bottomBar = r.bottom >= vh - 2 && r.height < vh * 0.2 && cs.position === "fixed";
       if (small || modal || (bottomBar && /cookie|consent|app|download|banner/i.test(el.className + el.id + el.textContent.slice(0, 200)))) {
         el.style.setProperty("display", "none", "important");

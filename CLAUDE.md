@@ -112,8 +112,8 @@ reply in English, in simple words.**
    and is the one place where a sticky scroll section is wanted.
    2026-12-28: SPEED FIRST. He found the site slow and stuck. It must never lag
    on any page, also with many more videos and animations. Follow the Speed
-   rules in `docs/ANIMATION_GUIDELINES.md` for everything new, and check
-   scrolling on a phone size before publishing.
+   rules in `docs/ANIMATION_GUIDELINES.md` for everything new, and run
+   `scripts/speed-check.mjs` (desktop and phone size) before publishing.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from
@@ -137,6 +137,7 @@ python scripts/hero-video.py w l j out         # hero walk-in video (steps are a
 node scripts/refresh-live.mjs [slug]          # check live sites, re-record changed ones (runs daily on GitHub)
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
+node scripts/speed-check.mjs http://localhost:3100 1440 /,/work   # is scrolling smooth? (needs a production build running)
 node scripts/qa-screens.mjs http://localhost:3000 --pages /,/work --widths 390,1440 --full
 cd video-studio && node scripts/render.mjs <slug>   # render showcase videos (MP4)
 ```
