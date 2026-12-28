@@ -12,11 +12,12 @@ export default function Home() {
   const p = getProfile();
   const projects = getProjects();
   const featured = projects.filter((x) => x.featured).slice(0, 4);
+  const others = projects.filter((x) => !featured.includes(x) && x.screenshots.desktop[0]);
 
   return (
     <div className="relative z-[1]">
       <Hero p={p} projectCount={projects.length} />
-      <SelectedWork projects={featured} total={projects.length} />
+      <SelectedWork projects={featured} others={others} total={projects.length} />
       <Band />
       <Capabilities caps={getCapabilities()} projects={featured} />
     </div>

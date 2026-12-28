@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — Home projects cut like a reel
+- Zain shared a travel reel. "Work that shipped, for real brands." is now "Now Live": the title opens from the centre to both sides, the four projects flash in behind it one by one (full height, live site on each phone), and the title flashes out.
+- Next scroll: one half comes from the top, one from the bottom, they close over the projects, and letters shuffle into "See more projects" (opens /work), between two moving rows of the other projects.
+- Works both ways, on phones too (2 x 2); plain static version for reduced motion. The old open scenes were removed.
+
 ## 2026-12-26 — WhatsApp button
 - Filled white icon, black ring removed.
 - About heading: "bring it to life." on one line.

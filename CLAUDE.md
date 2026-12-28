@@ -106,6 +106,10 @@ reply in English, in simple words.**
    on his photo always needs a visible source on the lit side: home = hanging tube
    that flickers with the light on him (`.hero-lamp`, `.lit`); About = lime light
    from the right wall (he rejected the tube there).
+   2026-12-28: home projects section copies a travel reel he shared (title opens
+   from the centre, projects flash in one by one, top and bottom halves close,
+   letters shuffle into "See more projects"). This replaces the open "scenes"
+   and is the one place where a sticky scroll section is wanted.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from
