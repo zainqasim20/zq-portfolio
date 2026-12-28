@@ -57,7 +57,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: s.name, item: url },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+        { "@type": "ListItem", position: 3, name: s.name, item: url },
       ],
     },
   ];
@@ -144,6 +145,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <nav className="wrap border-t border-line py-12 md:py-16" aria-label="Other services">
         <h2 className="t-label text-fg-3">Other services</h2>
         <ul className="mt-6 flex flex-wrap gap-3">
+          <li>
+            <Link href="/services" className="t-h3 block rounded-full bg-accent px-6 py-3 text-ink">
+              All services
+            </Link>
+          </li>
           {others.map((o) => (
             <li key={o.slug}>
               <Link href={`/services/${o.slug}`} className="t-h3 block rounded-full border border-line-strong px-6 py-3 transition-colors hover:border-lime hover:text-lime">

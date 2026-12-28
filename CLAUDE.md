@@ -117,7 +117,8 @@ reply in English, in simple words.**
    2026-12-28: GOOGLE. He wants to be found for his services on the free
    vercel.app address (no domain purchase). Four service pages in
    `content/services.json`; new content must be SEO friendly and true (see
-   UPDATE_WORKFLOW).
+   UPDATE_WORKFLOW). "Services" is in every menu: new content must be easy to
+   find from the menu or home page, and tell him where to look.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

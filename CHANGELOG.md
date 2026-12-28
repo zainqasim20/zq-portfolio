@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 — Services in the menu
+- Zain did not notice the new service pages, so "Services" is now in the navbar, the phone menu and the phone tab bar.
+- New Services page: four cards with real work playing on top, each opens its service page.
+
 ## 2026-12-28 — Service pages for Google
 - Zain wants people searching for his services to find him, on the free vercel.app address.
 - Four new pages: UI/UX & Product Design, Website Design & Development, Motion Graphics & Video, AI Agents & Automation. Real projects, what you get, process, questions (`content/services.json`).

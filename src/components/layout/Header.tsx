@@ -45,7 +45,7 @@ export default function Header({ cv }: { cv: string }) {
       <header
         className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled && !open ? "is-scrolled" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6 md:gap-3 lg:gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
             <Monogram size={34} title="" className="text-fg" />
           </Link>
@@ -56,7 +56,7 @@ export default function Header({ cv }: { cv: string }) {
                 key={n.href}
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
-                className="glass-btn px-3 py-2.5 text-[0.92rem] font-semibold leading-none lg:px-4"
+                className="glass-btn whitespace-nowrap px-2 py-2.5 text-[0.85rem] lg:text-[0.92rem] font-semibold leading-none lg:px-4"
               >
                 {n.label}
               </Link>
@@ -64,7 +64,7 @@ export default function Header({ cv }: { cv: string }) {
           </nav>
 
           <div className="flex items-center gap-2 md:justify-self-end">
-            <a href={cv} download className="btn btn-primary !min-h-[44px] !rounded-[14px] !px-4 text-[0.9rem] !font-bold lg:!px-5">
+            <a href={cv} download className="btn btn-primary whitespace-nowrap !min-h-[44px] !rounded-[14px] !px-4 text-[0.9rem] !font-bold lg:!px-5">
               Download CV <span aria-hidden>↓</span>
             </a>
             <button

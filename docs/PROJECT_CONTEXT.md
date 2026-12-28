@@ -24,10 +24,10 @@ Audience: international clients, recruiters, freelance leads.
   0 ZQ → 1 design layers → 2 code lines → 3 AI node network → 4 film-frame
   carousel → 5 ZQ reassembled. Sections opt in with `data-scene="n"`;
   `data-scene-hide` fades it out under full-width content.
-- **Navigation:** Work · Motion · AI Lab · About · Contact + Download CV.
+- **Navigation:** Projects · Services · Motion · AI Lab · About · Contact + Download CV.
 - **Routes:** `/`, `/work`, `/work/[slug]`, `/motion`, `/ai-lab`, `/about`, `/contact`,
-  `/services/[slug]` (4 pages for Google, linked from the home disciplines, the
-  footer and the case studies; not in the navbar).
+  `/services` (all four, in every menu), `/services/[slug]` (one page each, also
+  linked from the home disciplines, the footer and the case studies).
 
 ## Architecture
 
