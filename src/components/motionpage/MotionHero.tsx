@@ -6,14 +6,14 @@ import OutlineWord from "@/components/motion/OutlineWord";
  * so they never sync. Pure CSS; static under reduced motion.
  */
 const SHAPES = [
-  { k: "ring", x: "6%", y: "18%", s: 90, d: 9, tx: "30px", ty: "-40px", r: "40deg" },
-  { k: "pill", x: "82%", y: "12%", s: 120, d: 11, tx: "-40px", ty: "30px", r: "-25deg" },
-  { k: "star", x: "70%", y: "64%", s: 70, d: 7, tx: "-30px", ty: "-50px", r: "120deg" },
-  { k: "square", x: "14%", y: "70%", s: 64, d: 13, tx: "50px", ty: "20px", r: "70deg" },
-  { k: "dot", x: "46%", y: "8%", s: 22, d: 5, tx: "20px", ty: "40px", r: "0deg" },
-  { k: "play", x: "90%", y: "46%", s: 76, d: 10, tx: "-20px", ty: "-30px", r: "-30deg" },
-  { k: "dot", x: "28%", y: "88%", s: 16, d: 6, tx: "-40px", ty: "-20px", r: "0deg" },
-  { k: "ring", x: "56%", y: "86%", s: 46, d: 8, tx: "30px", ty: "-30px", r: "-60deg" },
+  { k: "ring", x: "6%", y: "18%", m: ["4%", "13%"], s: 90, d: 9, tx: "30px", ty: "-40px", r: "40deg" },
+  { k: "pill", x: "82%", y: "12%", m: ["78%", "13%"], s: 120, d: 11, tx: "-40px", ty: "30px", r: "-25deg" },
+  { k: "star", x: "70%", y: "64%", m: ["82%", "82%"], s: 70, d: 7, tx: "-30px", ty: "-50px", r: "120deg" },
+  { k: "square", x: "14%", y: "70%", m: ["7%", "82%"], s: 64, d: 13, tx: "50px", ty: "20px", r: "70deg" },
+  { k: "dot", x: "46%", y: "8%", m: ["46%", "15%"], s: 22, d: 5, tx: "20px", ty: "40px", r: "0deg" },
+  { k: "play", x: "90%", y: "46%", m: ["60%", "11%"], s: 76, d: 10, tx: "-20px", ty: "-30px", r: "-30deg" },
+  { k: "dot", x: "28%", y: "88%", m: ["34%", "92%"], s: 16, d: 6, tx: "-40px", ty: "-20px", r: "0deg" },
+  { k: "ring", x: "56%", y: "86%", m: ["58%", "88%"], s: 46, d: 8, tx: "30px", ty: "-30px", r: "-60deg" },
 ];
 
 function Shape({ k, s }: { k: string; s: number }) {
@@ -37,13 +37,13 @@ function Shape({ k, s }: { k: string; s: number }) {
 export default function MotionHero() {
   const word = "MOTION";
   return (
-    <section className="hero-load relative flex min-h-[86svh] flex-col justify-center overflow-hidden pt-[var(--header-h)]" aria-labelledby="motion-title">
+    <section className="hero-load relative flex min-h-[64svh] md:min-h-[86svh] flex-col justify-center overflow-hidden pt-[var(--header-h)]" aria-labelledby="motion-title">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {SHAPES.map((sh, i) => (
           <span
             key={i}
-            className="float-shape absolute"
-            style={{ left: sh.x, top: sh.y, ["--d" as string]: `${sh.d}s`, ["--x" as string]: sh.tx, ["--y" as string]: sh.ty, ["--r" as string]: sh.r, animationDelay: `${-i * 1.3}s` }}
+            className="float-shape absolute left-[var(--mx)] top-[var(--my)] max-md:scale-75 md:left-[var(--dx)] md:top-[var(--dy)]"
+            style={{ ["--mx" as string]: sh.m[0], ["--my" as string]: sh.m[1], ["--dx" as string]: sh.x, ["--dy" as string]: sh.y, ["--d" as string]: `${sh.d}s`, ["--x" as string]: sh.tx, ["--y" as string]: sh.ty, ["--r" as string]: sh.r, animationDelay: `${-i * 1.3}s` }}
           >
             <Shape k={sh.k} s={sh.s} />
           </span>
@@ -64,7 +64,7 @@ export default function MotionHero() {
         <p className="mx-auto mt-5 max-w-[52ch] text-fg-2" data-reveal style={{ ["--d" as string]: 650 }}>
           Motion graphics, 3D, explainers, ads and kinetic typography. 9:16 for social, 16:9 for the web, mastered to -14 LUFS.
         </p>
-        <a href="#ai-lab" className="t-label mt-10 inline-flex flex-col items-center gap-2 text-fg-3" data-reveal style={{ ["--d" as string]: 800 }}>
+        <a href="#ai-lab" className="t-label mt-10 inline-flex max-md:hidden flex-col items-center gap-2 text-fg-3" data-reveal style={{ ["--d" as string]: 800 }}>
           Scroll
           <span className="relative block h-10 w-px overflow-hidden bg-line-strong">
             <span className="absolute inset-x-0 top-0 h-1/2 bg-fg [animation:scrollcue_1.6s_var(--ease-in-out)_infinite]" />

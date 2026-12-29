@@ -25,7 +25,7 @@ export default function MotionPage() {
 
       <AILab />
 
-      <section className="wrap scroll-mt-[var(--header-h)] border-t border-line py-14 md:py-20" id="videos">
+      <section className="wrap scroll-mt-[var(--header-h)] border-t border-line py-10 md:py-20" id="videos">
         <SectionHead index="02" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">They play here without sound. Click one to watch it properly.</p>} />
         <div className="mt-8 md:mt-12">
           <Suspense>

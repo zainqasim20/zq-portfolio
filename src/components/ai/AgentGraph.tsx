@@ -26,32 +26,33 @@ const EDGES: [string, string][] = [
 
 const COLOR: Record<Node["kind"], string> = { io: "#edede8", core: "#c8ff3d", agent: "#c8ff3d", check: "#a3a39d", human: "#edede8" };
 
-export default function AgentGraph() {
-  const [active, setActive] = useState("main");
-  const by = Object.fromEntries(NODES.map((n) => [n.id, n]));
-  const lit = new Set(EDGES.filter(([a, b]) => a === active || b === active).flat());
+/** Phones: the same map standing upright, so all of it fits without sideways scrolling. */
+const UP: Record<string, [number, number]> = { voice: [195, 32], main: [195, 122], research: [39, 238], design: [117, 238], dev: [195, 238], video: [273, 238], content: [351, 238], qa: [70, 378], human: [195, 378], ship: [320, 378] };
+const SHORT: Record<string, string> = { design: "Design", dev: "Code", video: "Video" };
 
+function Map({ up = false, active, pick, className }: { up?: boolean; active: string; pick: (id: string) => void; className: string }) {
+  const nodes = Object.fromEntries(NODES.map((n) => [n.id, n]));
+  const at = (id: string): [number, number] => (up ? UP[id] : [nodes[id].x, nodes[id].y]);
+  const lit = new Set(EDGES.filter(([a, b]) => a === active || b === active).flat());
+  const edge = up ? "edge-up" : "edge";
+  const k = up ? 0.68 : 1;
   return (
-    <div className="grid-12 gap-y-10">
-      <div className="col-span-12 lg:col-span-8">
-        {/* no data-lenis-prevent here: it made page scrolling jerky over the diagram */}
-        <div className="relative overflow-x-auto rounded-[14px] border border-line bg-bg-2 lg:overflow-hidden">
-          <svg viewBox="0 0 1210 520" className="block min-w-[760px]" role="img" aria-label="Diagram of the AI workflow, from voice input through agents, checks and human review to delivery">
+          <svg viewBox={up ? "0 0 390 428" : "0 0 1210 520"} className={className} role="img" aria-label="Diagram of the AI workflow, from voice input through agents, checks and human review to delivery">
             <defs>
               {/* userSpaceOnUse: a box-relative gradient does not paint on perfectly straight lines */}
-              <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1210" y2="0">
+              <linearGradient id={edge} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={up ? 0 : 1210} y2={up ? 452 : 0}>
                 <stop offset="0" stopColor="#c8ff3d" stopOpacity=".55" />
                 <stop offset="1" stopColor="#c8ff3d" stopOpacity=".95" />
               </linearGradient>
             </defs>
             {EDGES.map(([a, b]) => {
-              const A = by[a], B = by[b];
-              const mx = (A.x + B.x) / 2;
-              const d = `M${A.x},${A.y} C${mx},${A.y} ${mx},${B.y} ${B.x},${B.y}`;
+              const [ax, ay] = at(a), [bx, by] = at(b);
+              const mx = (ax + bx) / 2, my = (ay + by) / 2;
+              const d = up && ay !== by ? `M${ax},${ay} C${ax},${my} ${bx},${my} ${bx},${by}` : `M${ax},${ay} C${mx},${ay} ${mx},${by} ${bx},${by}`;
               const on = active === a || active === b;
               return (
                 <g key={a + b}>
-                  <path d={d} fill="none" stroke={on ? "url(#edge)" : "#2a2e36"} strokeWidth={on ? 2 : 1.2} className="transition-all duration-500" />
+                  <path d={d} fill="none" stroke={on ? `url(#${edge})` : "#2a2e36"} strokeWidth={on ? 2 : 1.2} className="transition-all duration-500" />
                   <circle r="3" fill={on ? "#c8ff3d" : "#4b5160"}>
                     <animateMotion dur={`${2.4 + (a.length % 3) * 0.6}s`} repeatCount="indefinite" path={d} />
                   </circle>
@@ -61,39 +62,54 @@ export default function AgentGraph() {
             {NODES.map((n) => {
               const on = n.id === active;
               const near = lit.has(n.id);
+              const [x, y] = at(n.id);
+              const beside = up && (n.id === "voice" || n.id === "main"); // a line leaves downwards there
               return (
                 <g
                   key={n.id}
-                  transform={`translate(${n.x},${n.y})`}
+                  transform={`translate(${x},${y})`}
                   className="cursor-pointer outline-none"
                   tabIndex={0}
                   role="button"
                   aria-pressed={on}
                   aria-label={n.label}
-                  onClick={() => setActive(n.id)}
-                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setActive(n.id))}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setActive(n.id)}
+                  onClick={() => pick(n.id)}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick(n.id))}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && pick(n.id)}
                 >
                   {/* fixed hover area; nothing that grows or pulses may catch the pointer */}
-                  <circle r="40" fill="transparent" />
+                  <circle r={up ? 36 : 40} fill="transparent" />
                   <g className="pointer-events-none">
-                  <circle r={on ? 30 : 24} fill="#0f0f0f" stroke={COLOR[n.kind]} strokeOpacity={on || near ? 1 : 0.35} strokeWidth={on ? 2 : 1.2} className="transition-all duration-300" />
-                  {on && <circle r="40" fill="none" stroke={COLOR[n.kind]} strokeOpacity=".25"><animate attributeName="r" values="34;42;34" dur="2.4s" repeatCount="indefinite" /></circle>}
+                  <circle r={(on ? 30 : 24) * k} fill="#0f0f0f" stroke={COLOR[n.kind]} strokeOpacity={on || near ? 1 : 0.35} strokeWidth={on ? 2 : 1.2} className="transition-all duration-300" />
+                  {on && <circle r={40 * k} fill="none" stroke={COLOR[n.kind]} strokeOpacity=".25"><animate attributeName="r" values={up ? "23;28;23" : "34;42;34"} dur="2.4s" repeatCount="indefinite" /></circle>}
                   <circle r="5" fill={COLOR[n.kind]} />
-                  <text y={n.y > 400 ? 52 : n.y < 100 ? -40 : 52} textAnchor="middle" fill={on ? "#f4f1ea" : "#aeacb6"} fontSize="15" fontFamily="var(--ff-body)" fontWeight={on ? 600 : 400}>
-                    {n.label}
+                  <text x={beside ? 28 : 0} y={beside ? 4 : up ? 35 : n.y > 400 ? 52 : n.y < 100 ? -40 : 52} textAnchor={beside ? "start" : "middle"} fill={on ? "#f4f1ea" : "#aeacb6"} fontSize={up ? 12.5 : 15} fontFamily="var(--ff-body)" fontWeight={on ? 600 : 400}>
+                    {(up && SHORT[n.id]) || n.label}
                   </text>
                   </g>
                 </g>
               );
             })}
           </svg>
+  );
+}
+
+export default function AgentGraph() {
+  const [active, setActive] = useState("main");
+
+  return (
+    <div className="grid-12 gap-y-4 md:gap-y-10">
+      <div className="col-span-12 lg:col-span-8">
+        {/* no data-lenis-prevent here: it made page scrolling jerky over the diagram */}
+        <div className="relative overflow-x-auto rounded-[14px] border border-line bg-bg-2 lg:overflow-hidden">
+          <Map className="hidden min-w-[760px] md:block" active={active} pick={setActive} />
+          <Map up className="block w-full md:hidden" active={active} pick={setActive} />
         </div>
-        <p className="t-label mt-3 text-fg-3">Illustrative diagram · Select a step to learn more</p>
+        <p className="t-label mt-3 text-fg-3 max-md:hidden">Illustrative diagram · Select a step to learn more</p>
       </div>
 
       <div className="col-span-12 lg:col-span-4" aria-live="polite">
-        <div className="sticky top-[calc(var(--header-h)+24px)] rounded-[14px] border border-line p-7">
+        <div className="sticky top-[calc(var(--header-h)+24px)] rounded-[14px] border border-line p-5 md:p-7">
           {/* All texts share one grid cell, so the card is always as tall as the longest and never jumps. */}
           <div className="grid">
             {NODES.map((n) => (
@@ -101,9 +117,9 @@ export default function AgentGraph() {
                 <p className="t-label" style={{ color: COLOR[n.kind] }}>
                   {n.kind === "human" ? "You are here: the human" : n.kind === "agent" ? "Sub-agent" : n.kind === "core" ? "Orchestrator" : n.kind === "check" ? "Automated check" : "Input / output"}
                 </p>
-                <h3 className="t-h2 mt-3">{n.label}</h3>
-                <p className="mt-4 text-fg-2">{n.text}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <h3 className="t-h2 mt-2 md:mt-3">{n.label}</h3>
+                <p className="mt-2.5 text-fg-2 md:mt-4">{n.text}</p>
+                <ul className="mt-4 flex flex-wrap gap-2 md:mt-6">
                   {n.tools.map((t) => (
                     <li key={t} className="rounded-full bg-surface px-3 py-1.5 text-sm text-fg-2">
                       {t}
@@ -113,7 +129,7 @@ export default function AgentGraph() {
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Steps">
+          <div className="mt-8 hidden flex-wrap gap-2 md:flex" role="group" aria-label="Steps">
             {NODES.map((n) => (
               <button
                 key={n.id}

@@ -64,16 +64,17 @@ export default function TypedIntro({ lines }: { lines: string[] }) {
         ))}
         <span className="absolute -top-6 left-0 rounded-[4px] bg-[#ff7ab6] px-1.5 py-0.5 text-[10px] font-bold text-ink">Zain · {picked ? "editing" : done ? "reading" : "typing"}</span>
         {/* every sentence lies invisibly in the same cell, so the box always fits the longest one and nothing below it moves */}
-        <div className="grid text-[clamp(0.95rem,1.15vw,1.1rem)] leading-relaxed text-fg">
+        <div className="grid text-[clamp(0.9rem,1.15vw,1.1rem)] leading-snug md:leading-relaxed text-fg">
           {lines.map((t) => (
             <p key={t} className="invisible col-start-1 row-start-1">{t}</p>
           ))}
           <p className="col-start-1 row-start-1">
             <span className={`box-decoration-clone transition-colors duration-200 ${picked ? "bg-[#ff7ab6] text-ink" : ""}`}>{text.slice(0, n)}</span>
-            {!picked && <span className={`ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-[#ff7ab6] ${done ? "[animation:blink_1s_steps(2)_infinite]" : ""}`} />}
+            {/* takes no width, so it can never push the box one line taller */}
+            {!picked && <span className="relative"><span className={`absolute left-0.5 top-[0.1em] h-[1.1em] w-[2px] bg-[#ff7ab6] ${done ? "[animation:blink_1s_steps(2)_infinite]" : ""}`} /></span>}
           </p>
         </div>
-        <span className="absolute -bottom-6 right-2 rounded-[4px] bg-[#b69cff] px-1.5 py-0.5 text-[10px] font-bold text-ink">Satoshi · 18</span>
+        <span className="absolute -bottom-6 right-20 md:right-2 rounded-[4px] bg-[#b69cff] px-1.5 py-0.5 text-[10px] font-bold text-ink">Satoshi · 18</span>
       </div>
     </div>
   );

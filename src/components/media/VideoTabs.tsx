@@ -67,7 +67,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
   return (
     <>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div ref={bar} role="tablist" aria-label="Kinds of video" className="flex flex-wrap gap-2">
+      <div ref={bar} role="tablist" aria-label="Kinds of video" className="flex flex-wrap gap-1.5 md:gap-2">
         {list.map((t, i) => {
           const on = t.id === tab.id;
           return (
@@ -81,7 +81,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
               tabIndex={on ? 0 : -1}
               onClick={() => pick(i)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-300 md:px-5 md:text-base ${on ? "bg-accent text-ink" : "bg-fg/[0.06] text-fg-2 hover:bg-fg/[0.12] hover:text-fg"}`}
+              className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-[0.82rem] font-semibold transition-colors duration-300 md:px-5 md:text-base ${on ? "bg-accent text-ink" : "bg-fg/[0.06] text-fg-2 hover:bg-fg/[0.12] hover:text-fg"}`}
             >
               {t.label}
             </button>

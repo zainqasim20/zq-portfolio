@@ -22,7 +22,7 @@ export default function WorkPage() {
         lines={["Every project,", <span key="b" className="serif">in one place.</span>]}
         intro={<>Work I have already done for real brands. Each one opens a case study with what I actually did. Need something made? <Link href="/services" className="link-u text-fg">See my services →</Link></>}
       />
-      <section className="wrap pb-16 md:pb-24">
+      <section className="wrap pb-10 md:pb-24">
         <WorkArchive items={items} tabs={Object.keys(WORK_TABS)} />
       </section>
     </div>

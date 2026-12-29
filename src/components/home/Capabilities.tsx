@@ -34,11 +34,11 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
     <div className="relative z-10">
       <span className={`font-[family-name:var(--ff-display)] text-sm font-semibold ${dark ? "text-ink/60" : "text-lime"}`}>{s[id]?.number}</span>
       <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[clamp(1.6rem,2.4vw,2.4rem)] font-semibold leading-[1] tracking-[-0.02em]">{s[id]?.title}</h3>
-      <p className={`mt-3 max-w-[40ch] text-[0.95rem] leading-relaxed ${dark ? "text-ink/75" : "text-fg-2"}`}>{s[id]?.text}</p>
+      <p className={`mt-2 max-w-[40ch] text-[0.95rem] leading-snug md:mt-3 md:leading-relaxed ${dark ? "text-ink/75" : "text-fg-2"}`}>{s[id]?.text}</p>
     </div>
   );
   const Tags = ({ id, dark = false }: { id: string; dark?: boolean }) => (
-    <ul className="relative z-10 mt-4 flex flex-wrap gap-1.5">
+    <ul className="relative z-10 mt-3 flex flex-wrap gap-1.5 md:mt-4">
       {s[id]?.items.slice(0, 3).map((it) => (
         <li key={it} className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${dark ? "bg-ink/10 text-ink" : "bg-surface-2 text-fg-2"}`}>
           {it}
@@ -48,7 +48,7 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
   );
 
   return (
-    <section className="relative z-10 py-14 md:py-20" aria-labelledby="caps-title">
+    <section className="relative z-10 py-10 md:py-20" aria-labelledby="caps-title">
       <div className="wrap">
         <SectionHead
           index="02"
@@ -57,13 +57,13 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
           aside={<p className="max-w-[40ch]">Designs that are easy to build, builds that are easy to animate, and AI agents that speed up all three.</p>}
         />
 
-        <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-4 md:grid-rows-[340px_300px]">
+        <div className="mt-6 grid gap-3 md:mt-14 md:gap-4 md:grid-cols-4 md:grid-rows-[340px_300px]">
           {/* Product & UX — big lime tile */}
-          <article className="group relative overflow-hidden rounded-[32px] bg-accent p-7 text-ink md:col-span-2 md:row-span-2 md:p-9" data-reveal>
+          <article className="group relative overflow-hidden rounded-[32px] bg-accent p-5 text-ink md:col-span-2 md:row-span-2 md:p-9" data-reveal>
             <span aria-hidden className="absolute inset-0 opacity-20 [background-image:radial-gradient(#080808_1px,transparent_1px)] [background-size:16px_16px]" />
             <Head id="design" dark />
             <Tags id="design" dark />
-            <div aria-hidden className="relative mt-8 flex h-[260px] items-end justify-center gap-4 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:h-[52%]">
+            <div aria-hidden className="relative mt-5 flex h-[190px] items-end justify-center gap-4 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:h-[52%]">
               {phones.map((src, i) => (
                 <div
                   key={src}
@@ -77,19 +77,19 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
           </article>
 
           {/* Website development — wide tile */}
-          <article className="group relative overflow-hidden rounded-[32px] border border-line bg-surface p-7 md:col-span-2 md:p-8" data-reveal style={{ ["--d" as string]: 80 }}>
+          <article className="group relative overflow-hidden rounded-[32px] border border-line bg-surface p-5 md:col-span-2 md:p-8" data-reveal style={{ ["--d" as string]: 80 }}>
             <div className="relative z-10 md:max-w-[50%]">
               <Head id="development" />
               <Tags id="development" />
             </div>
             {site && (
-              <div aria-hidden className="relative mt-6 overflow-hidden rounded-[12px] border border-line-strong shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 md:absolute md:-right-10 md:bottom-[-12%] md:mt-0 md:w-[54%]">
+              <div aria-hidden className="relative -mb-5 mt-4 overflow-hidden rounded-[12px] max-md:rounded-b-none md:mb-0 border border-line-strong shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 md:absolute md:-right-10 md:bottom-[-12%] md:mt-0 md:w-[54%]">
                 <div className="flex h-5 items-center gap-1 bg-[#2a2a2c] px-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
                   <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
                   <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
                 </div>
-                <div className="relative aspect-[16/11] bg-black">
+                <div className="relative aspect-[16/8] bg-black md:aspect-[16/11]">
                   <AutoVideo src={site.live!.desktop} poster={site.screenshots.desktop[0]} label="" sizes="(min-width:768px) 30vw, 90vw" className="absolute inset-0 object-top" />
                 </div>
               </div>
@@ -98,10 +98,10 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
           </article>
 
           {/* Motion & video — clip edge to edge */}
-          <article className="group relative min-h-[300px] overflow-hidden rounded-[32px] border border-line bg-black p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
+          <article className="group relative min-h-[220px] overflow-hidden rounded-[32px] border border-line bg-black p-5 md:min-h-[300px] md:p-7 text-white" data-reveal style={{ ["--d" as string]: 240 }}>
             {clip && <AutoVideo src={clip.preview!} poster={clip.poster ?? ""} label="" sizes="(min-width:768px) 30vw, 90vw" className="absolute inset-0 opacity-80 transition-transform duration-[1400ms] group-hover:scale-105" />}
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-            <div className="relative flex h-full flex-col justify-between">
+            <div className="relative flex h-full min-h-[180px] flex-col justify-between md:min-h-0">
               <span className="w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">Showcase video</span>
               <div>
                 <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.motion?.number}</span>
@@ -112,10 +112,10 @@ export default function Capabilities({ caps, projects, services }: { caps: Caps;
             <Open service={page("motion")} />
           </article>
           {/* AI agents */}
-          <article className="group relative overflow-hidden rounded-[32px] border border-line bg-[#0b0b0b] p-7 text-[#f2f2ee]" data-reveal style={{ ["--d" as string]: 160 }}>
+          <article className="group relative overflow-hidden rounded-[32px] border border-line bg-[#0b0b0b] p-5 md:p-7 text-[#f2f2ee]" data-reveal style={{ ["--d" as string]: 160 }}>
             <span className="font-[family-name:var(--ff-display)] text-sm font-semibold text-accent">{s.ai?.number}</span>
-            <h3 className="mt-1 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em]">{s.ai?.title}</h3>
-            <svg viewBox="0 0 320 200" className="mt-4 w-full" aria-hidden>
+            <h3 className="mt-1 pr-10 font-[family-name:var(--ff-display)] text-[1.6rem] font-semibold leading-[1] tracking-[-0.02em] max-md:text-[1.45rem] md:pr-0">{s.ai?.title}</h3>
+            <svg viewBox="0 0 320 200" className="mt-1 w-full md:mt-4" aria-hidden>
               {AGENTS.map((label, i) => {
                 const a = (i / AGENTS.length) * Math.PI * 2 - Math.PI / 2;
                 const x = 160 + Math.cos(a) * 118;

@@ -40,7 +40,7 @@ export default function ProjectTile({ p, note, as: Heading = "h2" }: { p: TilePr
           <p className="work-words">{p.summary}</p>
         )}
       </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
+      <div className="work-cap mt-5 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <Heading className="font-[family-name:var(--ff-display)] text-[clamp(1.6rem,2.4vw,2.4rem)] font-semibold leading-none tracking-[-0.02em] transition-colors group-hover:text-lime">{p.name}</Heading>
           <p className="mt-2.5 text-fg-2">{note ?? [p.type, p.region].filter(Boolean).join(" · ")}</p>

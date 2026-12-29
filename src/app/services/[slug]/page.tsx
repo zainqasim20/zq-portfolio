@@ -76,9 +76,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </PageHero>
 
-      <section className="wrap pb-16 md:pb-24">
+      <section className="wrap pb-10 md:pb-24">
         <SectionHead index="01" label="Real projects" lines={[s.workHeading[0], <span key="b" className="serif">{s.workHeading[1]}</span>]} />
-        <ul className="mt-10 grid gap-x-6 gap-y-12 md:mt-14 lg:grid-cols-2 lg:gap-y-16">
+        <ul className="mt-10 grid gap-x-6 gap-y-7 md:gap-y-12 md:mt-14 lg:grid-cols-2 lg:gap-y-16">
           {work.map(({ p, note }) => (
             <li key={p.slug}>
               <ProjectTile p={toTile(p)} note={note} as="h3" />
@@ -88,28 +88,28 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {s.id === "motion" && (
-        <section className="wrap border-t border-line py-16 md:py-24">
+        <section className="wrap border-t border-line py-10 md:py-24">
           <SectionHead label="Watch" lines={["Made for my own brand,", <span key="b" className="serif">start to finish.</span>]} aside={<Link href="/motion" className="link-u text-fg">See all motion graphics videos →</Link>} />
-          <div className="mt-10 md:mt-14">
+          <div className="mt-6 md:mt-14">
             <ProjectVideos videos={getVideos().slice(0, 3)} />
           </div>
         </section>
       )}
 
       {s.id === "ai" && (
-        <section className="wrap border-t border-line py-16 md:py-24">
+        <section className="wrap border-t border-line py-10 md:py-24">
           <SectionHead label="Workflow" lines={["How my AI agents", <span key="b" className="serif">work together.</span>]} aside={<Link href="/motion#ai-lab" className="link-u text-fg">See my AI workflow in the AI Lab →</Link>} />
-          <div className="mt-10 md:mt-14">
+          <div className="mt-6 md:mt-14">
             <AgentGraph />
           </div>
         </section>
       )}
 
-      <section className="wrap border-t border-line py-16 md:py-24">
+      <section className="wrap border-t border-line py-10 md:py-24">
         <SectionHead index="02" label="What you get" lines={[s.offerHeading[0], <span key="b" className="serif">{s.offerHeading[1]}</span>]} />
-        <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-3 md:mt-14 md:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {s.offer.map((o, i) => (
-            <li key={o.t} className="rounded-[28px] border border-line bg-surface p-7" data-reveal style={{ ["--d" as string]: (i % 3) * 70 }}>
+            <li key={o.t} className="rounded-[28px] border border-line bg-surface p-5 md:p-7" data-reveal style={{ ["--d" as string]: (i % 3) * 70 }}>
               <h3 className="t-h3">{o.t}</h3>
               <p className="mt-3 leading-relaxed text-fg-2">{o.d}</p>
             </li>
@@ -117,9 +117,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </ul>
       </section>
 
-      <section className="wrap border-t border-line py-16 md:py-24">
+      <section className="wrap border-t border-line py-10 md:py-24">
         <SectionHead index="03" label="Process" lines={["How we would", <span key="b" className="serif">work together.</span>]} />
-        <ol className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-x-6 gap-y-6 md:gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
           {s.steps.map((x, i) => (
             <li key={x.t} className="border-t-2 border-lime pt-5" data-reveal style={{ ["--d" as string]: i * 70 }}>
               <span className="font-[family-name:var(--ff-display)] font-semibold text-lime">{String(i + 1).padStart(2, "0")}</span>
@@ -130,9 +130,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </ol>
       </section>
 
-      <section className="wrap border-t border-line py-16 md:py-24">
+      <section className="wrap border-t border-line py-10 md:py-24">
         <SectionHead index="04" label="Questions" lines={["Good questions,", <span key="b" className="serif">straight answers.</span>]} />
-        <dl className="mt-10 grid gap-x-12 gap-y-10 md:mt-14 md:grid-cols-2">
+        <dl className="mt-10 grid gap-x-12 gap-y-6 md:gap-y-10 md:mt-14 md:grid-cols-2">
           {s.faqs.map((f) => (
             <div key={f.q} data-reveal>
               <dt className="t-h3">{f.q}</dt>

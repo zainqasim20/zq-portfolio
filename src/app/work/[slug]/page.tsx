@@ -32,9 +32,9 @@ function siteMeta(slug: string): SiteMeta | null {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className="grid-12 gap-y-4 border-t border-line py-10 md:py-14">
+    <div className={`grid-12 gap-y-3 border-t border-line py-6 md:gap-y-4 md:py-14 ${className}`}>
       <h2 className="t-label col-span-12 text-fg-3 md:col-span-3" data-reveal>
         {label}
       </h2>
@@ -73,22 +73,22 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   return (
     <article className="page-enter" style={{ ["--accent" as string]: p.accent }}>
       {/* Cover */}
-      <header className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+4vh)]">
+      <header className="hero-load relative overflow-hidden pt-[calc(var(--header-h)+14px)] md:pt-[calc(var(--header-h)+4vh)]">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 60% at 80% 0%, ${p.accent}30, transparent 70%)` }} />
         <div className="wrap relative">
           <Link href="/work" className="t-label link-u text-fg-3 hover:text-fg" data-reveal>
             ← All projects
           </Link>
-          <p className="t-label mt-6 text-fg-2" data-reveal>
+          <p className="t-label mt-4 text-fg-2 md:mt-6" data-reveal>
             <span style={{ color: p.accent }}>●</span> {p.type}
             {p.region ? ` · ${p.region}` : ""} · {p.industry}
           </p>
           <SplitLines as="h1" lines={[p.name]} className="t-display mt-4" />
-          <div className="grid-12 mt-8 gap-y-8">
+          <div className="grid-12 mt-4 gap-y-5 md:mt-8 md:gap-y-8">
             <p className="t-lead col-span-12 text-fg-2 md:col-span-7" data-reveal>
               {p.summary}
             </p>
-            <dl className="col-span-12 grid grid-cols-2 gap-6 text-sm md:col-span-4 md:col-start-9" data-reveal style={{ ["--d" as string]: 120 }}>
+            <dl className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-4 text-sm md:gap-6 md:col-span-4 md:col-start-9" data-reveal style={{ ["--d" as string]: 120 }}>
               <div>
                 <dt className="t-label text-fg-3">My role</dt>
                 <dd className="mt-2">{p.role}</dd>
@@ -111,7 +111,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
         </div>
 
-        <div className="wrap relative mt-10">
+        <div className="wrap relative mt-6 md:mt-10">
           <div className="clip-reveal relative rounded-[20px] border border-line p-[4%]" style={{ background: `linear-gradient(160deg, ${p.accent}38, #0f0f0f 60%)` }}>
             {desk[0] ? (
               <div className="flex items-end gap-[3.5%]">
@@ -128,8 +128,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       </header>
 
-      <div className="wrap mt-10 md:mt-14">
-        <Row label="Overview">
+      <div className="wrap mt-6 md:mt-14">
+        <Row label="Overview" className="max-md:hidden">
           <p className="t-h3 max-w-[38ch]">{p.summary}</p>
         </Row>
 
@@ -142,7 +142,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               </li>
             ))}
           </ul>
-          <ul className="mt-10 flex flex-wrap gap-2">
+          <ul className="mt-5 flex flex-wrap gap-2 md:mt-10">
             {p.services.map((s) => (
               <li key={s} className="rounded-full border border-line-strong px-4 py-2 text-sm text-fg-2">
                 {s}
@@ -167,15 +167,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         {meta && meta.colors.length > 0 && (
           <Row label="Brand on the live site">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex gap-2 md:flex-wrap md:gap-3">
               {meta.colors.slice(0, 5).map((c) => (
-                <div key={c} className="w-28">
+                <div key={c} className="min-w-0 flex-1 md:w-28 md:flex-none">
                   <div className="aspect-square rounded-[10px] border border-white/10" style={{ background: c }} />
-                  <p className="t-label mt-2 text-fg-2">{c}</p>
+                  <p className="t-label mt-2 text-fg-2 max-md:text-[9px] max-md:tracking-normal">{c}</p>
                 </div>
               ))}
             </div>
-            {meta.fonts.length > 0 && <p className="mt-6 text-fg-2">Typefaces in use: {meta.fonts.join(", ")}.</p>}
+            {meta.fonts.length > 0 && <p className="mt-3 text-fg-2 md:mt-6">Typefaces in use: {meta.fonts.join(", ")}.</p>}
           </Row>
         )}
 
@@ -229,7 +229,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       {related.length > 0 && (
         <section className="wrap border-t border-line py-10 md:py-14" aria-label="Related projects">
           <h2 className="t-label text-fg-3">Related projects</h2>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          <ul className="mt-3 grid gap-3 md:mt-6 md:gap-6 md:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link href={`/work/${r.slug}`} className="group block">
@@ -245,7 +245,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       {/* Next project */}
       <Link href={`/work/${next.slug}`} className="group relative block overflow-hidden border-t border-line" data-cursor="Next">
         <div aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ background: `radial-gradient(60% 80% at 50% 100%, ${next.accent}40, transparent 70%)` }} />
-        <div className="wrap relative py-16 md:py-24">
+        <div className="wrap relative py-10 md:py-24">
           <p className="t-label text-fg-3">Next project</p>
           <p className="t-display mt-4 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
             {next.name} <span className="text-lime">→</span>

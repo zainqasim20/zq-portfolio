@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — Phone version tightened
+- Home on phones: walk-in, falling letters, cursors, headline, typing box and buttons all fit on the first screen, like desktop. The typing box no longer changes height.
+- Projects on phones: one big project, then two small ones (page almost half as long). Footer, services, about, contact, case studies and the Motion page are much shorter with nothing removed; long job lists open with "Show all points".
+- The AI Lab diagram stands upright on phones, so all of it is visible without sideways scrolling.
+- Contact page: no second "Have a project?" panel under the form.
+
 ## 2026-12-29 — New CV, calmer hero
 - CV rebuilt in the same look from an editable file (`assets/documents/cv.html`, `scripts/make-cv.mjs`): title and Douxl job are "AI Designer & Developer", the number of videos is gone. Every Download CV button gives this file.
 - Hero: the walk-in plays once and his face no longer repeats the turn; letters still jump. Figma's cursor is as big as the others and no cursor goes behind the text box or headline.

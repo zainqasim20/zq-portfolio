@@ -19,7 +19,7 @@ export default function WorkArchive({ items, tabs }: { items: ArchiveItem[]; tab
             type="button"
             aria-pressed={tab === t}
             onClick={() => setTab(t)}
-            className={`min-h-[48px] whitespace-nowrap rounded-full px-4 text-[0.95rem] font-semibold transition-colors duration-300 sm:px-7 ${tab === t ? "bg-accent text-ink" : "text-fg-2 hover:text-fg"}`}
+            className={`min-h-[44px] md:min-h-[48px] whitespace-nowrap rounded-full px-4 text-[0.95rem] font-semibold transition-colors duration-300 sm:px-7 ${tab === t ? "bg-accent text-ink" : "text-fg-2 hover:text-fg"}`}
           >
             {t}
           </button>
@@ -29,7 +29,7 @@ export default function WorkArchive({ items, tabs }: { items: ArchiveItem[]; tab
         {list.length} projects
       </p>
 
-      <ul key={tab} className="mt-8 grid gap-x-6 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
+      <ul key={tab} className="work-grid mt-5 grid gap-x-6 gap-y-12 md:mt-8 lg:grid-cols-2 lg:gap-y-16">
         {list.map((p, i) => (
           // An odd count opens with one full-width project, so no row is ever left half empty.
           <li key={p.slug} className={`[animation:page-in_.6s_var(--ease-out)_backwards] ${i === 0 && list.length % 2 ? "work-lead lg:col-span-2" : ""}`} style={{ animationDelay: `${Math.min(i, 6) * 50}ms` }}>

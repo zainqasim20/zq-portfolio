@@ -133,6 +133,10 @@ reply in English, in simple words.**
    uses it too (his choice). CV source is `assets/documents/cv.html`: edit it, run
    `node scripts/make-cv.mjs`, keep `content/*.json` in step. Rule cards under the AI Lab stack like stairs.
    Services page shows no project screens, so it is never confused with Projects.
+   2026-12-30: PHONES matter as much as desktop. The phone hero must do everything the
+   desktop one does (walk-in, cursors, typing) on ONE screen. Minimum space, maximum
+   content: tight spacing, no empty areas. Check every page at 390 and 360 px. Keep the
+   stats as they are (he refused more of them).
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

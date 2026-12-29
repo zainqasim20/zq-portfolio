@@ -13,13 +13,13 @@ type Zone = [x0: number, x1: number, y0: number, y1: number];
 /** `at`/`phone`: where the tag may wander (share of the hero), beside him and clear of the headline and the text box. No `phone` = hidden there. */
 type Tag = { name: string; job?: string; color: string; at: Zone; phone?: Zone };
 const TAGS: Tag[] = [
-  { name: "Claude", job: "building", color: "#c8ff3d", at: [0.02, 0.17, 0.12, 0.28], phone: [0.02, 0.05, 0.11, 0.13] },
+  { name: "Claude", job: "building", color: "#c8ff3d", at: [0.02, 0.17, 0.12, 0.28], phone: [0.01, 0.03, 0.17, 0.18] },
   { name: "After Effects", job: "animating", color: "#b69cff", at: [0.13, 0.21, 0.32, 0.44] },
   { name: "Claude Code", job: "coding", color: "#c8ff3d", at: [0.69, 0.8, 0.47, 0.54] },
-  { name: "ChatGPT", job: "researching", color: "#5eead4", at: [0.62, 0.64, 0.1, 0.16], phone: [0.66, 0.7, 0.1, 0.18] },
+  { name: "ChatGPT", job: "researching", color: "#5eead4", at: [0.62, 0.64, 0.1, 0.16], phone: [0.65, 0.68, 0.17, 0.2] },
   { name: "Premiere Pro", job: "cutting", color: "#ff7ab6", at: [0.74, 0.82, 0.34, 0.42] },
   { name: "CapCut", job: "editing", color: "#f2f2ee", at: [0.02, 0.05, 0.47, 0.55], phone: [0.72, 0.74, 0.43, 0.46] },
-  { name: "Figma", job: "designing", color: "#f87171", at: [0.19, 0.21, 0.47, 0.55], phone: [0.01, 0.02, 0.19, 0.21] },
+  { name: "Figma", job: "designing", color: "#f87171", at: [0.19, 0.21, 0.47, 0.55], phone: [0.01, 0.02, 0.27, 0.29] },
   { name: "OpenAI", job: "running agents", color: "#fde047", at: [0.74, 0.8, 0.21, 0.28], phone: [0.01, 0.02, 0.43, 0.46] },
   { name: "Next.js", color: "#8a8a84", at: [0.86, 0.92, 0.1, 0.16] },
 ];

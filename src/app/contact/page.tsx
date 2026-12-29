@@ -34,20 +34,20 @@ function Icon({ d }: { d: string }) {
 export default function ContactPage() {
   const p = getProfile();
   return (
-    <div className="page-enter">
-      <section className="hero-load wrap grid-12 gap-y-16 pt-[calc(var(--header-h)+5vh)] pb-16 md:pb-24">
+    <div className="page-enter contact-page">
+      <section className="hero-load wrap grid-12 gap-y-9 md:gap-y-16 pt-[calc(var(--header-h)+18px)] md:pt-[calc(var(--header-h)+5vh)] pb-10 md:pb-24">
         <div className="col-span-12 lg:col-span-5">
-          <p className="t-label mb-8 flex items-center gap-3 text-fg-3" data-reveal>
+          <p className="t-label mb-4 flex md:mb-8 items-center gap-3 text-fg-3" data-reveal>
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             Contact
           </p>
           <SplitLines as="h1" lines={["Have a project", <span key="q" className="serif">in mind?</span>]} className="t-display" />
-          <p className="t-lead mt-8 max-w-[32ch] text-fg-2" data-reveal>
+          <p className="t-lead mt-4 max-w-[32ch] md:mt-8 text-fg-2" data-reveal>
             Let&apos;s build something worth experiencing. Tell me a little about it below.
           </p>
 
           {p.portrait && (
-            <div className="mt-10 flex items-center gap-4" data-reveal>
+            <div className="mt-5 flex items-center gap-4 md:mt-10" data-reveal>
               <Avatar src={p.portrait} name="Zain Qasim" size={64} className="ring-2 ring-lime/60" />
               <div>
                 <p className="font-[family-name:var(--ff-display)] font-semibold">Zain Qasim</p>
@@ -59,14 +59,14 @@ export default function ContactPage() {
             </div>
           )}
 
-          <div className="mt-8 rounded-[22px] border border-line bg-bg-2 p-6" data-reveal>
+          <div className="mt-5 rounded-[22px] border border-line bg-bg-2 p-4 md:mt-8 md:p-6" data-reveal>
             <p className="t-label flex items-center gap-2 text-fg-3"><span className="text-lime"><Icon d={ICONS.mail} /></span> Email</p>
             <div className="mt-3">
               <CopyEmail email={p.email} className="font-[family-name:var(--ff-display)] text-[clamp(0.9rem,4vw,1.35rem)] font-semibold" />
             </div>
           </div>
 
-          <ul className="mt-3 grid grid-cols-2 gap-3" data-reveal>
+          <ul className="mt-2 grid grid-cols-2 gap-2 md:mt-3 md:gap-3" data-reveal>
             {[
               { label: "WhatsApp", value: "Chat now", href: p.whatsapp, icon: ICONS.wa, ext: true },
               { label: "Phone", value: p.phone, href: `tel:${p.phone.replace(/\s/g, "")}`, icon: ICONS.phone, ext: false },
@@ -80,15 +80,15 @@ export default function ContactPage() {
                   href={c.href}
                   {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   {...(c.label === "CV" ? { download: true } : {})}
-                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] border border-line bg-bg-2 p-5 transition-[border-color,background-color] duration-300 hover:border-lime hover:bg-accent hover:text-ink"
+                  className="group flex h-full items-center gap-2.5 rounded-[18px] border border-line bg-bg-2 p-3 md:flex-col md:items-stretch md:justify-between md:gap-6 md:rounded-[20px] md:p-5 transition-[border-color,background-color] duration-300 hover:border-lime hover:bg-accent hover:text-ink"
                 >
                   <span className="flex items-center justify-between text-lime transition-colors group-hover:text-ink">
                     <Icon d={c.icon} />
-                    <span aria-hidden className="transition-transform duration-300 group-hover:-rotate-45">→</span>
+                    <span aria-hidden className="max-md:hidden transition-transform duration-300 group-hover:-rotate-45">→</span>
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="t-label block text-fg-3 transition-colors group-hover:text-ink/70">{c.label}</span>
-                    <span className="mt-1 block truncate text-sm font-semibold sm:text-base">{c.value}</span>
+                    <span className="mt-0.5 block truncate text-[0.78rem] tracking-tight md:mt-1 md:tracking-normal font-semibold sm:text-base">{c.value}</span>
                   </span>
                 </a>
               </li>
