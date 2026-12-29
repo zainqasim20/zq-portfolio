@@ -1,0 +1,18 @@
+{
+  "id": "i-ship-it",
+  "title": "I ship it.",
+  "brand": "ZQ Assists",
+  "category": "Motion Graphics",
+  "tabs": [
+    "motion-graphics",
+    "ads-explainers"
+  ],
+  "aspect": "16:9",
+  "src": "/media/videos/zq-assists/i-ship-it-18c365.mp4",
+  "preview": "/media/videos/zq-assists/i-ship-it-18c365-preview.mp4",
+  "poster": "/media/videos/zq-assists/i-ship-it-18c365.jpg",
+  "duration": 57.8,
+  "kind": "portfolio-showcase",
+  "description": "Who I am and what I do, told in huge moving words: design, build, motion and AI. Made for my own brand.",
+  "order": 1
+}
