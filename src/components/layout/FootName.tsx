@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * The giant centred name in the footer. It starts as an outline and fills
- * with lime, left to right, as the visitor scrolls it into view
+ * with lime, left to right, and the outline disappears where the lime is, as the visitor scrolls it into view
  * (and empties again on the way back up).
  */
 export default function FootName() {
@@ -48,7 +48,10 @@ export default function FootName() {
   }, []);
   return (
     <p ref={ref} className="whitespace-nowrap pb-[0.06em] text-center font-[family-name:var(--ff-display)] text-[13.6vw] font-semibold leading-[0.9] tracking-[-0.03em]">
-      <span className="foot-fill">ZAIN QASIM</span>
+      <span className="foot-fill">
+        <span>ZAIN QASIM</span>
+        <span>ZAIN QASIM</span>
+      </span>
       <span className="text-fg">.</span>
     </p>
   );

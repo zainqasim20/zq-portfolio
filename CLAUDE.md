@@ -101,7 +101,7 @@ reply in English, in simple words.**
    must follow the live sites by themselves (the daily GitHub job re-records a
    changed site; never an iframe, it made the site lag). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
-   box, Download CV prominent; floating WhatsApp button stays (filled white icon on green, no black ring).
+   box, Download CV prominent; floating WhatsApp button stays (filled dark icon on the brand lime since 2026-12-29, no black ring).
    Contact icons are filled, not outlined. The green light
    on his photo always needs a visible source on the lit side: home = hanging tube
    that flickers with the light on him (`.hero-lamp`, `.lit`); About = lime light
@@ -122,6 +122,15 @@ reply in English, in simple words.**
    arrow with a dropdown. AI Lab lives on the Motion page above the videos.
    He will add a lot more media: speed must hold, and image/video quality is
    never lowered to get it.
+   2026-12-29: nothing in the hero may end up frozen: he looks up again every few
+   seconds, letters jump, the intro text retypes. Cursors: AI and video tools big,
+   Figma small. "Now Live" comes in slowly (one project a second, from other
+   sides) and replays on every visit. NEVER state a number of videos anywhere.
+   Project backgrounds (`stage`) = the brand's own colour (blue and orange are fine
+   THERE only). Projects page: 4 tabs at most, no search, no list view. One call to
+   action per page (the footer has it). Title is "AI Design Engineer"; job history
+   keeps the CV's job titles. Rule cards under the AI Lab stack like stairs.
+   Services page shows no project screens, so it is never confused with Projects.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

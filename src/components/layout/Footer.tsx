@@ -105,8 +105,8 @@ export default function Footer() {
           </div>
           <div className="col-span-2 md:col-span-1">
             <p className="t-label text-fg-3">Currently</p>
-            <p className="mt-4 font-[family-name:var(--ff-display)] text-xl font-semibold leading-tight">{now?.role}</p>
-            <p className="mt-1 text-fg-2">at {now?.company}</p>
+            <p className="mt-4 font-[family-name:var(--ff-display)] text-xl font-semibold leading-tight">{p.title}</p>
+            <p className="mt-1 text-fg-2">Designing products at {now?.company}</p>
             <p className="mt-4 flex items-center gap-2 text-sm text-fg-3">
               <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
               Open to freelance work

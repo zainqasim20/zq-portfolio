@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
 import VideoTabs from "@/components/media/VideoTabs";
 import AILab from "@/components/ai/AILab";
 import MotionHero from "@/components/motionpage/MotionHero";
@@ -27,7 +26,7 @@ export default function MotionPage() {
       <AILab />
 
       <section className="wrap scroll-mt-[var(--header-h)] border-t border-line py-14 md:py-20" id="videos">
-        <SectionHead index="02" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">Hover a video to preview it, click to play it with sound.</p>} />
+        <SectionHead index="02" label="Videos" lines={["Pick a style,", <span key="b" className="serif">press play.</span>]} aside={<p className="max-w-[40ch]">They play here without sound. Click one to watch it properly.</p>} />
         <div className="mt-8 md:mt-12">
           <Suspense>
             <VideoTabs tabs={tabs} videos={videos} />
@@ -47,20 +46,6 @@ export default function MotionPage() {
               </span>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="wrap relative py-20 text-center md:py-28">
-        <h2 className="mx-auto max-w-[16ch] font-[family-name:var(--ff-display)] text-[clamp(2.6rem,7vw,6.5rem)] font-semibold leading-[0.92]" data-reveal>
-          Let&apos;s make your brand <span className="serif">move.</span>
-        </h2>
-        <div className="mt-8 flex justify-center gap-3" data-reveal style={{ ["--d" as string]: 150 }}>
-          <Link href="/contact" className="btn btn-primary">
-            Start a video project <span aria-hidden>→</span>
-          </Link>
-          <Link href="/work" className="btn btn-ghost">
-            See websites
-          </Link>
         </div>
       </section>
     </div>

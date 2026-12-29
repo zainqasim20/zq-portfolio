@@ -116,9 +116,6 @@ export default function Theatre({
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="t-label hidden text-fg-3 sm:inline">
-            {index + 1} / {list.length}
-          </span>
           <button ref={closeBtn} type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full border border-line-strong hover:border-fg" aria-label="Close player">
             ✕
           </button>

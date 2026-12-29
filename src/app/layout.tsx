@@ -9,7 +9,7 @@ import BottomTabs from "@/components/layout/BottomTabs";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import Cursor from "@/components/motion/Cursor";
-import { getProfile, getServices } from "@/lib/content";
+import { getProfile, getProject, getServices, getVideos } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 // Clash Display + Satoshi (Fontshare, ITF Free Font Licence: free for commercial use). Self-hosted.
@@ -34,12 +34,12 @@ const sans = localFont({
 const mono = JetBrains_Mono({ variable: "--ff-code", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION =
-  "Zain Qasim is an AI Product Designer & Developer in Lahore, Pakistan. Product and UX design, websites, AI agents and motion graphics for brands worldwide.";
+  "Zain Qasim is an AI Design Engineer in Lahore, Pakistan: product designer, website developer, AI agents and motion graphics for brands worldwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Zain Qasim — AI Product Designer & Developer",
+    default: "Zain Qasim — AI Design Engineer & Product Designer",
     template: "%s — Zain Qasim",
   },
   description: DESCRIPTION,
@@ -48,6 +48,7 @@ export const metadata: Metadata = {
   creator: "Zain Qasim",
   keywords: [
     "Zain Qasim",
+    "AI Design Engineer",
     "AI Product Designer",
     "AI Product Designer and Developer",
     "UI UX Designer Pakistan",
@@ -62,11 +63,11 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Zain Qasim",
-    title: "Zain Qasim — AI Product Designer & Developer",
+    title: "Zain Qasim — AI Design Engineer & Product Designer",
     description: DESCRIPTION,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: "Zain Qasim — AI Product Designer & Developer", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Zain Qasim — AI Design Engineer & Product Designer", description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
@@ -77,6 +78,16 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
 };
+
+/** The Services menu, each with real work: the service's first project, for motion a wide video. */
+function serviceLinks() {
+  const video = getVideos().find((v) => v.aspect === "16:9");
+  return getServices().map((s) => {
+    const p = getProject(s.work[0].slug)!;
+    const own = s.id === "motion" && video ? { image: video.poster, stage: "#1d1d1d" } : { image: p.cover!, stage: p.stage };
+    return { href: `/services/${s.slug}`, id: s.id, label: s.name, short: s.short, ...own };
+  });
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const p = getProfile();
@@ -107,7 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <SmoothScroll />
         <RevealObserver />
-        <Header cv={p.cv} services={getServices().map((s) => ({ href: `/services/${s.slug}`, label: s.name }))} />
+        <Header cv={p.cv} services={serviceLinks()} />
         <main id="main" tabIndex={-1} className="relative outline-none">
           {children}
         </main>

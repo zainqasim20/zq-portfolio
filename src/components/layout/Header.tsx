@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import ServicesMenu, { Chevron, type ServiceLink } from "./ServicesMenu";
+import ServiceIcon from "@/components/ServiceIcon";
 import Monogram from "@/components/brand/Monogram";
 
 export default function Header({ cv, services }: { cv: string; services: ServiceLink[] }) {
@@ -52,7 +53,7 @@ export default function Header({ cv, services }: { cv: string; services: Service
             <Monogram size={34} title="" className="text-fg" />
           </Link>
 
-          <nav aria-label="Main" className="glass hidden items-center gap-1 rounded-[16px] p-1.5 md:flex">
+          <nav aria-label="Main" className="glass relative hidden items-center gap-1 rounded-[16px] p-1.5 md:flex">
             {NAV.map((n) => n.href === "/services" ? (
               <ServicesMenu key={n.href} services={services} active={isActive(n.href)} className="whitespace-nowrap px-2 py-2.5 text-[0.85rem] font-semibold leading-none lg:px-4 lg:text-[0.92rem]" />
             ) : (
@@ -120,7 +121,8 @@ export default function Header({ cv, services }: { cv: string; services: Service
                   <ul id="mobile-services" hidden={!more} className="mb-2 border-l-2 border-lime pl-4">
                     {services.map((s) => (
                       <li key={s.href}>
-                        <Link href={s.href} className={`block py-2.5 text-lg font-semibold ${pathname === s.href ? "text-lime" : "text-fg-2"}`}>
+                        <Link href={s.href} className={`flex items-center gap-3 py-2.5 text-lg font-semibold ${pathname === s.href ? "text-lime" : "text-fg-2"}`}>
+                          <ServiceIcon id={s.id} className="h-5 w-5 shrink-0 text-lime" />
                           {s.label}
                         </Link>
                       </li>

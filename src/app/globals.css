@@ -709,13 +709,11 @@ details[open]::details-content {
   mask-image: linear-gradient(to top, transparent, #000 18.5%);
 }
 html.js .hero-still { animation: walk-fallback 0.6s 3.4s both; } /* safety net if the script never settles */
-html.js .hero-walk[data-walk="on"] .hero-still { animation: none; opacity: 0; }
-html.js .hero-walk[data-walk="on"] canvas { visibility: visible; }
+html.js .hero-walk:is([data-walk="on"], [data-walk="look"]) .hero-still { animation: none; opacity: 0; }
+html.js .hero-walk:is([data-walk="on"], [data-walk="look"]) canvas { visibility: visible; }
 html.js .hero-walk[data-walk="skip"] .hero-still { animation: walk-fallback 0.7s both; }
 html.js .hero-walk[data-walk="end"] .hero-still { animation: none; }
 html.js .hero-walk[data-walk="end"] canvas { visibility: hidden; opacity: 0; transition: opacity 0.5s, visibility 0s 0.5s; }
-/* tool cursors pass behind him while he moves, so none crosses his face */
-.hero-load:has(.hero-walk[data-walk="on"]) .live-cursors { z-index: 1; }
 @keyframes walk-fallback { from { opacity: 0; } }
 .hero-word {
   display: inline-flex;
@@ -749,15 +747,12 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   .hero-word > span:hover { transform: none; }
 }
 
-/* ---- Footer giant name: fills as it scrolls into view (FootName.tsx sets --p) ---- */
-.foot-fill {
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 40%, transparent);
-  background: linear-gradient(90deg, var(--accent), var(--accent)) no-repeat;
-  background-size: calc(var(--p, 0) * 100%) 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
+/* ---- Footer giant name: fills as it scrolls into view (FootName.tsx sets --p).
+   Two copies: the outline is cut away exactly where the lime one has arrived. ---- */
+.foot-fill { position: relative; display: inline-block; }
+.foot-fill > :first-child { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 40%, transparent); clip-path: inset(-10% -2% -10% calc(var(--p, 0) * 102%)); }
+.foot-fill > :last-child { position: absolute; inset: 0; color: var(--accent); clip-path: inset(-10% calc(102% - var(--p, 0) * 104%) -10% -2%); }
+.foot-fill > span { display: block; }
 
 /* Changes on every scroll step, so it must not pass down to the hundreds of elements inside */
 @property --close { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -806,7 +801,7 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .reel { height: 240svh; }
+  html.js .reel { height: 262svh; }
   html.js .reel-stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--bg); }
 
   /* 1. title: comes out of the centre line to the left and to the right */
@@ -816,12 +811,12 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   html.js .reel-r { clip-path: inset(-30% -100% -30% -0.1em); }
   html.js .reel-l > span { transform: translateX(110%); }
   html.js .reel-r > span { transform: translateX(-110%); }
-  html.js .reel[data-load="run"] .reel-title { animation: reel-title-out 0.5s 2.8s linear both; }
+  html.js .reel[data-load="run"] .reel-title { animation: reel-title-out 0.5s 5.15s linear both; }
   html.js .reel[data-load="run"] :is(.reel-l, .reel-r) > span { animation: reel-spread 1s var(--ease-out) forwards; }
-  html.js .reel[data-load="run"] .reel-title p { animation: reel-spread-p 0.75s 0.2s var(--ease-out) forwards, reel-out 0.2s 1.05s forwards; /* gone before the projects sit behind it */ }
+  html.js .reel[data-load="run"] .reel-title p { animation: reel-spread-p 0.75s 0.2s var(--ease-out) forwards, reel-out 0.2s 1.1s forwards; /* gone before the projects sit behind it */ }
   html.js .reel[data-load="done"] .reel-title { opacity: 0; }
 
-  /* 2. projects: hard cuts, each one starts as a flash (never over 3 a second) */
+  /* 2. projects: one a second, each sliding in from the other side */
   html.js .reel-strips { position: absolute; inset: 0; grid-template-rows: calc((100svh - var(--header-h) - var(--bar)) / 2 + var(--header-h)) minmax(0, 1fr); }
   html.js .reel-strip { padding-top: calc(var(--header-h) + 8px); }
   html.js .reel-strips > li:nth-child(n + 3) .reel-strip { padding-top: 12px; padding-bottom: calc(var(--bar) + 14px); }
@@ -829,12 +824,15 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
     html.js .reel-strips { grid-template-rows: 100%; }
     html.js .reel-strips > li .reel-strip:nth-child(n) { padding: calc(var(--header-h) + 18px) clamp(16px, 2vw, 34px) 30px; }
   }
-  html.js .reel-strips > li { visibility: hidden; }
-  html.js .reel-strips > li::after { content: ""; position: absolute; inset: 0; background: #f6f7ea; opacity: 0; pointer-events: none; }
-  html.js .reel[data-load="run"] .reel-strips > li { animation: reel-show 0s calc(1.05s + var(--i) * 0.38s) forwards; }
-  html.js .reel[data-load="run"] .reel-strips > li::after { animation: reel-flash 0.5s calc(1.05s + var(--i) * 0.38s) ease-out backwards; }
-  html.js .reel[data-load="run"] .reel-screen { animation: reel-lift 0.9s calc(1.05s + var(--i) * 0.38s) var(--ease-out) backwards; }
-  html.js .reel[data-load="done"] .reel-strips > li { visibility: visible; }
+  html.js .reel-strips > li { transform: translate(var(--from, -101%), 0); }
+  html.js .reel-strips > li:nth-child(even) { --from: 101%; }
+  @media (min-width: 768px) {
+    html.js .reel-strips > li { transform: translate(0, 101%); }
+    html.js .reel-strips > li:nth-child(even) { transform: translate(0, -101%); }
+  }
+  html.js .reel[data-load="run"] .reel-strips > li { animation: reel-in 0.95s calc(1.15s + var(--i) * 1s) var(--ease-out) forwards; }
+  html.js .reel[data-load="run"] .reel-screen { animation: reel-lift 1s calc(1.4s + var(--i) * 1s) var(--ease-out) backwards; }
+  html.js .reel[data-load="done"] .reel-strips > li:nth-child(n) { transform: none; }
 
   /* 3. the two halves close over the projects with the scroll (--close 0..1) */
   html.js .reel-end { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -844,14 +842,23 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   html.js .reel-half::after { content: ""; position: absolute; inset-inline: 0; height: 3px; background: var(--accent); --close: inherit; opacity: calc((1 - var(--close, 0)) * 12); }
   html.js .reel-top::after { bottom: 0; }
   html.js .reel-bottom::after { top: 0; }
-  .reel-row { --gap: 18px; display: flex; flex: none; width: max-content; opacity: 0.62; animation: marquee 70s linear infinite paused; }
+  .reel-row { --gap: 18px; display: flex; flex: none; width: max-content; animation: marquee 70s linear infinite paused; }
   .reel-row-rev { animation-direction: reverse; }
   .reel[data-closed] .reel-row { animation-play-state: running; }
-  .reel-thumb { flex: none; margin-right: var(--gap); width: clamp(180px, calc((50svh - var(--header-h) - var(--bar) * 0.4 - max(88px, 8.6vw)) * 1.5), 62vw); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09); }
+  .reel[data-closed] .reel-row:hover { animation-play-state: paused; }
+  .reel-thumb { position: relative; flex: none; margin-right: var(--gap); width: clamp(180px, calc((50svh - var(--header-h) - var(--bar) * 0.4 - max(88px, 8.6vw)) * 1.5), 62vw);
+    opacity: 0.62; transition: transform 0.45s var(--ease-spring), opacity 0.3s; }
+  .reel-top .reel-thumb { transform-origin: 50% 0; }
+  .reel-bottom .reel-thumb { transform-origin: 50% 100%; }
+  .reel-row:hover .reel-thumb { opacity: 0.35; }
+  .reel-row .reel-thumb:hover { z-index: 2; opacity: 1; transform: scale(1.16); }
+  .reel-name { position: absolute; inset-inline: 0; bottom: 14px; margin-inline: auto; width: fit-content; white-space: nowrap; border-radius: 999px; background: var(--accent); color: #080808; padding: 6px 14px; font-weight: 700; font-size: 0.85rem; opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.35s var(--ease-out); }
+  .reel-end:has(.reel-top .reel-thumb:hover) .reel-small:not(.btn) { opacity: 0 !important; } /* the popped-up site needs that place */
+  .reel-thumb:hover .reel-name { opacity: 1; transform: none; }
 
   html.js .reel-more { position: absolute; inset: calc(var(--header-h) * 0.5) 0 calc(var(--bar) * 0.6); padding-block: 0; }
   html.js .reel-small { opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.5s var(--ease-out); }
-  html.js .reel[data-closed] .reel-more { pointer-events: auto; }
+  html.js .reel[data-closed] .reel-more > * { pointer-events: auto; } /* only the words and the button, so the sites around them can be hovered */
   html.js .reel[data-closed] .reel-small { opacity: 1; transform: none; }
   html.js .reel-word [data-letter] { opacity: 0; }
   html.js .reel-word [data-on] { opacity: 1; }
@@ -862,9 +869,8 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 @keyframes reel-spread-p { to { clip-path: inset(-10% 0); } }
 @keyframes reel-out { to { opacity: 0; } }
 @keyframes reel-title-out { 0% { filter: none; } 1%, 40% { filter: brightness(0) invert(1); opacity: 1; } 100% { filter: brightness(0) invert(1); opacity: 0; } }
-@keyframes reel-show { to { visibility: visible; } }
-@keyframes reel-flash { from { opacity: 0.92; } }
-@keyframes reel-lift { from { transform: translateY(36px); } }
+@keyframes reel-in { to { transform: none; } }
+@keyframes reel-lift { from { transform: translateY(70px); } }
 
 /* Projects page tiles (WorkArchive.tsx) */
 .work-tile { display: block; }
@@ -958,8 +964,8 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   width: 64px;
   place-items: center;
   border-radius: 50%;
-  background: #17a84b; /* WhatsApp green, deep enough for the white icon to read */
-  color: #fff;
+  background: var(--accent); /* the site's own lime, not WhatsApp green (Zain, 2026-12-29) */
+  color: #080808;
   box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s var(--ease-out);
 }
@@ -1007,7 +1013,24 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   color: #e4ff9d;
 }
 
+/* Services panel under the navbar (ServicesMenu.tsx) */
+.services-menu { visibility: hidden; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
+.services-menu.is-open { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition: opacity 0.25s, transform 0.45s var(--ease-out), visibility 0s; }
+
 /* ---- Motion tabs (components/media/VideoTabs.tsx, TabShape.tsx) ---- */
+/* Video wall: phones = two columns (wide videos take both); wider screens = rows
+   of one height, each video as wide as its own shape (--r) asks for */
+.video-wall { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 24px 10px; margin-bottom: 24px; }
+.wall-tile { display: block; text-align: left; }
+.wall-screen { position: relative; display: block; overflow: hidden; border-radius: 20px; background: var(--surface); aspect-ratio: var(--r); }
+.wall-tile.is-wide { grid-column: span 2; }
+@media (min-width: 768px) {
+  .video-wall { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 16px; margin-bottom: 32px; }
+  .wall-screen { border-radius: 26px; }
+  .wall-tile { flex: var(--r) 1 calc(var(--r) * clamp(300px, 30vw, 520px)); min-width: 0; }
+  .video-wall[data-loose] .wall-tile { flex-grow: 0; }
+}
+
 .tab-panel { animation: tab-in 0.5s var(--ease-out) both; }
 @keyframes tab-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
 .ts :is(.a, .b) { transform-box: fill-box; transform-origin: center; }
@@ -1042,6 +1065,7 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 .lit-bright { filter: brightness(1.45) saturate(1.2); }
 @media (prefers-reduced-motion: no-preference) {
   .hero-load:has(.hero-walk:is([data-walk="end"], [data-walk="skip"])) .hero-lamp { animation: lamp-live 9s linear infinite; }
+  .hero-load:has(.hero-walk[data-walk="look"]) .hero-lamp { animation: none; } /* steady while he looks around */
   .hero-walk:is([data-walk="end"], [data-walk="skip"]) .lit-dark { animation: lit-dark 9s linear infinite; }
   .hero-walk:is([data-walk="end"], [data-walk="skip"]) .lit-bright { animation: lit-bright 9s linear infinite; }
 }

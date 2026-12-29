@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { ZQ_BOX, ZQ_LETTERS, ZQ_RING } from "@/components/brand/Monogram";
 
-export const alt = "Zain Qasim — AI Product Designer & Developer";
+export const alt = "Zain Qasim — AI Design Engineer & Product Designer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default function OG() {
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 132, fontWeight: 700, letterSpacing: -6, lineHeight: 0.9 }}>ZAIN QASIM<span style={{ color: "#C8FF3D" }}>.</span></div>
-          <div style={{ fontSize: 40, marginTop: 28, color: "#A3A39D" }}>AI Product Designer & Developer · Lahore, Pakistan</div>
+          <div style={{ fontSize: 40, marginTop: 28, color: "#A3A39D" }}>AI Design Engineer · Lahore, Pakistan</div>
         </div>
       </div>
     ),

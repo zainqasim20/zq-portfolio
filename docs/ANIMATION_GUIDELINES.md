@@ -41,8 +41,9 @@ CSS does the animation, so there's no per-frame JavaScript.
   quickly. Driven by GSAP's ticker; ScrollTrigger updates on Lenis scroll.
 - Never pin long sections, never hijack direction, never trap scroll. One
   exception Zain asked for: the home projects reel is `position: sticky` for
-  1.4 screens (native scroll, reversible). The opening plays by time, the closing
-  follows the scroll. Flashes stay under 3 a second.
+  1.6 screens (native scroll, reversible). The opening plays by time (one project
+  a second) and again on every visit, the closing
+  follows the scroll. The rule cards in the AI Lab also stack with sticky. Flashes stay under 3 a second.
 - Scroll areas inside frames (case-study walkthrough) use `data-lenis-prevent`.
 
 ## 3D scene

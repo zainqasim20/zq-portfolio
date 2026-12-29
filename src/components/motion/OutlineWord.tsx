@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { whenHeroStarts } from "@/lib/hero-intro";
+import { onHeroLook, whenHeroStarts } from "@/lib/hero-intro";
 import { CAP, GLYPHS, UPM } from "./word-paths";
 
 /**
@@ -10,7 +10,8 @@ import { CAP, GLYPHS, UPM } from "./word-paths";
  * random order: some fall from above, some shoot up from below, each with its
  * own spin and a small bounce. Hovering a letter makes it hop and light up in
  * its own colour. With `followHero` the drop waits for the hero walk-in: the
- * first letter lands as Zain turns to it, the rest while he looks across. Styles: .hero-word in globals.css.
+ * first letter lands as Zain turns to it, the rest while he looks across, and
+ * each time he looks up again a few letters leave and drop back in. Styles: .hero-word in globals.css.
  */
 // hover colour per letter (no blue/orange, Zain's palette rule)
 const HUES = ["#c8ff3d", "#3ddc84", "#b69cff", "#ff7ab6", "#fde047", "#5eead4", "#f87171", "#e879f9", "#a3e635"];
@@ -68,10 +69,32 @@ export default function OutlineWord({ word, followHero = false }: { word: string
       );
       });
     };
+    /** A few letters, left to right with his eyes, jump out of the word and fall back into it. */
+    const again = () => {
+      const picks = shuffle(letters.map((_, i) => i)).slice(0, 4);
+      for (const i of picks) {
+        const r = letters[i].getBoundingClientRect();
+        const up = Math.random() < 0.6;
+        const out = up ? -(r.bottom + 40) : r.height * 0.55;
+        const spin = rand(20, 70) * (Math.random() < 0.5 ? -1 : 1);
+        letters[i].animate(
+          [
+            { transform: "none", easing: "cubic-bezier(.6,0,.9,.5)" },
+            { transform: `translate(0, ${out}px) rotate(${spin}deg)`, offset: 0.36, easing: "cubic-bezier(.4,0,.8,.6)" },
+            { transform: "none", offset: 0.72, easing: "cubic-bezier(.2,.7,.4,1)" },
+            { transform: `translate(0, ${r.height * -0.12}px) rotate(${-spin * 0.08}deg)`, offset: 0.86, easing: "cubic-bezier(.6,0,.8,.4)" },
+            { transform: "none" },
+          ],
+          { duration: 1300, delay: 250 + (i / (n - 1)) * 1900 },
+        );
+      }
+    };
+    const off = followHero ? onHeroLook(again) : undefined;
     if (followHero) whenHeroStarts().then(drop);
     else drop(false);
     return () => {
       gone = true;
+      off?.();
       anims.forEach((a) => a.cancel());
     };
   }, [word, followHero]);

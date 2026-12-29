@@ -4,15 +4,16 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 const GLYPHS = "abcdeghknopqrsuvxyz";
 /** Scroll distances, in stage heights: hold the projects, then close over them. */
-const HOLD = 0.4;
+const HOLD = 0.6;
 const CLOSE = 0.55;
 /** Length of the opening (title, strips, title out). Matches .reel in globals.css. */
-const LOAD_MS = 3300;
+const LOAD_MS = 5700;
 
 /**
  * Drives the home projects section (SelectedWork.tsx). Page scroll stays
  * native: the stage is only `position: sticky`.
- *  - data-load: idle → run (once, when it reaches the screen) → done
+ *  - data-load: idle → run (when it reaches the screen) → done; back to idle when the
+ *    visitor leaves it upwards or closes it, so it plays again on every visit (Zain, 2026-12-29)
  *  - --close (on the halves): 0..1, how far the top and bottom halves have closed over the projects
  *  - data-closed: the letters of [data-letter] shuffle into the words
  * Without JS or with reduced motion the CSS shows a plain, static section.
@@ -26,6 +27,7 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     const stage = sec.querySelector<HTMLElement>(".reel-stage")!;
     const letters = [...sec.querySelectorAll<HTMLElement>("[data-letter]")];
     const halves = sec.querySelectorAll<HTMLElement>(".reel-half");
+    const phones = [...sec.querySelectorAll<HTMLImageElement>(".reel-strips img")];
     let last = -1;
     let loadTimer = 0;
     let shuffle = 0;
@@ -81,10 +83,17 @@ export default function ReelStage({ children }: { children: ReactNode }) {
       const top = sec.getBoundingClientRect().top;
       const h = stage.offsetHeight;
       const c = Math.min(1, Math.max(0, (-top - HOLD * h) / (CLOSE * h)));
+      const was = last;
       if (c !== last) halves.forEach((el) => el.style.setProperty("--close", c.toFixed(4)));
       last = c;
-      if (c > 0) finish();
-      else if (sec.dataset.load === "idle" && top < h * 0.35) {
+      // the projects wait beside the screen, where lazy pictures never load: fetch them just before
+      if (top < h * 2) phones.splice(0).forEach((img) => (img.loading = "eager"));
+      // out of sight (still below the screen, or fully covered by the halves): get ready to play again
+      if (top > h * 0.95 || c > 0.97) {
+        clearTimeout(loadTimer);
+        sec.dataset.load = "idle";
+      } else if (c > 0 && c > was) finish();
+      else if (sec.dataset.load === "idle" && top < h * 0.3 && c < 0.45) {
         sec.dataset.load = "run";
         warm();
         loadTimer = window.setTimeout(finish, LOAD_MS);

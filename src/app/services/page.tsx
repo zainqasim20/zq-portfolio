@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import AutoVideo from "@/components/media/AutoVideo";
-import { BrowserFrame, PhoneFrame } from "@/components/work/Devices";
-import { getCapabilities, getProject, getServices, getVideos } from "@/lib/content";
+import ServiceIcon from "@/components/ServiceIcon";
+import { getCapabilities, getServices } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Design, Website, Video & AI Services";
@@ -17,11 +16,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
 };
 
-/** All services: one card each, with real work on top. Words come from services.json and capabilities.json. */
+/**
+ * What a client can order: icon, words and a checklist. No project screens here
+ * on purpose: Zain could not tell this page from Projects (2026-12-29).
+ * Words come from services.json and capabilities.json.
+ */
 export default function ServicesPage() {
   const services = getServices();
   const text = Object.fromEntries(getCapabilities().services.map((c) => [c.id, c.text]));
-  const clips = getVideos().filter((v) => v.aspect === "9:16" && v.preview).slice(0, 2);
 
   const ld = {
     "@context": "https://schema.org",
@@ -35,57 +37,36 @@ export default function ServicesPage() {
       <PageHero
         label={`Services · ${services.length} ways I can help`}
         lines={["Design, websites,", <span key="b" className="serif">video and AI.</span>]}
-        intro="Pick the one you need, or combine them. I am a designer and developer in Lahore, Pakistan, so one person can take your project from the first idea to the live website and the video that promotes it."
+        intro={<>What you can hire me for. Pick one or combine them: one person takes your project from the first idea to the live website and the video that promotes it. Want proof first? <Link href="/work" className="link-u text-fg">See finished projects →</Link></>}
       />
 
       <section className="wrap pb-16 md:pb-24" aria-label="All services">
-        <ul className="grid gap-6 lg:grid-cols-2">
-          {services.map((s) => {
-            const p = getProject(s.work[0].slug);
-            const showClips = s.id === "motion" && clips.length > 0;
-            return (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="work-tile group flex h-full flex-col overflow-hidden rounded-[32px] border border-line bg-surface transition-colors duration-300 hover:border-lime" data-cursor="Open">
-                  <div className="work-stage !rounded-none" style={{ background: p?.stage }}>
-                    {showClips ? (
-                      <div className="flex h-full w-full items-center justify-center gap-[5%] py-[4%]">
-                        {clips.map((v) => (
-                          <AutoVideo key={v.id} src={v.preview!} poster={v.poster} label={v.title} sizes="(min-width:1024px) 18vw, 40vw" className="relative aspect-[9/16] h-full overflow-hidden rounded-[18px] shadow-2xl" />
-                        ))}
-                      </div>
-                    ) : (
-                      p?.cover && (
-                        <>
-                          <div className="work-desk">
-                            <BrowserFrame src={p.cover} video={p.live?.desktop} alt={`${p.name} website`} url={p.url} sizes="(min-width:1024px) 45vw, 80vw" />
-                          </div>
-                          {p.screenshots.mobile[0] && (
-                            <div className="work-phone">
-                              <PhoneFrame src={p.screenshots.mobile[0]} video={p.live?.mobile} alt={`${p.name} on mobile`} sizes="(min-width:1024px) 16vw, 24vw" />
-                            </div>
-                          )}
-                        </>
-                      )
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
-                    <div className="flex items-start justify-between gap-4">
-                      <h2 className="t-h2 transition-colors group-hover:text-lime">{s.name}</h2>
-                      <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-lg text-ink transition-transform duration-500 group-hover:-rotate-45">→</span>
-                    </div>
-                    <p className="mt-3 max-w-[56ch] leading-relaxed text-fg-2">{text[s.id]}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {s.offer.map((o) => (
-                        <li key={o.t} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-2">
-                          {o.t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
+        <ul className="grid gap-4 md:gap-5 lg:grid-cols-2">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[32px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-lime md:p-9" data-cursor="Open">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid h-20 w-20 place-items-center rounded-[24px] bg-accent text-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-105 md:h-24 md:w-24">
+                    <ServiceIcon id={s.id} className="h-10 w-10 md:h-12 md:w-12" />
+                  </span>
+                  <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line-strong text-lg transition-[transform,background-color,color] duration-500 group-hover:-rotate-45 group-hover:bg-accent group-hover:text-ink">→</span>
+                </div>
+                <h2 className="mt-8 font-[family-name:var(--ff-display)] text-[clamp(1.9rem,3.2vw,3.1rem)] font-semibold leading-none tracking-[-0.02em]">{s.name}</h2>
+                <p className="mt-4 max-w-[56ch] leading-relaxed text-fg-2">{text[s.id]}</p>
+                <p className="t-label mt-8 text-fg-3">What you can order</p>
+                <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {s.offer.map((o) => (
+                    <li key={o.t} className="flex items-start gap-2.5 font-medium">
+                      <svg viewBox="0 0 20 20" aria-hidden className="mt-0.5 h-5 w-5 shrink-0 fill-accent">
+                        <path fillRule="evenodd" d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5.200 7.400-6.300 6.700-4-3.900 1.400-1.500 2.600 2.500 4.800-5.200z" />
+                      </svg>
+                      {o.t}
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 

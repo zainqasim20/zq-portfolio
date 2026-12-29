@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 — Hero stays alive, slower Now Live, brand colours, simpler pages
+- Hero: Zain looks up again every few seconds while letters jump out and drop back (same approved clip, no new video). The intro box types three sentences in turn. AI and video tools are the big cursors, Figma is small; none crosses his face or the text.
+- Now Live: one project a second, each from the other side, and it plays again on every visit, also when scrolling back up. Sites in the moving rows stop and pop up under the mouse and open their project.
+- Services menu is a panel with icons, one line each and real work. Services page has no project screens any more, so it can't be confused with Projects.
+- Project backgrounds use each brand's own colour (GoZowo and Apex blue, Taskerz and SwiftMEP orange, ZQ lime).
+- Projects page: four tabs, no search, no list view.
+- Motion page: rule cards stack like stairs again, videos are a wall that plays by itself, the second call to action is gone.
+- No number of videos anywhere (hero, About, services, tabs, player). Title is now AI Design Engineer. WhatsApp button in brand lime. Footer name loses its outline where it fills.
+
 ## 2026-12-28 — AI Lab inside Motion, Services dropdown, faster media
 - AI Lab moved to the Motion page, above the videos (old /ai-lab links forward there), and left the menus.
 - Services has an arrow that lists all four service pages, in the navbar and the phone menu.

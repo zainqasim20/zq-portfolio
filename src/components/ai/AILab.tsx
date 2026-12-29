@@ -33,14 +33,32 @@ export default function AILab() {
         <AgentGraph />
       </div>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
-        {PRINCIPLES.map((p, i) => (
-          <li key={p.t} className="rounded-[28px] border border-line bg-surface p-7" data-reveal style={{ ["--d" as string]: i * 70 }}>
-            <h3 className="t-h3">{p.t}</h3>
-            <p className="mt-3 leading-relaxed text-fg-2">{p.d}</p>
-          </li>
-        ))}
-      </ul>
+      {/* Stairs: each card stops a step lower than the last one and the next slides over it (Zain wanted these back, 2026-12-29) */}
+      <ol className="mt-14 md:mt-20 [--step:46px] md:[--step:62px]">
+        {PRINCIPLES.map((p, i) => {
+          const last = i === PRINCIPLES.length - 1;
+          return (
+            <li key={p.t} className="sticky" // the margin lets all steps leave the screen together, as one finished staircase
+              style={{ top: `calc(var(--header-h) + 14px + ${i} * var(--step))`, marginBottom: `calc(24px + ${PRINCIPLES.length - 1 - i} * var(--step))` }}>
+              <div
+                className={`relative flex min-h-[290px] flex-col justify-between gap-8 overflow-hidden rounded-[28px] border p-3 shadow-[0_-22px_50px_-20px_rgba(0,0,0,0.9)] md:min-h-[330px] md:p-4 ${last ? "border-accent bg-accent text-ink" : "border-line-strong"}`}
+                style={last ? undefined : { background: ["#0e0e0e", "#151515", "#1c1c1c"][i] }}
+              >
+                <span aria-hidden className={`pointer-events-none absolute -bottom-[0.16em] right-4 font-[family-name:var(--ff-display)] text-[clamp(9rem,20vw,17rem)] font-bold leading-none ${last ? "text-ink/10" : "text-white/[0.05]"}`}>
+                  {i + 1}
+                </span>
+                <span className={`inline-flex h-8 w-fit items-center rounded-full px-4 font-[family-name:var(--ff-display)] text-sm font-semibold md:h-10 ${last ? "bg-ink text-accent" : "bg-accent text-ink"}`}>
+                  Rule {i + 1}
+                </span>
+                <div className="relative grid gap-4 p-3 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10 md:p-6">
+                  <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.9rem,4.4vw,4rem)] font-semibold leading-[1] tracking-[-0.02em]">{p.t}</h3>
+                  <p className={`t-lead ${last ? "text-ink/80" : "text-fg-2"}`}>{p.d}</p>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
 
       <h3 className="t-label mt-10 text-fg-3">What I use</h3>
       <ul className="mt-4 flex flex-wrap gap-2">

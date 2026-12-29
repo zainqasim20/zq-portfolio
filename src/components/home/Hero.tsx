@@ -11,21 +11,26 @@ import type { Profile } from "@/lib/content";
 /**
  * Hero (after the "design engineer portfolio" reel Zain shared): a giant
  * PORTFOLIO word whose letters drop in from above and below, Zain's real
- * black-and-white cut-out standing in front of it, Figma-style live cursors
- * drifting around, "I design it. I build it. I ship it." bottom-left and a
+ * black-and-white cut-out standing in front of it, live cursors of his AI and
+ * video tools drifting around, "I design it. I build it. I ship it." bottom-left and a
  * self-typing intro in a selection box bottom-right. Numbers row below.
  */
 const WORD = "PORTFOLIO";
+const INTRO = [
+  "Hi, I'm Zain. I take products from a blank page to a live website, plus the motion and AI agents around it.",
+  "I direct Claude and ChatGPT agents by voice. They draft in parallel, and I decide what ships.",
+  "Then I make the motion graphics, 3D and video ads that launch it.",
+];
 
 export default function Hero({ p, projectCount }: { p: Profile; projectCount: number }) {
   const pick = (re: RegExp) => p.stats.find((s) => re.test(s.label));
   const brands = pick(/brands/i);
-  const videos = pick(/videos/i);
+  const faster = pick(/faster/i);
   const stats = [
     { value: 4, suffix: "+", label: "Years of experience" },
     { value: projectCount, suffix: "", label: "Projects shipped" },
     ...(brands ? [{ value: brands.value, suffix: brands.suffix ?? "", label: "Brands served" }] : []),
-    ...(videos ? [{ value: videos.value, suffix: videos.suffix ?? "", label: "Videos made" }] : []),
+    ...(faster ? [{ value: faster.value, suffix: faster.suffix ?? "", label: faster.label }] : []),
   ];
 
   return (
@@ -83,7 +88,7 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
         {/* bottom-right: typed intro + CTAs */}
         <div className="wrap relative z-[4] pb-10 lg:absolute lg:bottom-10 lg:right-0 lg:w-[min(440px,34vw)] lg:px-0 lg:pb-0 lg:pr-[var(--gutter)]" data-reveal style={{ ["--d" as string]: 500 }}>
           <div className="mt-6 lg:mt-0">
-            <TypedIntro text="Hi, I'm Zain. I take products from a blank Figma file to a live website, plus the motion and AI agents around it." />
+            <TypedIntro lines={INTRO} />
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
             <Magnetic>

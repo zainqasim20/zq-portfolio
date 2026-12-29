@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import WorkArchive, { type ArchiveItem } from "@/components/work/WorkArchive";
-import { CATEGORIES, getProjects, toTile } from "@/lib/content";
+import { WORK_TABS, getProjects, toTile } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Web, Product & Motion Design Projects",
@@ -12,18 +13,17 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   const items: ArchiveItem[] = getProjects().map((p) => ({
     ...toTile(p),
-    accent: p.accent,
-    categories: p.categories,
+    groups: Object.keys(WORK_TABS).filter((t) => WORK_TABS[t].some((c) => p.categories.includes(c))),
   }));
   return (
     <div className="page-enter">
       <PageHero
         label={`Work · ${items.length} projects`}
         lines={["Every project,", <span key="b" className="serif">in one place.</span>]}
-        intro="Filter by discipline or search by name. Each project opens a case study that explains what I actually did."
+        intro={<>Work I have already done for real brands. Each one opens a case study with what I actually did. Need something made? <Link href="/services" className="link-u text-fg">See my services →</Link></>}
       />
       <section className="wrap pb-16 md:pb-24">
-        <WorkArchive items={items} categories={CATEGORIES} />
+        <WorkArchive items={items} tabs={Object.keys(WORK_TABS)} />
       </section>
     </div>
   );

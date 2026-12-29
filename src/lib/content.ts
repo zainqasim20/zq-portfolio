@@ -81,6 +81,8 @@ export type Service = {
   slug: string;
   id: string;
   name: string;
+  /** One line for the Services menu. */
+  short: string;
   /** Google title (the site adds the name after it) and description. */
   title: string;
   description: string;
@@ -113,7 +115,7 @@ export type Project = {
   order: number;
   featured: boolean;
   accent: string;
-  /** Colour behind the mockups on Home and Projects (never grey, blue or orange). */
+  /** Colour behind the mockups on Home and Projects: always the brand's own colour, never grey. */
   stage: string;
   categories: string[];
   role: string;
@@ -151,18 +153,12 @@ export type Video = {
   order?: number;
 };
 
-export const CATEGORIES = [
-  "Product Design",
-  "UI/UX Design",
-  "Websites",
-  "Development",
-  "Mobile Applications",
-  "E-Commerce",
-  "AI Automation",
-  "Motion Graphics",
-  "3D Animation",
-  "Video Editing",
-] as const;
+/** Tabs on the Projects page and the project categories each one collects. Keep it to a few. */
+export const WORK_TABS: Record<string, string[]> = {
+  Websites: ["Websites", "Development", "E-Commerce"],
+  "Apps & Products": ["Product Design", "Mobile Applications"],
+  "Motion & AI": ["Motion Graphics", "3D Animation", "Video Editing", "AI Automation"],
+};
 
 export const getProfile = () => stamp(readJSON<Profile>("profile.json"));
 export const getExperience = () => readJSON<Experience[]>("experience.json");

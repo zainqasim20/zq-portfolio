@@ -6,10 +6,12 @@ import ReelStage from "./ReelStage";
 /**
  * Home projects, cut like a travel reel (Zain's reference, 2026-12-28):
  *  1. the title opens from the centre to both sides,
- *  2. the projects flash in behind it one by one, edge to edge, live site
- *     playing on each phone, then the title flashes out,
+ *  2. the projects slide in behind it one by one, a second apart, each from
+ *     the other side (bottom, top, bottom, top), live site playing on each
+ *     phone, then the title flashes out,
  *  3. on the next scroll one half comes from the top and one from the bottom,
  *     closes over them, and letters shuffle into "See more projects" (→ /work).
+ *     Resting the mouse on a site in the moving rows stops the row and pops it up.
  * Timing and scroll live in ReelStage.tsx, looks in globals.css (.reel).
  */
 const MORE = ["See more", "projects"];
@@ -20,7 +22,11 @@ function Row({ items, reverse = false }: { items: Project[]; reverse?: boolean }
   return (
     <div className={`reel-row ${reverse ? "reel-row-rev" : ""}`}>
       {Array.from({ length: ROW }, (_, i) => items[i % items.length]).map((p, i) => (
-        <BrowserFrame key={i} src={p.screenshots.desktop[0]} alt="" url={p.url} sizes="(min-width:1024px) 26vw, 60vw" className="reel-thumb" />
+        // mouse only: the button in the middle and the Projects page are the way in for keyboards
+        <Link key={i} href={`/work/${p.slug}`} tabIndex={-1} prefetch={false} className="reel-thumb">
+          <BrowserFrame src={p.screenshots.desktop[0]} alt="" url={p.url} sizes="(min-width:1024px) 26vw, 60vw" />
+          <span className="reel-name">{p.name} →</span>
+        </Link>
       ))}
     </div>
   );

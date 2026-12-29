@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import VideoTile from "./VideoTile";
+import WallTile, { RATIO } from "./WallTile";
 import Theatre from "./Theatre";
 import TabShape from "./TabShape";
 import type { MotionTab, Video } from "@/lib/content";
@@ -13,7 +13,9 @@ import type { MotionTab, Video } from "@/lib/content";
  * separate size switch that works with every tab. A video sits in every tab
  * named in its `tabs`; its size comes from `aspect`. Tab, size and open video
  * are in the URL (?tab=3d-animation&size=vertical&v=id), so each can be shared.
- * Long tabs open in batches, so the page stays short and quick with any number
+ * The videos are a wall from edge to edge: every row has one height, whatever
+ * the video sizes, and the ones on screen play by themselves (Zain, 2026-12-29).
+ * No numbers of videos anywhere. Long tabs open in batches, so the page stays short and quick with any number
  * of videos. Nothing to show yet = it says so instead of showing an empty grid.
  */
 const SIZES: { id: string; label: string; ratio?: string; aspects?: Video["aspect"][]; box?: string }[] = [
@@ -22,14 +24,14 @@ const SIZES: { id: string; label: string; ratio?: string; aspects?: Video["aspec
   { id: "wide", label: "Wide", ratio: "16:9", aspects: ["16:9"], box: "h-[9px] w-4" },
 ];
 
-/** Videos per batch: a multiple of both column counts (2 on phones, 3 wider). */
+/** Videos per batch. */
 const BATCH = 24;
 
 export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos: Video[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const bar = useRef<HTMLDivElement>(null);
-  const all: MotionTab = { id: "all", label: "All videos", shape: "play", text: "Everything in one place. Pick a tab to see one kind of video." };
+  const all: MotionTab = { id: "all", label: "All videos", shape: "play", text: "Everything in one place. Pick a style to see only that kind." };
   const list = [all, ...tabs];
   const size = SIZES.find((s) => s.id === params.get("size")) ?? SIZES[0];
   const inTab = (id: string) => videos.filter((v) => (id === "all" || v.tabs.includes(id)) && (!size.aspects || size.aspects.includes(v.aspect)));
@@ -67,7 +69,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div ref={bar} role="tablist" aria-label="Kinds of video" className="flex flex-wrap gap-2">
         {list.map((t, i) => {
-          const on = t.id === tab.id, n = inTab(t.id).length;
+          const on = t.id === tab.id;
           return (
             <button
               key={t.id}
@@ -82,7 +84,6 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
               className={`inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-300 md:px-5 md:text-base ${on ? "bg-accent text-ink" : "bg-fg/[0.06] text-fg-2 hover:bg-fg/[0.12] hover:text-fg"}`}
             >
               {t.label}
-              {n > 0 && <span className={`text-xs tabular-nums ${on ? "text-ink/60" : "text-fg-3"}`}>{n}</span>}
             </button>
           );
         })}
@@ -108,25 +109,24 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
         </div>
       </div>
 
-      <div key={panel} id="video-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="tab-panel grid-12 mt-8 gap-y-8 md:mt-12">
-        <div className="col-span-12 lg:col-span-4">
-          <h3 className="t-h2">{tab.label}</h3>
-          <p className="mt-3 max-w-[38ch] text-fg-2">{tab.text}</p>
-        </div>
+      <div key={panel} id="video-panel" role="tabpanel" aria-labelledby={`tab-${tab.id}`} className="tab-panel mt-8 md:mt-10">
+        <p className="t-lead max-w-[60ch] text-fg-2">{tab.text}</p>
 
-        <div className="col-span-12 lg:col-span-8">
+        <div className="mt-6 md:mt-8">
           {shown.length ? (
             <>
               {/* each batch is its own block, so opening the next one never moves the videos above */}
-              {Array.from({ length: batches }, (_, k) => (
-                <div key={k} className={shown.length < 3 ? "grid grid-cols-[repeat(auto-fit,minmax(0,380px))] gap-4" : "columns-2 gap-4 md:columns-3 [&>*]:mb-5"}>
-                  {shown.slice(k * BATCH, (k + 1) * BATCH).map((v) => (
-                    <div key={v.id} className="break-inside-avoid">
-                      <VideoTile v={v} onOpen={() => set("v", v.id)} />
-                    </div>
-                  ))}
-                </div>
-              ))}
+              {Array.from({ length: batches }, (_, k) => {
+                const part = shown.slice(k * BATCH, (k + 1) * BATCH);
+                return (
+                  // one or two tall videos alone would be blown up to fill the row, so the rest stays free
+                  <div key={k} className="video-wall" data-loose={part.reduce((sum, v) => sum + RATIO[v.aspect], 0) < 1.7 || undefined}>
+                    {part.map((v) => (
+                      <WallTile key={v.id} v={v} onOpen={() => set("v", v.id)} />
+                    ))}
+                  </div>
+                );
+              })}
               {shown.length > batches * BATCH && (
                 <button type="button" onClick={() => setMore({ panel, n: batches + 1 })} className="btn btn-primary mx-auto mt-4 flex">
                   Show more videos <span aria-hidden>↓</span>
