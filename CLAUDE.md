@@ -128,7 +128,7 @@ reply in English, in simple words.**
    sides) and replays on every visit. NEVER state a number of videos anywhere.
    Project backgrounds (`stage`) = the brand's own colour (blue and orange are fine
    THERE only). Projects page: 4 tabs at most, no search, no list view. One call to
-   action per page (the footer has it). Title is "AI Design Engineer"; job history
+   action per page (the footer has it). Title is "AI Designer & Developer"; job history
    keeps the CV's job titles. Rule cards under the AI Lab stack like stairs.
    Services page shows no project screens, so it is never confused with Projects.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no

@@ -34,12 +34,12 @@ const sans = localFont({
 const mono = JetBrains_Mono({ variable: "--ff-code", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION =
-  "Zain Qasim is an AI Design Engineer in Lahore, Pakistan: product designer, website developer, AI agents and motion graphics for brands worldwide.";
+  "Zain Qasim is an AI Designer & Developer in Lahore, Pakistan: product design, websites, AI agents and motion graphics for brands worldwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Zain Qasim — AI Design Engineer & Product Designer",
+    default: "Zain Qasim — AI Designer & Developer",
     template: "%s — Zain Qasim",
   },
   description: DESCRIPTION,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   creator: "Zain Qasim",
   keywords: [
     "Zain Qasim",
-    "AI Design Engineer",
+    "AI Designer & Developer",
     "AI Product Designer",
     "AI Product Designer and Developer",
     "UI UX Designer Pakistan",
@@ -63,11 +63,11 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Zain Qasim",
-    title: "Zain Qasim — AI Design Engineer & Product Designer",
+    title: "Zain Qasim — AI Designer & Developer",
     description: DESCRIPTION,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: "Zain Qasim — AI Design Engineer & Product Designer", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Zain Qasim — AI Designer & Developer", description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
