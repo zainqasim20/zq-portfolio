@@ -55,8 +55,9 @@ For a reel: `node scripts/render.mjs <slug> --formats 9x16`.
 
 ## "Update my CV" / "Add my latest experience"
 
-- Replace `public/documents/zain-qasim-cv.pdf` (keep the filename) and put the
-  original in `assets/documents/`.
+- Edit `assets/documents/cv.html`, then run `node scripts/make-cv.mjs`. It writes
+  `public/documents/zain-qasim-cv.pdf`, the file behind every Download CV button.
+  Look at the PDF: two pages, no heading alone at the bottom of a page.
 - Update `content/experience.json`, `content/profile.json` (stats only with
   evidence), `content/education.json`.
 

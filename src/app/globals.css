@@ -709,8 +709,8 @@ details[open]::details-content {
   mask-image: linear-gradient(to top, transparent, #000 18.5%);
 }
 html.js .hero-still { animation: walk-fallback 0.6s 3.4s both; } /* safety net if the script never settles */
-html.js .hero-walk:is([data-walk="on"], [data-walk="look"]) .hero-still { animation: none; opacity: 0; }
-html.js .hero-walk:is([data-walk="on"], [data-walk="look"]) canvas { visibility: visible; }
+html.js .hero-walk[data-walk="on"] .hero-still { animation: none; opacity: 0; }
+html.js .hero-walk[data-walk="on"] canvas { visibility: visible; }
 html.js .hero-walk[data-walk="skip"] .hero-still { animation: walk-fallback 0.7s both; }
 html.js .hero-walk[data-walk="end"] .hero-still { animation: none; }
 html.js .hero-walk[data-walk="end"] canvas { visibility: hidden; opacity: 0; transition: opacity 0.5s, visibility 0s 0.5s; }
@@ -1065,7 +1065,6 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 .lit-bright { filter: brightness(1.45) saturate(1.2); }
 @media (prefers-reduced-motion: no-preference) {
   .hero-load:has(.hero-walk:is([data-walk="end"], [data-walk="skip"])) .hero-lamp { animation: lamp-live 9s linear infinite; }
-  .hero-load:has(.hero-walk[data-walk="look"]) .hero-lamp { animation: none; } /* steady while he looks around */
   .hero-walk:is([data-walk="end"], [data-walk="skip"]) .lit-dark { animation: lit-dark 9s linear infinite; }
   .hero-walk:is([data-walk="end"], [data-walk="skip"]) .lit-bright { animation: lit-bright 9s linear infinite; }
 }

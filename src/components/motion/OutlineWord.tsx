@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { onHeroLook, whenHeroStarts } from "@/lib/hero-intro";
+import { whenHeroStarts } from "@/lib/hero-intro";
 import { CAP, GLYPHS, UPM } from "./word-paths";
 
 /**
@@ -11,7 +11,7 @@ import { CAP, GLYPHS, UPM } from "./word-paths";
  * own spin and a small bounce. Hovering a letter makes it hop and light up in
  * its own colour. With `followHero` the drop waits for the hero walk-in: the
  * first letter lands as Zain turns to it, the rest while he looks across, and
- * each time he looks up again a few letters leave and drop back in. Styles: .hero-word in globals.css.
+ * after that a few letters leave and drop back in every few seconds. Styles: .hero-word in globals.css.
  */
 // hover colour per letter (no blue/orange, Zain's palette rule)
 const HUES = ["#c8ff3d", "#3ddc84", "#b69cff", "#ff7ab6", "#fde047", "#5eead4", "#f87171", "#e879f9", "#a3e635"];
@@ -69,7 +69,7 @@ export default function OutlineWord({ word, followHero = false }: { word: string
       );
       });
     };
-    /** A few letters, left to right with his eyes, jump out of the word and fall back into it. */
+    /** A few letters, left to right, jump out of the word and fall back into it. */
     const again = () => {
       const picks = shuffle(letters.map((_, i) => i)).slice(0, 4);
       for (const i of picks) {
@@ -89,12 +89,23 @@ export default function OutlineWord({ word, followHero = false }: { word: string
         );
       }
     };
-    const off = followHero ? onHeroLook(again) : undefined;
+    // nothing runs while the word is off screen or the tab is hidden
+    let landed = false;
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(() => landed && !document.hidden && again(), 7000);
+    });
+    if (followHero) {
+      whenHeroStarts().then((walking) => setTimeout(() => (landed = true), walking ? 6000 : 2500));
+      io.observe(root.current!);
+    }
     if (followHero) whenHeroStarts().then(drop);
     else drop(false);
     return () => {
       gone = true;
-      off?.();
+      io.disconnect();
+      clearInterval(timer);
       anims.forEach((a) => a.cancel());
     };
   }, [word, followHero]);

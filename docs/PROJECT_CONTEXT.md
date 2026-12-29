@@ -2,11 +2,11 @@
 
 ## Who this is for
 
-**Zain Qasim** — AI Designer & Developer (site title since 2026-12-29; the CV says AI Product Designer & Developer), Lahore, Pakistan. 4+ years.
+**Zain Qasim** — AI Designer & Developer (site title since 2026-12-29), Lahore, Pakistan. 4+ years.
 Email zain6400qasim@gmail.com · WhatsApp +92 305 5286140 ·
 LinkedIn linkedin.com/in/zain-qasim-9zq · Behance behance.net/zainqasim20.
 
-Source of truth for facts: the CV at `assets/documents/Zain Qasim AI Product Designer & Developer.pdf`
+Source of truth for facts: the CV at `assets/documents/cv.html`
 (also served as `/documents/zain-qasim-cv.pdf`) and Zain's own instructions.
 
 Positioning: one multidisciplinary person who takes an idea through research,

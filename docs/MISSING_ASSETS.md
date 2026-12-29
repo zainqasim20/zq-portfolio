@@ -7,7 +7,7 @@ Drop files into `assets/incoming/` and run `node scripts/import-assets.mjs`.
 
 | Need | Why | Status |
 |---|---|---|
-| Existing client videos: Taskerz, Safer Driver, Safe Driver UAE ads; Hadir 247 explainers + 3D campaign; Danyal Editx series; TikTok edits | The Motion page and showreel need real work. CV says 40+ videos exist | **Missing** |
+| Existing client videos: Taskerz, Safer Driver, Safe Driver UAE ads; Hadir 247 explainers + 3D campaign; Danyal Editx series; TikTok edits | The Motion page and showreel need real work. Zain made more videos for clients (never state how many) | **Missing** |
 | Behance project links or exports | Behance blocks automated access, so its projects couldn't be read | **Missing** |
 | Figma files, wireframes, user flows for any project | Case studies currently only show final screens + what the CV says | **Missing** |
 | Which projects Zain can show publicly (any NDAs?) | All 13 live sites are shown | **Needs confirmation** |

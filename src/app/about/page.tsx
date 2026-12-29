@@ -9,8 +9,8 @@ import ToolLogo from "@/components/about/ToolLogo";
 import { formatMonth, getCapabilities, getEducation, getExperience, getProfile } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About: AI Product Designer in Lahore",
-  description: "Zain Qasim: AI Product Designer & Developer in Lahore with 4+ years across product design, websites, AI agents and motion. Experience, education and certifications.",
+  title: "About: AI Designer in Lahore",
+  description: "Zain Qasim: AI Designer & Developer in Lahore with 4+ years across product design, websites, AI agents and motion. Experience, education and certifications.",
   alternates: { canonical: "/about" },
 };
 

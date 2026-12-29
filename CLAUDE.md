@@ -122,14 +122,16 @@ reply in English, in simple words.**
    arrow with a dropdown. AI Lab lives on the Motion page above the videos.
    He will add a lot more media: speed must hold, and image/video quality is
    never lowered to get it.
-   2026-12-29: nothing in the hero may end up frozen: he looks up again every few
-   seconds, letters jump, the intro text retypes. Cursors: AI and video tools big,
-   Figma small. "Now Live" comes in slowly (one project a second, from other
+   2026-12-29: the hero stays alive through letters that jump, the intro text that
+   retypes, the lamp and the cursors, but his FACE never repeats a movement: the walk-in
+   plays once, then he stands still. Cursors: Claude, OpenAI, video tools AND Figma all
+   equally big, never behind the text box. "Now Live" comes in slowly (one project a second, from other
    sides) and replays on every visit. NEVER state a number of videos anywhere.
    Project backgrounds (`stage`) = the brand's own colour (blue and orange are fine
    THERE only). Projects page: 4 tabs at most, no search, no list view. One call to
-   action per page (the footer has it). Title is "AI Designer & Developer"; job history
-   keeps the CV's job titles. Rule cards under the AI Lab stack like stairs.
+   action per page (the footer has it). Title is "AI Designer & Developer"; the Douxl job
+   uses it too (his choice). CV source is `assets/documents/cv.html`: edit it, run
+   `node scripts/make-cv.mjs`, keep `content/*.json` in step. Rule cards under the AI Lab stack like stairs.
    Services page shows no project screens, so it is never confused with Projects.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
@@ -152,6 +154,7 @@ blender -b -P scripts/blender/mascot3d_build.py -- assets/originals/mascot3d/apo
 node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
 python scripts/hero-video.py w l j out         # hero walk-in video (steps are at the top of the file)
 node scripts/refresh-live.mjs [slug]          # check live sites, re-record changed ones (runs daily on GitHub)
+node scripts/make-cv.mjs                      # CV: assets/documents/cv.html → the Download CV file
 node scripts/import-assets.mjs                # process files dropped in assets/incoming
 node scripts/validate-content.mjs             # check content JSON + media paths
 node scripts/speed-check.mjs http://localhost:3100 1440 /,/work   # is scrolling smooth? (needs a production build running)

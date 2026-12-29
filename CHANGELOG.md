@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — New CV, calmer hero
+- CV rebuilt in the same look from an editable file (`assets/documents/cv.html`, `scripts/make-cv.mjs`): title and Douxl job are "AI Designer & Developer", the number of videos is gone. Every Download CV button gives this file.
+- Hero: the walk-in plays once and his face no longer repeats the turn; letters still jump. Figma's cursor is as big as the others and no cursor goes behind the text box or headline.
+
 ## 2026-12-29 — Hero stays alive, slower Now Live, brand colours, simpler pages
 - Hero: Zain looks up again every few seconds while letters jump out and drop back (same approved clip, no new video). The intro box types three sentences in turn. AI and video tools are the big cursors, Figma is small; none crosses his face or the text.
 - Now Live: one project a second, each from the other side, and it plays again on every visit, also when scrolling back up. Sites in the moving rows stop and pop up under the mouse and open their project.

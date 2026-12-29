@@ -8,14 +8,6 @@ let settle: (walking: boolean) => void;
 let over = false; // the walk-in plays once per page load
 const signal = new Promise<boolean>((r) => (settle = r));
 
-/** He looks up at the word again, every few seconds: a few letters jump out and drop back in. */
-const LOOK = "hero-look";
-export const heroLooks = () => void dispatchEvent(new Event(LOOK));
-export const onHeroLook = (fn: () => void) => {
-  addEventListener(LOOK, fn);
-  return () => removeEventListener(LOOK, fn);
-};
-
 export const heroWalkOver = () => over;
 export const endHeroWalk = () => void (over = true);
 export const settleHeroIntro = (walking: boolean) => settle(walking);

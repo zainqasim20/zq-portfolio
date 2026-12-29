@@ -67,7 +67,7 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
           <p className="t-label text-fg-3" data-reveal style={{ ["--d" as string]: 300 }}>
             <span className="text-lime">{"//"}</span> {p.title} — {p.location.split(",")[0]}
           </p>
-          <h1 id="hero-title" className="mt-3 font-[family-name:var(--ff-display)] text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em]">
+          <h1 id="hero-title" data-keep-clear className="mt-3 font-[family-name:var(--ff-display)] text-[clamp(2.4rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em]">
             <span className="mask-line" style={{ ["--d" as string]: 380 }}>
               <span>I design it.</span>
             </span>
@@ -87,7 +87,7 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
 
         {/* bottom-right: typed intro + CTAs */}
         <div className="wrap relative z-[4] pb-10 lg:absolute lg:bottom-10 lg:right-0 lg:w-[min(440px,34vw)] lg:px-0 lg:pb-0 lg:pr-[var(--gutter)]" data-reveal style={{ ["--d" as string]: 500 }}>
-          <div className="mt-6 lg:mt-0">
+          <div className="mt-6 lg:mt-0" data-keep-clear>
             <TypedIntro lines={INTRO} />
           </div>
           <div className="mt-9 flex flex-wrap gap-3">

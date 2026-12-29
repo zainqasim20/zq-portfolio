@@ -1,6 +1,6 @@
 # Zain Qasim — Portfolio
 
-Personal portfolio of Zain Qasim, AI Product Designer & Developer.
+Personal portfolio of Zain Qasim, AI Designer & Developer.
 Next.js 16 · React 19 · TypeScript · Tailwind 4 · three.js / React Three Fiber · GSAP + Lenis · Remotion video studio.
 
 ## Run it locally
