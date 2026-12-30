@@ -15,14 +15,14 @@
   "role": "Designer & builder",
   "services": [
     "Claude Code workflows",
-    "OpenAI agents",
+    "ChatGPT agents",
     "Sub-agents",
     "Multi-agent workflows",
     "Voice-driven development"
   ],
-  "summary": "The custom Claude and OpenAI agents and sub-agents I use to run design, code, video and content tasks in parallel, directed by voice.",
+  "summary": "The custom Claude and ChatGPT agents and sub-agents I use to run design, code, video and content tasks in parallel, directed by voice.",
   "contribution": [
-    "Built custom agents and sub-agents with Claude Code and OpenAI.",
+    "Built custom agents and sub-agents with Claude Code and ChatGPT.",
     "Run a voice-driven, AI-first workflow across design, development and video."
   ],
   "year": null,

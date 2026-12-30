@@ -43,7 +43,7 @@
       "id": "ai",
       "number": "04",
       "title": "AI Agents & Automation",
-      "text": "Custom Claude and OpenAI agents and sub-agents that run research, design, code and content tasks in parallel, directed by voice.",
+      "text": "Custom Claude and ChatGPT agents and sub-agents that run research, design, code and content tasks in parallel, directed by voice.",
       "items": [
         "Claude Code",
         "Multi-agent workflows",

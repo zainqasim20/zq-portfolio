@@ -9,7 +9,7 @@ import { getCapabilities, getMotionTabs, getVideos } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Motion Graphics Videos & AI Lab",
-  description: "Motion graphics, 2D and 3D animation, explainers and short-form video by Zain Qasim, and the AI Lab: how his Claude and OpenAI agents work together.",
+  description: "Motion graphics, 2D and 3D animation, explainers and short-form video by Zain Qasim, and the AI Lab: how his Claude and ChatGPT agents work together.",
   alternates: { canonical: "/motion" },
 };
 

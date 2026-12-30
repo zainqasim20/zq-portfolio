@@ -120,14 +120,14 @@
     "slug": "ai-agents-automation",
     "id": "ai",
     "name": "AI Agents & Automation",
-    "short": "Claude and OpenAI agents for repeated work.",
-    "title": "AI Agent Developer: Claude & OpenAI",
-    "description": "AI agent developer in Lahore, Pakistan. Custom Claude and OpenAI agents, multi-agent workflows and automation for research, design, code and content.",
-    "h1": ["AI agent developer", "Claude & OpenAI."],
-    "intro": "I build custom AI agents that take repeated work off your hands: research, first drafts, code, content and quality checks. I use the same Claude and OpenAI workflows every day in my own projects, from Lahore, Pakistan.",
+    "short": "Claude and ChatGPT agents for repeated work.",
+    "title": "AI Agent Developer: Claude & ChatGPT",
+    "description": "AI agent developer in Lahore, Pakistan. Custom Claude and ChatGPT agents, multi-agent workflows and automation for research, design, code and content.",
+    "h1": ["AI agent developer", "Claude & ChatGPT."],
+    "intro": "I build custom AI agents that take repeated work off your hands: research, first drafts, code, content and quality checks. I use the same Claude and ChatGPT workflows every day in my own projects, from Lahore, Pakistan.",
     "offerHeading": ["What I can build", "with AI agents."],
     "offer": [
-      { "t": "Custom Claude and OpenAI agents", "d": "An agent with one clear job, the right instructions and only the tools it needs." },
+      { "t": "Custom Claude and ChatGPT agents", "d": "An agent with one clear job, the right instructions and only the tools it needs." },
       { "t": "Multi-agent workflows", "d": "A lead agent splits a big task between smaller agents that work at the same time, then brings the results together." },
       { "t": "Claude Code workflows", "d": "Set up project instructions, reusable commands and checks, so AI can help build and update a website or app in a controlled way." },
       { "t": "Content and video workflows", "d": "First drafts of copy, captions and layered video edits, ready for a person to review and improve." },
@@ -148,7 +148,7 @@
     "faqs": [
       { "q": "What is an AI agent?", "a": "An AI agent is a program that uses a model such as Claude or ChatGPT to finish a task in several steps. It can read files, use tools and check its own work, while a normal chatbot mostly answers one message at a time." },
       { "q": "What kind of work can AI agents automate?", "a": "Repeated work with clear rules is the best start: collecting research, sorting information, writing first drafts, preparing content or checking a website. Important decisions should stay with a person." },
-      { "q": "Claude or OpenAI: which one should I use?", "a": "It depends on the task, your current tools and your budget. I work with both, so we can test the same job on each one and choose by the result." },
+      { "q": "Claude or ChatGPT: which one should I use?", "a": "It depends on the task, your current tools and your budget. I work with both, so we can test the same job on each one and choose by the result." },
       { "q": "Is my data safe with an AI agent?", "a": "We decide at the start what data the agent can see. I keep access as small as possible and check the AI provider's data terms with you before any private information is used." },
       { "q": "Do you have AI training or certificates?", "a": "Yes. I hold the Claude Code 101 and Claude 101 certificates from Anthropic, both from 2026." }
     ]

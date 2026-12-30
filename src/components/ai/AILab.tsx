@@ -23,7 +23,7 @@ export default function AILab() {
         }
       />
       <p className="t-lead mt-4 max-w-[62ch] md:mt-6 text-fg-2" data-reveal>
-        I work AI-first: custom Claude and OpenAI agents run research, design, code, video and content tasks in parallel, and I review everything before it ships. My CV puts it at roughly 10× faster than my old manual
+        I work AI-first: custom Claude and ChatGPT agents run research, design, code, video and content tasks in parallel, and I review everything before it ships. My CV puts it at roughly 10× faster than my old manual
         workflow.
       </p>
 

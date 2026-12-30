@@ -124,7 +124,7 @@ reply in English, in simple words.**
    never lowered to get it.
    2026-12-29: the hero stays alive through letters that jump, the intro text that
    retypes, the lamp and the cursors, but his FACE never repeats a movement: the walk-in
-   plays once, then he stands still. Cursors: Claude, OpenAI, video tools AND Figma all
+   plays once, then he stands still. Cursors: Claude, ChatGPT, video tools AND Figma all
    equally big, never behind the text box. "Now Live" comes in slowly (one project a second, from other
    sides) and replays on every visit. NEVER state a number of videos anywhere.
    Project backgrounds (`stage`) = the brand's own colour (blue and orange are fine
