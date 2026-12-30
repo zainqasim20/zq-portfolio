@@ -1,24 +1,23 @@
 {
   "url": "https://zainqasim.vercel.app/",
-  "capturedAt": "2026-12-29T08:47:40.564Z",
-  "title": "Zain Qasim — AI Product Designer & Developer",
-  "description": "Zain Qasim is an AI Product Designer & Developer in Lahore, Pakistan. Product and UX design, websites, AI agents and motion graphics for brands worldwide.",
+  "capturedAt": "2026-12-30T08:27:23.131Z",
+  "title": "Zain Qasim — AI Designer & Developer",
+  "description": "Zain Qasim is an AI Designer & Developer in Lahore, Pakistan: product design, websites, AI agents and motion graphics for brands worldwide.",
   "themeColor": "#080808",
-  "ogImage": "https://zainqasim.vercel.app/opengraph-image?29e32a2eed52aa9b",
+  "ogImage": "https://zainqasim.vercel.app/opengraph-image?c65f538e5285ed86",
   "colors": [
-    "#c8ff3d",
-    "#17a84b"
+    "#c8ff3d"
   ],
   "fonts": [
     "sans",
     "display"
   ],
   "internalLinks": [
+    "https://zainqasim.vercel.app/contact",
     "https://zainqasim.vercel.app/work",
     "https://zainqasim.vercel.app/services",
     "https://zainqasim.vercel.app/services/ui-ux-product-design",
     "https://zainqasim.vercel.app/services/website-design-development",
-    "https://zainqasim.vercel.app/services/motion-graphics-video",
-    "https://zainqasim.vercel.app/services/ai-agents-automation"
+    "https://zainqasim.vercel.app/services/motion-graphics-video"
   ]
 }
