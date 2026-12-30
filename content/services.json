@@ -35,7 +35,7 @@
       { "q": "What is the difference between UI and UX design?", "a": "UX design decides how a product works: the steps, the structure and what happens next. UI design decides how each screen looks and feels. I do both, so the two always match." },
       { "q": "Can you redesign an existing website or app?", "a": "Yes. I start by finding where people get stuck, then fix the structure and the flow before changing the visual style." },
       { "q": "How much does a UI/UX design project cost?", "a": "It depends on the number of screens, how much research is needed and whether you also want it built. Send me a short brief with your budget range and I will reply with a clear scope." },
-      { "q": "Which design tools do you use?", "a": "Figma and FigJam for flows, UI, prototypes and design systems, with Photoshop and Illustrator for images and icons. I also use Claude and ChatGPT to speed up research and early ideas." }
+      { "q": "Which design tools do you use?", "a": "Figma for flows, UI, prototypes and design systems, with Photoshop and Illustrator for images and icons. I also use Claude and ChatGPT to speed up research and early ideas." }
     ]
   },
   {

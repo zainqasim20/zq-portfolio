@@ -60,6 +60,9 @@
         "Claude",
         "Claude Code",
         "ChatGPT",
+        "Perplexity",
+        "Gemini",
+        "Google Flow",
         "Figma AI"
       ]
     },
@@ -67,10 +70,9 @@
       "group": "Design",
       "items": [
         "Figma",
-        "FigJam",
-        "Framer",
         "Photoshop",
-        "Illustrator"
+        "Illustrator",
+        "Blender"
       ]
     },
     {
@@ -81,7 +83,8 @@
         "WordPress",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "GitHub"
       ]
     },
     {
