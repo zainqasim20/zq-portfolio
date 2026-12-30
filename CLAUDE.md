@@ -143,7 +143,8 @@ reply in English, in simple words.**
    Rules are numbered 01, 02. "Available for projects" sits by the logo. Videos in the wall
    stay one height. Every number on the site must be one he can explain from his CV.
    Cursors glide SLOWLY over the whole hero and rest here and there; they never touch each
-   other and never cover text (fast ones and tiny moves in one spot were both rejected). Tools show their real logo, never a made-up letter badge if a logo exists.
+   other and never cover text (fast ones and tiny moves in one spot were both rejected). Tools show their real logo, never a made-up letter badge if a logo exists,
+   and always in our lime on the dark tile with depth, never in the brand's own colours.
    He does not use the OpenAI API: say ChatGPT, never "API".
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user

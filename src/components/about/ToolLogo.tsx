@@ -8,7 +8,8 @@ const CAPCUT = "M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.6
 /*
  * Tool logos from Simple Icons (CC0). Brands that Simple Icons doesn't carry
  * (Adobe apps) get a neutral letter badge,
- * the way those apps label themselves. FilmCraft has only a picture logo, shown as it is. Logos are drawn in currentColor so they
+ * the way those apps label themselves. FilmCraft has only a picture logo:
+ * its owl was redrawn in lime in ChatGPT and sits on the same dark tile. Logos are drawn in currentColor so they
  * follow the theme (no blue/orange on the site).
  */
 const ICONS: Record<string, { path: string } | { text: string } | { img: string }> = {
@@ -34,7 +35,7 @@ const ICONS: Record<string, { path: string } | { text: string } | { img: string 
   "After Effects": { text: "Ae" },
   "Premiere Pro": { text: "Pr" },
   CapCut: { path: CAPCUT },
-  FilmCraft: { img: "/media/logos/filmcraft.webp" },
+  FilmCraft: { img: "/media/logos/filmcraft-lime.png" },
 };
 
 export default function ToolLogo({ name, size = 34, className = "", tile = false }: { name: string; size?: number; className?: string; /** Lime logo on a dark app-icon tile, like the letter badges. */ tile?: boolean }) {
@@ -45,7 +46,7 @@ export default function ToolLogo({ name, size = 34, className = "", tile = false
         <path d={i.path} />
       </svg>
     );
-  if (i && "img" in i) return <Image src={i.img} alt="" width={Math.round(size * 1.15)} height={Math.round(size * 1.15)} className={className} />;
+  const img = i && "img" in i ? i.img : null;
   const path = i && "path" in i ? i.path : null;
   const text = i && "text" in i ? i.text : name.slice(0, 2);
   // app-icon style tile (like Adobe's own Ps/Ai/Ae/Pr icons) in the site colours
@@ -55,7 +56,9 @@ export default function ToolLogo({ name, size = 34, className = "", tile = false
       className={`grid place-items-center rounded-[24%] border border-white/10 bg-[linear-gradient(145deg,#232323,#0b0b0b)] font-[family-name:var(--ff-display)] font-bold leading-none text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_14px_rgba(0,0,0,0.35)] ${className.replace(/\S*text-\S+/g, "")}`}
       style={{ width: size * 1.15, height: size * 1.15, fontSize: size * (text.length > 2 ? 0.36 : 0.5) }}
     >
-      {path ? (
+      {img ? (
+        <Image src={img} alt="" width={size} height={size} className="w-[86%]" />
+      ) : path ? (
         <svg viewBox="0 0 24 24" className="w-[64%]" fill="currentColor">
           <path d={path} />
         </svg>
