@@ -74,7 +74,6 @@ export default function TypedIntro({ lines }: { lines: string[] }) {
             {!picked && <span className="relative"><span className={`absolute left-0.5 top-[0.1em] h-[1.1em] w-[2px] bg-[#ff7ab6] ${done ? "[animation:blink_1s_steps(2)_infinite]" : ""}`} /></span>}
           </p>
         </div>
-        <span className="absolute -bottom-6 right-20 md:right-2 rounded-[4px] bg-[#b69cff] px-1.5 py-0.5 text-[10px] font-bold text-ink">Satoshi · 18</span>
       </div>
     </div>
   );

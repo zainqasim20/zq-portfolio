@@ -4,12 +4,13 @@ import { useEffect, useRef } from "react";
 import ToolLogo from "@/components/about/ToolLogo";
 
 /**
- * "Multiplayer" cursors of his tools flying around the whole hero, each with a
- * big name tag. Fast and across the full width (Zain, 2026-12-30: slow little
- * moves in one place looked dead). They fly behind him, never stop on him or on
- * each other, and stay above everything marked data-keep-clear (the headline and
- * the text box), so no text is ever covered. Pure decoration (aria-hidden);
- * stands still for reduced motion and stops off screen.
+ * "Multiplayer" cursors of his tools drifting over the whole hero, each with a
+ * big name tag. Slow, long glides across the screen, then a rest (Zain,
+ * 2026-12-30: fast ones "crash into each other", tiny moves in one spot look
+ * dead). Every route is checked against where the others will be, so two tags
+ * never touch. They pass behind him, never rest on him, and stay above
+ * everything marked data-keep-clear, so no text is ever covered. Pure decoration
+ * (aria-hidden); stands still for reduced motion and stops off screen.
  */
 type Tag = { name: string; job: string; color: string; phone?: boolean };
 const TAGS: Tag[] = [
@@ -22,7 +23,9 @@ const TAGS: Tag[] = [
   { name: "Claude Code", job: "coding", color: "#c8ff3d" },
   { name: "Next.js", job: "shipping", color: "#fde047", phone: true },
 ];
-const SPEED = 0.55; // px per ms
+const SPEED = 0.12; // px per ms, average over a glide
+const GAP = 10; // px always kept free between two tags
+const STEP = 60; // ms between two checks of a route
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
 export default function LiveCursors() {
@@ -33,7 +36,14 @@ export default function LiveCursors() {
     const items = [...el.querySelectorAll<HTMLElement>("[data-cur]")].filter((it) => it.offsetWidth);
     const keep = [...el.parentElement!.querySelectorAll("[data-keep-clear]")];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pos = items.map(() => ({ x: -999, y: -999 }));
+    // each cursor's current glide, so its place at any moment is known without measuring
+    const path = items.map(() => ({ x0: -999, y0: -999, x: -999, y: -999, t: 0, ms: 0 }));
+    const at = (j: number, time: number) => {
+      const p = path[j];
+      const k = p.ms ? Math.min(1, Math.max(0, (time - p.t) / p.ms)) : 1;
+      const e = (1 - Math.cos(Math.PI * k)) / 2; // same curve as the CSS easing below
+      return { x: p.x0 + (p.x - p.x0) * e, y: p.y0 + (p.y - p.y0) * e };
+    };
     const timers: number[] = [];
     let on = false;
     // sizes are read here only, not on every move
@@ -46,34 +56,58 @@ export default function LiveCursors() {
       floor = Math.min(...keep.map((k) => k.getBoundingClientRect().top - t)) - 28;
       size = items.map((it) => ({ w: it.offsetWidth, h: it.offsetHeight }));
     };
-    /** A free place anywhere in the hero: the best of some random ones, far from the others and far from where it is now. */
-    const place = (i: number) => {
+    /** Would cursor i touch another one on this glide, or after it, until all the others rest too? */
+    const clear = (i: number, to: { x: number; y: number }, now: number, ms: number) => {
+      const from = path[i];
+      const end = Math.max(now + ms, ...path.map((p) => p.t + p.ms)) + STEP;
+      for (let t = now; t <= end; t += STEP) {
+        const k = ms ? Math.min(1, (t - now) / ms) : 1;
+        const e = (1 - Math.cos(Math.PI * k)) / 2;
+        const x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e;
+        for (let j = 0; j < path.length; j++) {
+          if (j === i) continue;
+          const o = at(j, t);
+          if (x < o.x + size[j].w + GAP && x + size[i].w + GAP > o.x && y < o.y + size[j].h + GAP && y + size[i].h + GAP > o.y) return false;
+        }
+      }
+      return true;
+    };
+    const time = (i: number, to: { x: number; y: number }) => Math.max(2200, Math.hypot(to.x - path[i].x, to.y - path[i].y) / SPEED);
+    /** The best of some random places: far from here, far from the others, with a free way there. */
+    const place = (i: number, now: number, glide: boolean) => {
       const { w, h } = size[i];
-      const man = Math.min(H * 0.22, W * 0.24); // half his width
-      let best = { x: 8, y: top }, score = -1e9;
-      for (let k = 0; k < 24; k++) {
-        const x = between(6, W - w - 6), y = between(top, floor - h);
-        let gap = 420;
-        pos.forEach((p, j) => j !== i && (gap = Math.min(gap, Math.hypot(p.x - x, (p.y - y) * 2.4))));
+      const man = W < 768 ? W * 0.17 : Math.min(H * 0.22, W * 0.24); // half his width (phones: his body, tags may tuck behind an arm)
+      let best = null as { x: number; y: number } | null, score = -1e9;
+      for (let k = 0; k < 120; k++) {
+        const to = { x: between(6, W - w - 6), y: between(top, floor - h) };
+        const { x, y } = to;
         const onHim = y + h > H * 0.17 && x + w > W / 2 - man && x < W / 2 + man;
-        const s = gap + Math.min(Math.hypot(pos[i].x - x, pos[i].y - y), W * 0.7) * 0.35 - (onHim ? 1000 : 0);
-        if (s > score) [best, score] = [{ x, y }, s];
+        if (onHim) continue;
+        let gap = 420;
+        path.forEach((p, j) => j !== i && (gap = Math.min(gap, Math.hypot(p.x - x, (p.y - y) * 2.4))));
+        const s = gap + (glide ? Math.min(Math.hypot(path[i].x - x, path[i].y - y), W * 0.7) * 0.6 : 0);
+        if (s > score && clear(i, to, now, glide ? time(i, to) : 0)) [best, score] = [to, s];
       }
       return best;
     };
-    /** Sends one cursor to its next place; the browser glides it there (CSS transition). Returns how long that takes. */
+    /** Sends one cursor to its next place; the browser glides it there (CSS transition). Returns how long that takes, 0 if no way is free yet. */
     const go = (i: number, glide = true) => {
-      const to = place(i);
-      const ms = glide ? Math.min(2000, Math.max(650, Math.hypot(to.x - pos[i].x, to.y - pos[i].y) / SPEED)) : 0;
-      pos[i] = to;
-      items[i].style.transition = glide ? `transform ${Math.round(ms)}ms cubic-bezier(0.5, 0.05, 0.2, 1)` : "none";
+      const now = performance.now();
+      const to = place(i, now, glide);
+      if (!to) return 0;
+      const ms = glide ? time(i, to) : 0;
+      path[i] = { x0: path[i].x, y0: path[i].y, ...to, t: now, ms };
+      items[i].style.transition = glide ? `transform ${Math.round(ms)}ms cubic-bezier(0.37, 0, 0.63, 1)` : "none";
       items[i].style.transform = `translate3d(${to.x.toFixed(1)}px, ${to.y.toFixed(1)}px, 0)`;
       return ms;
     };
     const next = (i: number, wait: number) => {
-      timers[i] = window.setTimeout(() => next(i, go(i) + between(200, 900)), wait);
+      timers[i] = window.setTimeout(() => {
+        const ms = go(i);
+        next(i, ms ? ms + between(1200, 3200) : 500);
+      }, wait);
     };
-    const start = () => items.forEach((_, i) => next(i, between(0, 900)));
+    const start = () => items.forEach((_, i) => next(i, Math.max(0, path[i].t + path[i].ms - performance.now()) + between(0, 2500)));
     const stop = () => timers.forEach(clearTimeout);
 
     measure();
@@ -105,10 +139,10 @@ export default function LiveCursors() {
           <svg viewBox="0 0 16 18" className={`drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] w-4 md:w-[22px]`}>
             <path d="M1 1l13 7-6 1.6L5.4 16z" fill={t.color} stroke="#080808" strokeWidth="1.2" strokeLinejoin="round" />
           </svg>
-            <span className="ml-3 mt-0.5 flex w-max items-center gap-1.5 rounded-[9px] py-1 pl-1 pr-2.5 text-[11px] font-bold text-ink shadow-[0_8px_22px_rgba(0,0,0,0.45)] md:ml-5 md:gap-2 md:rounded-[11px] md:pr-3.5 md:text-[15px]" style={{ background: t.color }}>
-              <ToolLogo name={t.name} tile size={18} className="md:scale-110" />
+            <span className="ml-3 mt-0.5 flex w-max items-center gap-1.5 rounded-[9px] py-1 pl-1 pr-2.5 text-[11px] font-bold text-ink shadow-[0_8px_22px_rgba(0,0,0,0.45)] md:ml-5 md:gap-2 md:rounded-[11px] md:text-[13px] xl:pr-3.5 xl:text-[15px]" style={{ background: t.color }}>
+              <ToolLogo name={t.name} tile size={18} className="xl:scale-110" />
               <span>
-                {t.name} <span className="font-medium opacity-65 max-md:hidden">{t.job}</span>
+                {t.name} <span className="font-medium opacity-65 max-xl:hidden">{t.job}</span>
               </span>
             </span>
         </div>

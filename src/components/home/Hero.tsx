@@ -89,7 +89,7 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
           <div className="mt-6 lg:mt-0" data-keep-clear>
             <TypedIntro lines={INTRO} />
           </div>
-          <div className="mt-9 flex gap-2 max-lg:[&_.btn]:min-h-11 max-lg:[&_.btn]:px-4 max-lg:[&_.btn]:text-[0.84rem] max-[379px]:[&_.btn]:px-3 max-[379px]:[&_.btn]:text-[0.78rem] lg:flex-wrap lg:gap-3">
+          <div className="mt-5 flex gap-2 max-lg:[&_.btn]:min-h-11 max-lg:[&_.btn]:px-4 max-lg:[&_.btn]:text-[0.84rem] max-[379px]:[&_.btn]:px-3 max-[379px]:[&_.btn]:text-[0.78rem] lg:flex-wrap lg:gap-3">
             <Magnetic>
               <Link href="/work" className="btn btn-primary">
                 Selected work <span aria-hidden>→</span>

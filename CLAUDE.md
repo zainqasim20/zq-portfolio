@@ -142,8 +142,8 @@ reply in English, in simple words.**
    for motion or AI. Hero cursors all equal and spread out. Reload always starts at the top.
    Rules are numbered 01, 02. "Available for projects" sits by the logo. Videos in the wall
    stay one height. Every number on the site must be one he can explain from his CV.
-   Cursors fly FAST over the whole width of the hero (small slow moves rejected), never
-   over text. Tools show their real logo, never a made-up letter badge if a logo exists.
+   Cursors glide SLOWLY over the whole hero and rest here and there; they never touch each
+   other and never cover text (fast ones and tiny moves in one spot were both rejected). Tools show their real logo, never a made-up letter badge if a logo exists.
    He does not use the OpenAI API: say ChatGPT, never "API".
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
