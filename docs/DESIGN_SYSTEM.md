@@ -87,7 +87,7 @@ true 390×844 phone screen at 3×.
 | `BrowserFrame`, `PhoneFrame`, `BrandPlate` | work/Devices.tsx |
 | `SectionHead`, `PageHero` | components/ |
 | `VideoTile`, `Theatre` (player), `VideoTabs` (Motion, by kind), `TabShape` (drawing for an empty tab), `ProjectVideos` | media/ |
-| `AgentGraph` (interactive SVG node map) | ai/ |
+| `AgentStudio` (one job played as a film: brief → agents → checks → Zain → live) | ai/ |
 | `ContactForm`, `CopyEmail` | contact/ |
 
 ## Avoid (from the brief)

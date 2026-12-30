@@ -7,7 +7,7 @@ const GLYPHS = "abcdeghknopqrsuvxyz";
 const HOLD = 0.6;
 const CLOSE = 0.55;
 /** Length of the opening (title, strips, title out). Matches .reel in globals.css. */
-const LOAD_MS = 5700;
+const LOAD_MS = 6100;
 
 /**
  * Drives the home projects section (SelectedWork.tsx). Page scroll stays

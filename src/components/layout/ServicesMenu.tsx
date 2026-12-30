@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import ServiceIcon from "@/components/ServiceIcon";
+import ServicePreview, { type ServiceMedia } from "./ServicePreview";
 
-/** `image` = real work of that service, on that brand's colour. */
-export type ServiceLink = { href: string; id: string; label: string; short: string; image: string; stage: string };
+export type ServiceLink = { href: string; id: string; label: string; short: string };
 
 export const Chevron = ({ open }: { open: boolean }) => (
   <svg viewBox="0 0 12 12" aria-hidden className={`h-3 w-3 fill-none stroke-current transition-transform duration-300 ${open ? "rotate-180" : ""}`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -18,9 +17,9 @@ export const Chevron = ({ open }: { open: boolean }) => (
 /**
  * "Services" in the navbar: the word opens the overview, the arrow (or resting
  * the mouse on it) opens a panel: every service with its icon and one line, and
- * real work on the right that follows the service under the mouse.
+ * a picture on the right of what that service hands over (ServicePreview.tsx).
  */
-export default function ServicesMenu({ services, active, className }: { services: ServiceLink[]; active: boolean; className: string }) {
+export default function ServicesMenu({ services, media, active, className }: { services: ServiceLink[]; media: ServiceMedia; active: boolean; className: string }) {
   const pathname = usePathname();
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -103,14 +102,10 @@ export default function ServicesMenu({ services, active, className }: { services
               </li>
             ))}
           </ul>
-          <Link href="/services" onClick={() => setOpen(false)} className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[18px]">
+          <Link href="/services" onClick={() => setOpen(false)} className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px]">
             {services.map((s, i) => (
-              <span key={s.href} aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${at === i ? "opacity-100" : "opacity-0"}`} style={{ background: s.stage }}>
-                {used && (
-                  <span className={`absolute left-6 right-0 top-6 aspect-[16/11] overflow-hidden rounded-l-[12px] shadow-[0_24px_50px_-16px_rgba(0,0,0,0.7)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${at === i ? "" : "translate-y-5"}`}>
-                    <Image src={s.image} alt="" fill quality={90} sizes="340px" className="object-cover object-left-top" />
-                  </span>
-                )}
+              <span key={s.href} aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${at === i ? "opacity-100" : "opacity-0"}`}>
+                {used && <ServicePreview id={s.id} on={open && at === i} media={media} />}
               </span>
             ))}
             <span className="relative m-2 flex items-center justify-between rounded-[14px] bg-[#080808] px-4 py-3 text-[0.92rem] font-semibold text-fg transition-colors group-hover:bg-accent group-hover:text-ink">

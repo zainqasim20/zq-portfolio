@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import WallTile, { RATIO } from "./WallTile";
+import WallTile from "./WallTile";
 import Theatre from "./Theatre";
 import TabShape from "./TabShape";
 import type { MotionTab, Video } from "@/lib/content";
@@ -119,8 +119,7 @@ export default function VideoTabs({ tabs, videos }: { tabs: MotionTab[]; videos:
               {Array.from({ length: batches }, (_, k) => {
                 const part = shown.slice(k * BATCH, (k + 1) * BATCH);
                 return (
-                  // one or two tall videos alone would be blown up to fill the row, so the rest stays free
-                  <div key={k} className="video-wall" data-loose={part.reduce((sum, v) => sum + RATIO[v.aspect], 0) < 1.7 || undefined}>
+                  <div key={k} className="video-wall">
                     {part.map((v) => (
                       <WallTile key={v.id} v={v} onOpen={() => set("v", v.id)} />
                     ))}

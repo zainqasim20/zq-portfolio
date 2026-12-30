@@ -2,7 +2,7 @@ import Hero from "@/components/home/Hero";
 import Band from "@/components/home/Band";
 import SelectedWork from "@/components/home/SelectedWork";
 import Capabilities from "@/components/home/Capabilities";
-import { getCapabilities, getProfile, getProjects, getServices } from "@/lib/content";
+import { getCapabilities, getProfile, getProjects, getServices, getVideos } from "@/lib/content";
 
 /**
  * Short homepage: hero + numbers, a few featured projects, services, videos,
@@ -19,7 +19,7 @@ export default function Home() {
       <Hero p={p} projectCount={projects.length} />
       <SelectedWork projects={featured} others={others} total={projects.length} />
       <Band />
-      <Capabilities caps={getCapabilities()} projects={featured} services={getServices()} />
+      <Capabilities caps={getCapabilities()} projects={featured} services={getServices()} clip={getVideos().find((v) => v.preview && v.tabs.includes("3d-animation"))} />
     </div>
   );
 }

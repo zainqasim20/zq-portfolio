@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — Clearer services, new AI diagram, calmer hero
+- Home: all nine cursors are the same size (Next.js too) and spread out so they never overlap. "Available for projects" is a pill next to the logo (on phones beside the headline). "Now Live" stays readable for about a second, then disappears as the first project comes in.
+- Services menu: every service has its own picture of what you get: design = wireframe to screen, website = a live site, motion = three real videos, AI = a task going through an agent. The Motion card on Home plays a 3D video, not a website.
+- Motion page: the node diagram is now a small film of one job (brief, split, create, check, decide, live). Rules are 01 to 04. "What I use" removed. All videos in a row share one height.
+- Reloading any page starts at the top; the back button still keeps the place.
+- WhatsApp button: white icon.
+
 ## 2026-12-30 — Phone version tightened
 - Home on phones: walk-in, falling letters, cursors, headline, typing box and buttons all fit on the first screen, like desktop. The typing box no longer changes height.
 - Projects on phones: one big project, then two small ones (page almost half as long). Footer, services, about, contact, case studies and the Motion page are much shorter with nothing removed; long job lists open with "Show all points".

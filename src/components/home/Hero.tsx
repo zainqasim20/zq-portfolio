@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 import Counter from "@/components/motion/Counter";
+import Available from "@/components/layout/Available";
 import HeroWalk from "./HeroWalk";
 import LiveCursors from "./LiveCursors";
 import TypedIntro from "./TypedIntro";
@@ -67,6 +68,8 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
           <p className="t-label text-fg-3" data-reveal style={{ ["--d" as string]: 300 }}>
             <span className="text-lime">{"//"}</span> {p.title} — {p.location.split(",")[0]}
           </p>
+          {/* large screens have it in the navbar */}
+          <Available className="absolute bottom-1.5 right-[var(--gutter)] md:static md:mt-3 xl:hidden" />
           <h1 id="hero-title" data-keep-clear className="mt-2 font-[family-name:var(--ff-display)] text-[clamp(2.1rem,4.6vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em]">
             <span className="mask-line" style={{ ["--d" as string]: 380 }}>
               <span>I design it.</span>
@@ -79,10 +82,6 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
             </span>
             <span className="sr-only"> Zain Qasim, {p.title}</span>
           </h1>
-          <p className="t-label mt-4 flex items-center gap-2 text-fg-3 max-lg:hidden" data-reveal style={{ ["--d" as string]: 620 }}>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent [animation:pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />
-            Available for projects
-          </p>
         </div>
 
         {/* bottom-right: typed intro + CTAs */}
@@ -101,8 +100,6 @@ export default function Hero({ p, projectCount }: { p: Profile; projectCount: nu
             </Link>
           </div>
         </div>
-
-        <span aria-hidden className="t-label absolute bottom-4 right-[var(--gutter)] z-[4] hidden text-fg-3 lg:block">Scroll ↓</span>
       </div>
 
       {/* the numbers */}

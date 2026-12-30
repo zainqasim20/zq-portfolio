@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import ServicesMenu, { Chevron, type ServiceLink } from "./ServicesMenu";
+import type { ServiceMedia } from "./ServicePreview";
 import ServiceIcon from "@/components/ServiceIcon";
+import Available from "./Available";
 import Monogram from "@/components/brand/Monogram";
 
-export default function Header({ cv, services }: { cv: string; services: ServiceLink[] }) {
+export default function Header({ cv, services, media }: { cv: string; services: ServiceLink[]; media: ServiceMedia }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false); // services list in the phone menu
@@ -49,13 +51,16 @@ export default function Header({ cv, services }: { cv: string; services: Service
         className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled && !open ? "is-scrolled" : ""}`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6 md:gap-3 lg:gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
+          <div className="flex items-center gap-5">
           <Link href="/" className="group flex items-center gap-3" aria-label="Zain Qasim, home">
             <Monogram size={34} title="" className="text-fg" />
           </Link>
+          <Available className="max-xl:hidden" />
+          </div>
 
           <nav aria-label="Main" className="glass relative hidden items-center gap-1 rounded-[16px] p-1.5 md:flex">
             {NAV.map((n) => n.href === "/services" ? (
-              <ServicesMenu key={n.href} services={services} active={isActive(n.href)} className="whitespace-nowrap px-2 py-2.5 text-[0.85rem] font-semibold leading-none lg:px-4 lg:text-[0.92rem]" />
+              <ServicesMenu key={n.href} services={services} media={media} active={isActive(n.href)} className="whitespace-nowrap px-2 py-2.5 text-[0.85rem] font-semibold leading-none lg:px-4 lg:text-[0.92rem]" />
             ) : (
               <Link
                 key={n.href}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/SectionHead";
-import AgentGraph from "@/components/ai/AgentGraph";
+import AgentStudio from "@/components/ai/AgentStudio";
 import ProjectVideos from "@/components/media/ProjectVideos";
 import ProjectTile from "@/components/work/ProjectTile";
 import { getProfile, getProject, getService, getServices, getVideos, toTile } from "@/lib/content";
@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <section className="wrap border-t border-line py-10 md:py-24">
           <SectionHead label="Workflow" lines={["How my AI agents", <span key="b" className="serif">work together.</span>]} aside={<Link href="/motion#ai-lab" className="link-u text-fg">See my AI workflow in the AI Lab →</Link>} />
           <div className="mt-6 md:mt-14">
-            <AgentGraph />
+            <AgentStudio portrait="/media/profile/zain-v7.png" />
           </div>
         </section>
       )}

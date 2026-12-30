@@ -1,5 +1,5 @@
 import SectionHead from "@/components/SectionHead";
-import AgentGraph from "./AgentGraph";
+import AgentStudio from "./AgentStudio";
 
 const PRINCIPLES = [
   { t: "Agents draft, I decide", d: "AI produces first drafts in parallel. Every creative and technical decision is still mine." },
@@ -7,8 +7,6 @@ const PRINCIPLES = [
   { t: "Parallel, not sequential", d: "Research, design, code, video and copy run at the same time, so one person can carry several client projects." },
   { t: "Checks before people", d: "Builds, screenshots and basic accessibility checks run automatically before anything reaches a human." },
 ];
-
-const STACK = ["Claude", "Claude Code", "ChatGPT", "OpenAI", "Custom AI agents", "AI sub-agents", "Multi-agent workflows", "Voice commands", "AI-assisted product design", "AI video production", "Workflow automation"];
 
 /** AI Lab: how the agents work together. Sits above the videos on the Motion page (Zain, 2026-12-28). */
 export default function AILab() {
@@ -30,7 +28,7 @@ export default function AILab() {
       </p>
 
       <div className="mt-6 md:mt-14">
-        <AgentGraph />
+        <AgentStudio portrait="/media/profile/zain-v7.png" />
       </div>
 
       {/* Stairs: each card stops a step lower than the last one and the next slides over it (Zain wanted these back, 2026-12-29) */}
@@ -45,10 +43,10 @@ export default function AILab() {
                 style={last ? undefined : { background: ["#0e0e0e", "#151515", "#1c1c1c"][i] }}
               >
                 <span aria-hidden className={`pointer-events-none absolute -bottom-[0.16em] right-4 font-[family-name:var(--ff-display)] text-[clamp(9rem,20vw,17rem)] font-bold leading-none ${last ? "text-ink/10" : "text-white/[0.05]"}`}>
-                  {i + 1}
+                  0{i + 1}
                 </span>
                 <span className={`inline-flex h-8 w-fit items-center rounded-full px-4 font-[family-name:var(--ff-display)] text-sm font-semibold md:h-10 ${last ? "bg-ink text-accent" : "bg-accent text-ink"}`}>
-                  Rule {i + 1}
+                  Rule 0{i + 1}
                 </span>
                 <div className="relative grid gap-2 p-3 md:gap-4 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10 md:p-6">
                   <h3 className="font-[family-name:var(--ff-display)] text-[clamp(1.6rem,4.4vw,4rem)] font-semibold leading-[1] tracking-[-0.02em]">{p.t}</h3>
@@ -59,16 +57,6 @@ export default function AILab() {
           );
         })}
       </ol>
-
-      <h3 className="t-label mt-6 text-fg-3 md:mt-10">What I use</h3>
-      <ul className="mt-3 flex flex-wrap gap-1.5 md:mt-4 md:gap-2">
-        {STACK.map((s) => (
-          <li key={s} className="rounded-full border border-line-strong px-3 py-1.5 text-[0.82rem] font-semibold md:px-4 md:py-2 md:text-base">
-            {s}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 max-w-[70ch] text-sm text-fg-3">Private prompts, client data and API keys stay private. This shows the method, not anyone&apos;s confidential work.</p>
     </section>
   );
 }

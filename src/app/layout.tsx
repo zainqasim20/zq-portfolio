@@ -79,14 +79,11 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/** The Services menu, each with real work: the service's first project, for motion a wide video. */
-function serviceLinks() {
-  const video = getVideos().find((v) => v.aspect === "16:9");
-  return getServices().map((s) => {
-    const p = getProject(s.work[0].slug)!;
-    const own = s.id === "motion" && video ? { image: video.poster, stage: "#1d1d1d" } : { image: p.cover!, stage: p.stage };
-    return { href: `/services/${s.slug}`, id: s.id, label: s.name, short: s.short, ...own };
-  });
+/** Pictures for the Services panel: one designed phone screen, one live site, three videos that are not about websites. */
+function serviceMedia() {
+  const phone = getProject("the-florist")!, site = getProject("perfect-food-industries")!;
+  const clips = getVideos().filter((v) => v.aspect === "9:16" && v.preview).slice(0, 3).map((v) => ({ poster: v.poster, preview: v.preview! }));
+  return { phone: phone.screenshots.mobile[0], site: { image: site.screenshots.desktop[0], url: site.url ?? null }, clips };
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -113,12 +110,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js')",
+              "document.documentElement.classList.add('js');" +
+              // a reload always starts at the top of the page (Zain, 2026-12-30); back/forward keeps its place
+              "try{if(performance.getEntriesByType('navigation')[0].type==='reload'){var h=history,used=0,ev=['wheel','touchstart','keydown','pointerdown'];h.scrollRestoration='manual';if(location.hash)h.replaceState(h.state,'',location.pathname+location.search);var free=function(){used=1;h.scrollRestoration='auto';ev.forEach(function(e){removeEventListener(e,free)})};ev.forEach(function(e){addEventListener(e,free,{passive:true})});var top0=function(){used||scrollTo(0,0)};top0();addEventListener('DOMContentLoaded',top0);addEventListener('load',function(){top0();setTimeout(top0,60)})}}catch(e){}",
           }}
         />
         <SmoothScroll />
         <RevealObserver />
-        <Header cv={p.cv} services={serviceLinks()} />
+        <Header cv={p.cv} services={getServices().map((s) => ({ href: `/services/${s.slug}`, id: s.id, label: s.name, short: s.short }))} media={serviceMedia()} />
         <main id="main" tabIndex={-1} className="relative outline-none">
           {children}
         </main>

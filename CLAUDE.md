@@ -101,7 +101,7 @@ reply in English, in simple words.**
    must follow the live sites by themselves (the daily GitHub job re-records a
    changed site; never an iframe, it made the site lag). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
-   box, Download CV prominent; floating WhatsApp button stays (filled dark icon on the brand lime since 2026-12-29, no black ring).
+   box, Download CV prominent; floating WhatsApp button stays (filled white icon on the brand lime since 2026-12-30, no ring).
    Contact icons are filled, not outlined. The green light
    on his photo always needs a visible source on the lit side: home = hanging tube
    that flickers with the light on him (`.hero-lamp`, `.lit`); About = lime light
@@ -137,6 +137,11 @@ reply in English, in simple words.**
    desktop one does (walk-in, cursors, typing) on ONE screen. Minimum space, maximum
    content: tight spacing, no empty areas. Check every page at 390 and 360 px. Keep the
    stats as they are (he refused more of them).
+   2026-12-30 (later): every service needs its own kind of picture (design = wireframe to
+   screen, website = live site, motion = real videos, AI = agents); never a website picture
+   for motion or AI. Hero cursors all equal and spread out. Reload always starts at the top.
+   Rules are numbered 01, 02. "Available for projects" sits by the logo. Videos in the wall
+   stay one height. Every number on the site must be one he can explain from his CV.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

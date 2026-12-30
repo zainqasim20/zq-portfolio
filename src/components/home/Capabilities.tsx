@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AutoVideo from "@/components/media/AutoVideo";
 import SectionHead from "@/components/SectionHead";
-import type { Capabilities as Caps, Project, Service } from "@/lib/content";
+import type { Capabilities as Caps, Project, Service, Video } from "@/lib/content";
 
 /** The whole card opens its service page; the arrow shows it can be clicked. */
 function Open({ service, dark = false }: { service?: Service; dark?: boolean }) {
@@ -21,12 +21,11 @@ function Open({ service, dark = false }: { service?: Service; dark?: boolean }) 
  * development = wide tile with a live site; AI agents = animated agent map;
  * Motion = a showcase clip playing edge to edge. A moving strip of tools below.
  */
-export default function Capabilities({ caps, projects, services }: { caps: Caps; projects: Project[]; services: Service[] }) {
+export default function Capabilities({ caps, projects, services, clip }: { caps: Caps; projects: Project[]; services: Service[]; /** A real video, not a website recording. */ clip?: Video }) {
   const s = Object.fromEntries(caps.services.map((x) => [x.id, x]));
   const page = (id: string) => services.find((x) => x.id === id);
   const phones = projects.filter((p) => p.screenshots.mobile[0]).slice(0, 3).map((p) => p.screenshots.mobile[0]);
   const site = projects.find((p) => p.live?.desktop && /momentum/.test(p.slug)) ?? projects.find((p) => p.live?.desktop);
-  const clip = projects.flatMap((p) => p.videos).find((v) => v.preview && v.aspect === "16:9");
   const tools = caps.tools.flatMap((g) => g.items);
   const AGENTS = ["Research", "Design", "Code", "Video", "Content", "QA"];
 
