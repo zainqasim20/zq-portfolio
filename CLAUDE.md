@@ -101,7 +101,7 @@ reply in English, in simple words.**
    must follow the live sites by themselves (the daily GitHub job re-records a
    changed site; never an iframe, it made the site lag). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
-   box, Download CV prominent; floating WhatsApp button stays (since 2026-12-30: filled white icon on a dark circle with a thin lime ring).
+   box, Download CV prominent; floating WhatsApp button stays (since 2026-12-30: filled lime icon on a dark circle with a thin lime ring).
    Contact icons are filled, not outlined. The green light
    on his photo always needs a visible source on the lit side: home = hanging tube
    that flickers with the light on him (`.hero-lamp`, `.lit`); About = lime light
@@ -142,6 +142,9 @@ reply in English, in simple words.**
    for motion or AI. Hero cursors all equal and spread out. Reload always starts at the top.
    Rules are numbered 01, 02. "Available for projects" sits by the logo. Videos in the wall
    stay one height. Every number on the site must be one he can explain from his CV.
+   Cursors fly FAST over the whole width of the hero (small slow moves rejected), never
+   over text. Tools show their real logo, never a made-up letter badge if a logo exists.
+   He does not use the OpenAI API: say ChatGPT, never "API".
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

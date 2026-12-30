@@ -5,7 +5,9 @@
 - Services menu: every service has its own picture of what you get: design = wireframe to screen, website = a live site, motion = three real videos, AI = a task going through an agent. The Motion card on Home plays a 3D video, not a website.
 - Motion page: the node diagram is now a small film of one job (brief, split, create, check, decide, live). Rules are 01 to 04. "What I use" removed. All videos in a row share one height.
 - Reloading any page starts at the top; the back button still keeps the place.
-- WhatsApp button: white icon on a dark circle with a thin lime ring.
+- WhatsApp button: lime icon on a dark circle with a thin lime ring.
+- Home cursors fly fast across the whole hero instead of small slow moves. CapCut and ChatGPT show their real logos. The "OpenAI API" cursor and tool are gone (he uses ChatGPT, not the API).
+- About numbers: "Features shipped" and "Products on one design system" replaced by "8+ Industries" and "0 Handoffs". Apex Skyline is now listed as real estate, as on its own website.
 
 ## 2026-12-30 — Phone version tightened
 - Home on phones: walk-in, falling letters, cursors, headline, typing box and buttons all fit on the first screen, like desktop. The typing box no longer changes height.

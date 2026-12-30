@@ -29,7 +29,7 @@
     { "value": 4, "suffix": "+", "label": "Years of experience" },
     { "value": 8, "suffix": "+", "label": "Brands served" },
     { "value": 10, "suffix": "×", "label": "Faster with AI agents" },
-    { "value": 10, "suffix": "+", "label": "Features shipped" },
-    { "value": 4, "suffix": "+", "label": "Products on one design system" }
+    { "value": 8, "suffix": "+", "label": "Industries" },
+    { "value": 0, "label": "Handoffs: one person from design to launch" }
   ]
 }

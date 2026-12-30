@@ -9,6 +9,11 @@ LinkedIn linkedin.com/in/zain-qasim-9zq · Behance behance.net/zainqasim20.
 Source of truth for facts: the CV at `assets/documents/cv.html`
 (also served as `/documents/zain-qasim-cv.pdf`) and Zain's own instructions.
 
+Behind "8+ Industries" (Zain, 2026-12-30): e-commerce (The Florist, Korric, BikeBox), food
+(Perfect Food), home services (Taskerz, SwiftMEP), chauffeurs (Safer Driver, Safe Driver UAE),
+heavy-vehicle booking (GoZowo), real estate (Apex Skyline), telecom (NOW Mobile), government
+paperwork services (Hadir 247), video and creator content (Danyal Editx, @mubin.faisal.ahmed).
+
 Positioning: one multidisciplinary person who takes an idea through research,
 design, development, AI automation, animation and video, to delivery.
 Audience: international clients, recruiters, freelance leads.
