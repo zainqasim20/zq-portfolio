@@ -1,0 +1,18 @@
+{
+  "id": "look-inside-earbuds",
+  "title": "Look inside",
+  "brand": "ZQ Assists",
+  "category": "3D Animation",
+  "tabs": [
+    "3d-animation",
+    "ads-explainers"
+  ],
+  "aspect": "9:16",
+  "src": "/media/videos/zq-assists/look-inside-earbuds-521afe.mp4",
+  "preview": "/media/videos/zq-assists/look-inside-earbuds-521afe-preview.mp4",
+  "poster": "/media/videos/zq-assists/look-inside-earbuds-521afe.jpg",
+  "duration": 30,
+  "kind": "portfolio-showcase",
+  "description": "A concept pair of wireless earbuds, modelled, lit and animated in 3D from scratch. The case opens, an earbud comes apart piece by piece, and everything lands back in place on the beat. Own studio work, not a real product.",
+  "order": 1
+}
