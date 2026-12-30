@@ -101,7 +101,7 @@ reply in English, in simple words.**
    must follow the live sites by themselves (the daily GitHub job re-records a
    changed site; never an iframe, it made the site lag). The job commits to `main`,
    so run `git pull --rebase` before pushing. Navbar always visible, links in one
-   box, Download CV prominent; floating WhatsApp button stays (filled white icon on the brand lime since 2026-12-30, no ring).
+   box, Download CV prominent; floating WhatsApp button stays (since 2026-12-30: filled white icon on a dark circle with a thin lime ring).
    Contact icons are filled, not outlined. The green light
    on his photo always needs a visible source on the lit side: home = hanging tube
    that flickers with the light on him (`.hero-lamp`, `.lit`); About = lime light

@@ -987,9 +987,9 @@ body:has(.contact-page) .foot-cta { display: none; }
   width: 64px;
   place-items: center;
   border-radius: 50%;
-  background: var(--accent); /* the site's own lime, not WhatsApp green (Zain, 2026-12-29) */
-  color: #fff; /* white icon (Zain, 2026-12-30) */
-  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+  background: #161616; /* dark, lime ring, white icon: his pick (Zain, 2026-12-30) */
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--accent), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s var(--ease-out);
 }
 .wa-float:hover { transform: translateY(-4px); }

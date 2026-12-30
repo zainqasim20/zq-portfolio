@@ -5,7 +5,7 @@
 - Services menu: every service has its own picture of what you get: design = wireframe to screen, website = a live site, motion = three real videos, AI = a task going through an agent. The Motion card on Home plays a 3D video, not a website.
 - Motion page: the node diagram is now a small film of one job (brief, split, create, check, decide, live). Rules are 01 to 04. "What I use" removed. All videos in a row share one height.
 - Reloading any page starts at the top; the back button still keeps the place.
-- WhatsApp button: white icon.
+- WhatsApp button: white icon on a dark circle with a thin lime ring.
 
 ## 2026-12-30 — Phone version tightened
 - Home on phones: walk-in, falling letters, cursors, headline, typing box and buttons all fit on the first screen, like desktop. The typing box no longer changes height.
