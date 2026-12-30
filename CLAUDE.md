@@ -33,7 +33,7 @@ reply in English, in simple words.**
 5. **Keep the folder lean (Zain, 2026-12-21).** When something is removed,
    replaced or no longer used by the website, delete its files and code too —
    don't let the folder grow. Keep only what the live site uses, plus the
-   sources needed to rebuild it (content JSON, scripts, `scripts/blender/`,
+   sources needed to rebuild it (content JSON, scripts,
    `assets/screenshots/*/meta.json`) and Zain's own uploads in
    `assets/originals/` (his photo, CV). Screenshots are stored once, in
    `public/media/projects/`. Video masters are deleted after their web copies
@@ -70,8 +70,8 @@ reply in English, in simple words.**
    Round 7 (2026-12-24): Zain DOES want the mascot (not his real photo) —
    polished, full body, slim face. It must move, talk and LISTEN: voice
    command "open about" → he points up, a hand flies to that menu link and
-   opens it (`components/mascot/Mascot.tsx`, poses from ChatGPT Images in
-   `assets/originals/mascot/`, processed by `scripts/mascot-key.mjs`). Work
+   opens it (all of its files were deleted 2026-12-30, see the last
+   mascot line below). Work
    section = sticky stacking project cards (not a 2x2 grid); disciplines =
    numbered list + big stage; videos = one big player + playlist.
    Round 8: sticky stack, tab list and video player all called OUTDATED /
@@ -161,9 +161,6 @@ npm run dev                                   # local preview, http://localhost:
 npm run build                                 # production build + type check
 node scripts/capture-website.mjs <slug>       # screenshots of a project's live site
 node scripts/record-site.mjs <slug>           # screen-record the live site (desktop + phone MP4)
-node scripts/mascot3d-mask.mjs                # 3D mascot: cut out assets/originals/mascot3d/apose.png
-blender -b -P scripts/blender/mascot3d_build.py -- assets/originals/mascot3d/apose-cut.png scripts/blender/mascot_landmarks.json public/media/mascot3d/zain.glb
-node scripts/mascot-key.mjs                   # mascot poses (assets/originals/mascot/*.png) → public/media/mascot/*.webp
 python scripts/hero-video.py w l j out         # hero walk-in video (steps are at the top of the file)
 node scripts/refresh-live.mjs [slug]          # check live sites, re-record changed ones (runs daily on GitHub)
 node scripts/make-cv.mjs                      # CV: assets/documents/cv.html → the Download CV file

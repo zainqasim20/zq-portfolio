@@ -30,7 +30,7 @@ node scripts/render.mjs the-florist  # render MP4s
 | `src/components/` | UI: `three/` (3D ZQ scene), `home/`, `work/`, `media/`, `ai/`, `motion/`, `layout/` |
 | `public/media/` | Web-ready screenshots and videos |
 | `assets/` | Working files: `incoming/` (drop new files here), `originals/`, `screenshots/` (+ brand metadata) |
-| `scripts/` | `capture-website`, `import-assets`, `validate-content`, `qa-screens`, `seed-projects` |
+| `scripts/` | `capture-website`, `import-assets`, `validate-content`, `qa-screens` |
 | `video-studio/` | Remotion project: templates, configurations, renders |
 | `docs/` | Project memory: context, design system, animation rules, workflows, deployment |
 

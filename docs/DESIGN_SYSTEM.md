@@ -60,11 +60,6 @@ true 390×844 phone screen at 3×.
   stage) → video studio (big player + playlist) → footer (lime "let's talk"
   panel with the waving mascot, links row, giant centred name). Everything
   else lives on its own page. Nav label for `/work` is "Projects".
-- Mascot: `components/mascot/Mascot.tsx`. Poses = `public/media/mascot/{idle,wave,point,talk,listen}.webp`.
-  New pose: make it in ChatGPT Images from an existing pose ("same exact
-  character, same framing, change ONLY the pose", flat magenta #FF00FF
-  background), save to `assets/originals/mascot/<pose>.png`, run
-  `node scripts/mascot-key.mjs`.
 - Update 2026-12-28: home projects = the "reel" (`.reel`, `SelectedWork.tsx`,
   `ReelStage.tsx`): title from the centre, projects flash in one by one, two
   halves close, letters shuffle into "See more projects".

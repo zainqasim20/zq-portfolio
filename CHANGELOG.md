@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 — Folder clean-up
+- Checked every file against the live site. Removed what was rejected or replaced: the mascot scripts and Blender files (mascot dropped 2026-12-24) and the one-off `seed-projects` script. Nothing the site uses was touched; the scripts can be restored from git (0b47691).
+
 ## 2026-12-30 — Clearer services, new AI diagram, calmer hero
 - Home: all nine cursors are the same size (Next.js too) and spread out so they never overlap. "Available for projects" is a pill next to the logo (on phones beside the headline). "Now Live" stays readable for about a second, then disappears as the first project comes in.
 - Services menu: every service has its own picture of what you get: design = wireframe to screen, website = a live site, motion = three real videos, AI = a task going through an agent. The Motion card on Home plays a 3D video, not a website.
