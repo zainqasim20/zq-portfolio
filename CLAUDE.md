@@ -144,7 +144,8 @@ reply in English, in simple words.**
    stay one height. Every number on the site must be one he can explain from his CV.
    Cursors glide SLOWLY over the whole hero and rest here and there; they never touch each
    other and never cover text (fast ones and tiny moves in one spot were both rejected). Tools show their real logo, never a made-up letter badge if a logo exists,
-   and always in our lime on the dark tile with depth, never in the brand's own colours.
+   and always as an SVG vector (never a picture) in our lime on the dark tile, true to the real logo with its
+   detail and depth (a simplified cartoon version was rejected), never in the brand's own colours.
    He does not use the OpenAI API: say ChatGPT, never "API".
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user

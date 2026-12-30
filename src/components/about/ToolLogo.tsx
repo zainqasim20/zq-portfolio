@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { siAnthropic, siBlender, siClaude, siCss, siFigma, siGithub, siGoogle, siGooglegemini, siHtml5, siJavascript, siNextdotjs, siPerplexity, siReact, siWordpress } from "simple-icons";
 
 /** ChatGPT mark (Simple Icons 13) and the CapCut mark (theSVG): the current Simple Icons no longer has them. */
@@ -9,7 +8,7 @@ const CAPCUT = "M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.6
  * Tool logos from Simple Icons (CC0). Brands that Simple Icons doesn't carry
  * (Adobe apps) get a neutral letter badge,
  * the way those apps label themselves. FilmCraft has only a picture logo:
- * its owl was redrawn in lime in ChatGPT and sits on the same dark tile. Logos are drawn in currentColor so they
+ * its owl was redrawn in lime with depth in ChatGPT, then turned into an SVG (its shades are in the file). Logos are drawn in currentColor so they
  * follow the theme (no blue/orange on the site).
  */
 const ICONS: Record<string, { path: string } | { text: string } | { img: string }> = {
@@ -35,7 +34,7 @@ const ICONS: Record<string, { path: string } | { text: string } | { img: string 
   "After Effects": { text: "Ae" },
   "Premiere Pro": { text: "Pr" },
   CapCut: { path: CAPCUT },
-  FilmCraft: { img: "/media/logos/filmcraft-lime.png" },
+  FilmCraft: { img: "/media/logos/filmcraft.svg" },
 };
 
 export default function ToolLogo({ name, size = 34, className = "", tile = false }: { name: string; size?: number; className?: string; /** Lime logo on a dark app-icon tile, like the letter badges. */ tile?: boolean }) {
@@ -57,7 +56,8 @@ export default function ToolLogo({ name, size = 34, className = "", tile = false
       style={{ width: size * 1.15, height: size * 1.15, fontSize: size * (text.length > 2 ? 0.36 : 0.5) }}
     >
       {img ? (
-        <Image src={img} alt="" width={size} height={size} className="w-[86%]" />
+        // eslint-disable-next-line @next/next/no-img-element -- an SVG needs no resizing
+        <img src={img} alt="" width={size} height={size} loading="lazy" decoding="async" className="h-auto w-[86%]" />
       ) : path ? (
         <svg viewBox="0 0 24 24" className="w-[64%]" fill="currentColor">
           <path d={path} />

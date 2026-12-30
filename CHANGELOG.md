@@ -11,7 +11,7 @@
 - WhatsApp button: lime icon on a dark circle with a thin lime ring.
 - Home cursors glide slowly across the whole hero, rest here and there and never touch each other. The small "Satoshi · 18" tag under the typing box is gone. CapCut and ChatGPT show their real logos. The "OpenAI API" cursor and tool are gone (he uses ChatGPT, not the API).
 - "OpenAI agents" now says "ChatGPT agents" in the CV and on every page.
-- Tools (About page and CV): FigJam and Framer removed; Perplexity, Gemini, Google Flow, Blender and GitHub added; VideoCraft corrected to FilmCraft with its owl logo in our lime on the dark tile. Logos are a little bigger.
+- Tools (About page and CV): FigJam and Framer removed; Perplexity, Gemini, Google Flow, Blender and GitHub added; VideoCraft corrected to FilmCraft with its owl logo as a detailed SVG in our lime. Logos are a little bigger.
 - CV and Douxl job: "10+ features" and "4+ products" removed (he cannot list them); Apex Skyline has its own line as real estate.
 - About numbers: "Features shipped" and "Products on one design system" replaced by "8+ Industries" and "0 Handoffs". Apex Skyline is now listed as real estate, as on its own website.
 
