@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { siAnthropic, siBlender, siClaude, siCss, siFigma, siGithub, siGoogle, siGooglegemini, siHtml5, siJavascript, siNextdotjs, siPerplexity, siReact, siWordpress } from "simple-icons";
 
 /** ChatGPT mark (Simple Icons 13) and the CapCut mark (theSVG): the current Simple Icons no longer has them. */
@@ -6,11 +7,11 @@ const CAPCUT = "M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.6
 
 /*
  * Tool logos from Simple Icons (CC0). Brands that Simple Icons doesn't carry
- * (Adobe apps, VideoCraft) get a neutral letter badge,
- * the way those apps label themselves. Logos are drawn in currentColor so they
+ * (Adobe apps) get a neutral letter badge,
+ * the way those apps label themselves. FilmCraft has only a picture logo, shown as it is. Logos are drawn in currentColor so they
  * follow the theme (no blue/orange on the site).
  */
-const ICONS: Record<string, { path: string } | { text: string }> = {
+const ICONS: Record<string, { path: string } | { text: string } | { img: string }> = {
   Claude: siClaude,
   "Claude Code": siClaude,
   Anthropic: siAnthropic,
@@ -33,7 +34,7 @@ const ICONS: Record<string, { path: string } | { text: string }> = {
   "After Effects": { text: "Ae" },
   "Premiere Pro": { text: "Pr" },
   CapCut: { path: CAPCUT },
-  VideoCraft: { text: "Vc" },
+  FilmCraft: { img: "/media/logos/filmcraft.webp" },
 };
 
 export default function ToolLogo({ name, size = 34, className = "", tile = false }: { name: string; size?: number; className?: string; /** Lime logo on a dark app-icon tile, like the letter badges. */ tile?: boolean }) {
@@ -44,6 +45,7 @@ export default function ToolLogo({ name, size = 34, className = "", tile = false
         <path d={i.path} />
       </svg>
     );
+  if (i && "img" in i) return <Image src={i.img} alt="" width={Math.round(size * 1.15)} height={Math.round(size * 1.15)} className={className} />;
   const path = i && "path" in i ? i.path : null;
   const text = i && "text" in i ? i.text : name.slice(0, 2);
   // app-icon style tile (like Adobe's own Ps/Ai/Ae/Pr icons) in the site colours
