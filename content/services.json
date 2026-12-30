@@ -13,7 +13,7 @@
       { "t": "User flows and structure", "d": "I map what people come to do, then plan the pages, menus and steps around it. For The Florist, that meant letting shoppers browse by occasion." },
       { "t": "Wireframes and prototypes", "d": "Simple layouts first, then a clickable Figma prototype. You can try the product and ask for changes before anyone writes code." },
       { "t": "Web and mobile app UI", "d": "High-fidelity screens for desktop, tablet and phone, including the empty, loading and error states that are often forgotten." },
-      { "t": "Design systems", "d": "Reusable components, colours, type and spacing rules in Figma. The system I built at Douxl Technologies is reused across 4+ products." },
+      { "t": "Design systems", "d": "Reusable components, colours, type and spacing rules in Figma. The system I built at Douxl Technologies is used across the company's products." },
       { "t": "E-commerce and booking UX", "d": "Product discovery, checkout and booking steps with less friction. I cut one booking flow from 6 screens to 3." },
       { "t": "Developer handoff and design QA", "d": "Clear specs for developers, then a check of the finished build against the design. I also write front-end code, so I design what can be built." }
     ],

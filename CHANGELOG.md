@@ -11,6 +11,7 @@
 - WhatsApp button: lime icon on a dark circle with a thin lime ring.
 - Home cursors fly fast across the whole hero instead of small slow moves. CapCut and ChatGPT show their real logos. The "OpenAI API" cursor and tool are gone (he uses ChatGPT, not the API).
 - "OpenAI agents" now says "ChatGPT agents" in the CV and on every page.
+- CV and Douxl job: "10+ features" and "4+ products" removed (he cannot list them); Apex Skyline has its own line as real estate.
 - About numbers: "Features shipped" and "Products on one design system" replaced by "8+ Industries" and "0 Handoffs". Apex Skyline is now listed as real estate, as on its own website.
 
 ## 2026-12-30 — Phone version tightened
