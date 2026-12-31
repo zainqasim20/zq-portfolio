@@ -1,17 +1,14 @@
 [
   {
-    "slug": "the-florist",
+    "slug": "zq-portfolio",
     "ok": true,
-    "seconds": 41,
+    "seconds": 32,
     "colors": [
-      "#93712a",
-      "#c99e43",
-      "#8f6a22",
-      "#6f5018"
+      "#c8ff3d"
     ],
     "fonts": [
-      "Jost",
-      "Playfair Display"
+      "sans",
+      "display"
     ]
   }
 ]
