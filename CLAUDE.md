@@ -147,6 +147,8 @@ reply in English, in simple words.**
    and always as an SVG vector (never a picture) in our lime on the dark tile, true to the real logo with its
    detail and depth (a simplified cartoon version was rejected), never in the brand's own colours.
    He does not use the OpenAI API: say ChatGPT, never "API".
+   2026-12-31: no moment where nothing moves in an opening or between two animations: a still
+   screen looks like a glitch or buffering to a new visitor. Fill the wait with real projects.
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

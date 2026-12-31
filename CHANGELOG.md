@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-31 — No pause after "Now Live"
+- Home projects: two film strips of real projects run past above and below "Now Live" while it is read, and the first project comes 0.4 s sooner, so the screen never stands still. The opening also starts a little earlier while scrolling in.
+
 ## 2026-12-30 — Folder clean-up
 - Checked every file against the live site. Removed what was rejected or replaced: the mascot scripts and Blender files (mascot dropped 2026-12-24) and the one-off `seed-projects` script. Nothing the site uses was touched; the scripts can be restored from git (0b47691).
 

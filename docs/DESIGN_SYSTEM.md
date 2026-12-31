@@ -62,7 +62,8 @@ true 390×844 phone screen at 3×.
   else lives on its own page. Nav label for `/work` is "Projects".
 - Update 2026-12-28: home projects = the "reel" (`.reel`, `SelectedWork.tsx`,
   `ReelStage.tsx`): title from the centre, projects flash in one by one, two
-  halves close, letters shuffle into "See more projects".
+  halves close, letters shuffle into "See more projects". Since 2026-12-31 film
+  strips of the other projects run past the title, so nothing ever stands still.
 - Projects page = big brand-coloured tiles (`.work-tile`), both with live mockups.
 - Update 2026-12-26: hero opens with Zain walking in and watching the letters
   land (`HeroWalk.tsx`); the still photo is the end state and the fallback.

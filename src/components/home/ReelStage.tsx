@@ -7,7 +7,7 @@ const GLYPHS = "abcdeghknopqrsuvxyz";
 const HOLD = 0.6;
 const CLOSE = 0.55;
 /** Length of the opening (title, strips, title out). Matches .reel in globals.css. */
-const LOAD_MS = 6100;
+const LOAD_MS = 5700;
 
 /**
  * Drives the home projects section (SelectedWork.tsx). Page scroll stays
@@ -27,7 +27,7 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     const stage = sec.querySelector<HTMLElement>(".reel-stage")!;
     const letters = [...sec.querySelectorAll<HTMLElement>("[data-letter]")];
     const halves = sec.querySelectorAll<HTMLElement>(".reel-half");
-    const phones = [...sec.querySelectorAll<HTMLImageElement>(".reel-strips img")];
+    const phones = [...sec.querySelectorAll<HTMLImageElement>(".reel-flys img, .reel-strips img")];
     let last = -1;
     let loadTimer = 0;
     let shuffle = 0;
@@ -87,15 +87,14 @@ export default function ReelStage({ children }: { children: ReactNode }) {
       if (c !== last) halves.forEach((el) => el.style.setProperty("--close", c.toFixed(4)));
       last = c;
       // the projects wait beside the screen, where lazy pictures never load: fetch them just before
-      if (top < h * 2) phones.splice(0).forEach((img) => (img.loading = "eager"));
+      if (top < h * 3) phones.splice(0).forEach((img) => (img.loading = "eager"));
       // out of sight (still below the screen, or fully covered by the halves): get ready to play again
       if (top > h * 0.95 || c > 0.97) {
         clearTimeout(loadTimer);
         sec.dataset.load = "idle";
       } else if (c > 0 && c > was) finish();
-      else if (sec.dataset.load === "idle" && top < h * 0.3 && c < 0.45) {
-        sec.dataset.load = "run";
-        warm();
+      else if (sec.dataset.load === "idle" && top < h * 0.45 && c < 0.45) {
+        sec.dataset.load = "run"; // the closing rows are prepared afterwards (finish), so the opening has the computer to itself
         loadTimer = window.setTimeout(finish, LOAD_MS);
       }
       if (c > 0.97 && !sec.dataset.closed) open();
