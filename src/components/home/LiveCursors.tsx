@@ -12,6 +12,7 @@ import ToolLogo from "@/components/about/ToolLogo";
  * everything marked data-keep-clear, so no text is ever covered. Pure decoration
  * (aria-hidden); stands still for reduced motion and stops off screen.
  */
+/** `phone`: shown on phones too. Five at most: a sixth has no free place at 360 px. */
 type Tag = { name: string; job: string; color: string; phone?: boolean };
 const TAGS: Tag[] = [
   { name: "Claude", job: "building", color: "#c8ff3d", phone: true },
@@ -21,7 +22,8 @@ const TAGS: Tag[] = [
   { name: "After Effects", job: "animating", color: "#b69cff" },
   { name: "Premiere Pro", job: "cutting", color: "#ff7ab6" },
   { name: "Claude Code", job: "coding", color: "#c8ff3d" },
-  { name: "Next.js", job: "shipping", color: "#fde047", phone: true },
+  { name: "Claude Duet", job: "planning", color: "#c8ff3d", phone: true },
+  { name: "Next.js", job: "shipping", color: "#fde047" },
 ];
 const SPEED = 0.12; // px per ms, average over a glide
 const GAP = 10; // px always kept free between two tags
@@ -76,7 +78,7 @@ export default function LiveCursors() {
     /** The best of some random places: far from here, far from the others, with a free way there. */
     const place = (i: number, now: number, glide: boolean) => {
       const { w, h } = size[i];
-      const man = W < 768 ? W * 0.17 : Math.min(H * 0.22, W * 0.24); // half his width (phones: his body, tags may tuck behind an arm)
+      const man = W < 768 ? Math.min(W * 0.17, W / 2 - w - 30) : Math.min(H * 0.22, W * 0.24); // half his width (phones: his body, tags may tuck behind an arm, a wide tag a little more)
       let best = null as { x: number; y: number } | null, score = -1e9;
       for (let k = 0; k < 120; k++) {
         const to = { x: between(6, W - w - 6), y: between(top, floor - h) };
@@ -135,7 +137,7 @@ export default function LiveCursors() {
   return (
     <div ref={root} aria-hidden className="live-cursors pointer-events-none absolute inset-0 z-[1] overflow-hidden">
       {TAGS.map((t) => (
-        <div key={t.name} data-cur className={`absolute left-0 top-0 will-change-transform ${t.phone ? "" : "max-md:hidden"}`}>
+        <div key={t.name} data-cur style={{ transform: "translate3d(-999px, 0, 0)" /* out of sight until it has a place */ }} className={`absolute left-0 top-0 will-change-transform ${t.phone ? "" : "max-md:hidden"}`}>
           <svg viewBox="0 0 16 18" className={`drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] w-4 md:w-[22px]`}>
             <path d="M1 1l13 7-6 1.6L5.4 16z" fill={t.color} stroke="#080808" strokeWidth="1.2" strokeLinejoin="round" />
           </svg>
