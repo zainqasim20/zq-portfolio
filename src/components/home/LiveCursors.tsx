@@ -22,7 +22,7 @@ const TAGS: Tag[] = [
   { name: "After Effects", job: "animating", color: "#b69cff" },
   { name: "Premiere Pro", job: "cutting", color: "#ff7ab6" },
   { name: "Claude Code", job: "coding", color: "#c8ff3d" },
-  { name: "Claude Duet", job: "planning", color: "#c8ff3d", phone: true },
+  { name: "Claude Duet", job: "managing", color: "#c8ff3d", phone: true },
   { name: "Next.js", job: "shipping", color: "#fde047" },
 ];
 const SPEED = 0.12; // px per ms, average over a glide
