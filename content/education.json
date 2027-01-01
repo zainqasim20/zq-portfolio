@@ -12,13 +12,15 @@
       "name": "Claude Code 101",
       "issuer": "Anthropic",
       "year": 2026,
-      "detail": "Agentic coding workflows, AI-assisted development, debugging and code review with AI."
+      "detail": "Agentic coding workflows, AI-assisted development, debugging and code review with AI.",
+      "url": "https://verify.skilljar.com/c/9nsr7x4j7uqf"
     },
     {
       "name": "Claude 101",
       "issuer": "Anthropic",
       "year": 2026,
-      "detail": "AI artifacts, AI projects, prompt engineering, AI-assisted content creation."
+      "detail": "AI artifacts, AI projects, prompt engineering, AI-assisted content creation.",
+      "url": "https://verify.skilljar.com/c/sgckm7nt57rk"
     }
   ]
 }

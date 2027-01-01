@@ -175,7 +175,7 @@ export default function AboutPage() {
           <h2 className="t-label text-fg-3">Certifications</h2>
           <ul className="mt-3 space-y-3 md:mt-6 md:space-y-4">
             {edu.certifications.map((c) => (
-              <li key={c.name} className="flex items-start gap-4 rounded-[24px] border border-line bg-surface p-4 md:gap-5 md:p-7" data-reveal>
+              <li key={c.name} className="group relative flex items-start gap-4 rounded-[24px] border border-line bg-surface p-4 transition-colors has-[a]:hover:border-lime/60 md:gap-5 md:p-7" data-reveal>
                 <span className="grid h-14 w-14 md:h-[72px] md:w-[72px] shrink-0 place-items-center rounded-full bg-[#f0eee6] text-[#d97757] shadow-[var(--shadow)]">
                   <ToolLogo name={/code/i.test(c.name) ? "Claude Code" : "Claude"} size={34} />
                 </span>
@@ -186,6 +186,12 @@ export default function AboutPage() {
                     {c.issuer} · {c.year}
                   </p>
                   <p className="mt-2 text-fg-2">{c.detail}</p>
+                  {c.url && (
+                    // the link covers the whole card
+                    <a href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${c.name} (opens in a new tab)`} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-accent after:absolute after:inset-0 after:rounded-[24px]">
+                      View certificate <span aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                    </a>
+                  )}
                 </div>
               </li>
             ))}

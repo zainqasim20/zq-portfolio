@@ -68,7 +68,7 @@ export type Experience = {
 
 export type Education = {
   education: { degree: string; school: string; start: string; end: string }[];
-  certifications: { name: string; issuer: string; year: number; detail: string }[];
+  certifications: { name: string; issuer: string; year: number; detail: string; /** Official public page that proves it. */ url?: string }[];
 };
 
 export type Capabilities = {
