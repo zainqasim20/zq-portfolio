@@ -1,13 +1,14 @@
 {
   "url": "https://taskerz.com/",
-  "capturedAt": "2026-12-21T10:21:09.909Z",
+  "capturedAt": "2027-01-01T08:55:28.676Z",
   "title": "Hire Task Experts in Dubai for Delivery & Errands | Taskerz",
   "description": "Choose Taskerz for your on-demand delivery tasks and urgent errands in Dubai. Book urgent or same-day pickup, cheque collection, gifting & more.",
   "themeColor": null,
   "ogImage": null,
   "colors": [
-    "#006b00",
     "#008000",
+    "#006b00",
+    "#005a00",
     "#ff681e",
     "#ff5f00"
   ],
@@ -20,6 +21,6 @@
     "https://taskerz.com/hire-a-person-for-urgent-purchase-and-delivery-service-dubai/",
     "https://taskerz.com/document-delivery-service-dubai/",
     "https://taskerz.com/urgent-cheque-collection-and-delivery/",
-    "https://taskerz.com/car-recovery-service-dubai/"
+    "https://taskerz.com/courier-service-in-dubai/"
   ]
 }

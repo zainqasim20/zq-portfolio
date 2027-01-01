@@ -1,14 +1,17 @@
 [
   {
-    "slug": "zq-portfolio",
+    "slug": "taskerz",
     "ok": true,
-    "seconds": 32,
+    "seconds": 110,
     "colors": [
-      "#c8ff3d"
+      "#008000",
+      "#006b00",
+      "#005a00",
+      "#ff681e",
+      "#ff5f00"
     ],
     "fonts": [
-      "sans",
-      "display"
+      "Outfit"
     ]
   }
 ]
