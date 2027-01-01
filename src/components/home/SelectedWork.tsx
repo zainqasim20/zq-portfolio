@@ -5,8 +5,8 @@ import ReelStage from "./ReelStage";
 
 /**
  * Home projects, cut like a travel reel (Zain's reference, 2026-12-28):
- *  1. the title opens from the centre to both sides, while two film strips of real
- *     projects run past above and below it, so the screen never stands still,
+ *  1. the title opens from the centre to both sides, alone on the screen (no videos
+ *     behind or around it, Zain 2027-01-01) and slowly grows while it is read,
  *  2. the projects slide in behind it one by one, a second apart, each from
  *     the other side (bottom, top, bottom, top), live site playing on each
  *     phone, then the title flashes out,
@@ -33,30 +33,11 @@ function Row({ items, reverse = false }: { items: Project[]; reverse?: boolean }
   );
 }
 
-/** Film strip that runs past the title while it is read (decoration, the projects follow right after). */
-function Fly({ items, className }: { items: Project[]; className: string }) {
-  return (
-    <div className={`reel-fly ${className}`}>
-      {Array.from({ length: ROW }, (_, i) => items[i % items.length]).map((p, i) => (
-        <div key={i} className="reel-fly-item">
-          <BrowserFrame src={p.screenshots.desktop[0]} alt="" url={p.url} sizes="(min-width:1024px) 26vw, 60vw" />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function SelectedWork({ projects, others, total }: { projects: Project[]; others: Project[]; total: number }) {
   if (!projects.length) return null;
   const half = Math.ceil(others.length / 2);
   return (
     <ReelStage>
-      {others.length > 0 && (
-        <div aria-hidden className="reel-flys">
-          <Fly items={others.slice(0, half)} className="reel-fly-top" />
-          <Fly items={others.slice(half).concat(others.slice(0, half))} className="reel-fly-bottom" />
-        </div>
-      )}
       <div className="reel-title">
         <p>Selected projects</p>
         <h2 id="work-title">

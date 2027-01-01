@@ -149,6 +149,8 @@ reply in English, in simple words.**
    He does not use the OpenAI API: say ChatGPT, never "API".
    2026-12-31: no moment where nothing moves in an opening or between two animations: a still
    screen looks like a glitch or buffering to a new visitor. Fill the wait with real projects.
+   2027-01-01: but NOT around "Now Live": no videos or project strips behind, above or below that
+   title (rejected, they overlap). Moving strips only when the halves close into "See more projects".
    IMAGE EDITING: always in ChatGPT Images, never with scripts here (no
    background removal, keying, colour or face work). Steps are in the user
    skill `chatgpt-image-editing`. Start from

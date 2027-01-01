@@ -787,7 +787,7 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 .reel-strip h3 { margin-top: 12px; font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.15rem, 2.1vw, 2.5rem); line-height: 1; letter-spacing: -0.025em; }
 .reel-go { display: inline-flex; gap: 0.5em; margin-top: 8px; font-weight: 700; font-size: clamp(0.85rem, 1.05vw, 1.05rem); }
 .reel-strip:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; }
-.reel-half, .reel-flys { display: none; }
+.reel-half { display: none; }
 .reel-more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 4rem var(--gutter); text-align: center; }
 .reel-word { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.26em; font-family: var(--ff-display); font-weight: 700; font-size: clamp(3.1rem, 8.6vw, 10.5rem); line-height: 0.92; letter-spacing: -0.03em; color: var(--accent); }
 .reel-word > span { white-space: nowrap; }
@@ -811,21 +811,11 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
   html.js .reel-r { clip-path: inset(-30% -100% -30% -0.1em); }
   html.js .reel-l > span { transform: translateX(110%); }
   html.js .reel-r > span { transform: translateX(-110%); }
-  html.js .reel[data-load="run"] .reel-title { animation: reel-title-out 0.25s 1.95s linear both; /* 1 s to open, 0.9 s to read, gone as the first project comes in */ }
+  html.js .reel[data-load="run"] .reel-title { animation: reel-title-out 0.25s 1.4s linear both; /* gone just before the first project comes in */ }
+  html.js .reel[data-load="run"] .reel-title h2 { animation: reel-grow 1.7s linear both; /* never a still screen */ }
   html.js .reel[data-load="run"] :is(.reel-l, .reel-r) > span { animation: reel-spread 1s var(--ease-out) forwards; }
   html.js .reel[data-load="run"] .reel-title p { animation: reel-spread-p 0.75s 0.2s var(--ease-out) forwards;  }
   html.js .reel[data-load="done"] .reel-title { opacity: 0; }
-
-  /* 1b. film strips above and below the title: they never stop until the projects have covered them (no pause that looks like a glitch) */
-  html.js .reel-flys { --title: calc(clamp(min(20.5vw, 5rem), 19vw, 21rem) * 0.58 + 2.6rem); /* half the height of the title block */
-    position: absolute; inset: var(--header-h) 0 var(--bar); display: block; visibility: hidden; pointer-events: none; }
-  html.js .reel[data-load="run"] .reel-flys { visibility: visible; }
-  .reel-fly { position: absolute; left: 0; display: flex; width: max-content; }
-  .reel-fly-top { bottom: calc(50% + var(--title)); align-items: flex-end; }
-  .reel-fly-bottom { top: calc(50% + var(--title)); align-items: flex-start; flex-direction: row-reverse; } /* first item enters first, so the two strips show different projects */
-  .reel-fly-item { flex: none; margin-right: 18px; width: clamp(250px, calc((50svh - var(--header-h) * 0.5 - var(--bar) * 0.5 - var(--title)) * 1.45), 70vw); }
-  .reel[data-load="run"] .reel-fly-top { animation: reel-fly-left 5.7s linear both; }
-  .reel[data-load="run"] .reel-fly-bottom { animation: reel-fly-right 5.7s linear both; }
 
   /* 2. projects: one a second, each sliding in from the other side */
   html.js .reel-strips { position: absolute; inset: 0; grid-template-rows: calc((100svh - var(--header-h) - var(--bar)) / 2 + var(--header-h)) minmax(0, 1fr); }
@@ -841,8 +831,8 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
     html.js .reel-strips > li { transform: translate(0, 101%); }
     html.js .reel-strips > li:nth-child(even) { transform: translate(0, -101%); }
   }
-  html.js .reel[data-load="run"] .reel-strips > li { animation: reel-in 0.95s calc(1.9s + var(--i) * 0.9s) var(--ease-out) forwards; }
-  html.js .reel[data-load="run"] .reel-screen { animation: reel-lift 1s calc(2.1s + var(--i) * 0.9s) var(--ease-out) backwards; }
+  html.js .reel[data-load="run"] .reel-strips > li { animation: reel-in 0.95s calc(1.6s + var(--i) * 0.9s) var(--ease-out) forwards; }
+  html.js .reel[data-load="run"] .reel-screen { animation: reel-lift 1s calc(1.8s + var(--i) * 0.9s) var(--ease-out) backwards; }
   html.js .reel[data-load="done"] .reel-strips > li:nth-child(n) { transform: none; }
 
   /* 3. the two halves close over the projects with the scroll (--close 0..1) */
@@ -880,8 +870,7 @@ html.js .hero-word svg { opacity: 0; } /* OutlineWord.tsx drops them in */
 @keyframes reel-spread-p { to { clip-path: inset(-10% 0); } }
 @keyframes reel-title-out { to { opacity: 0; } }
 @keyframes reel-in { to { transform: none; } }
-@keyframes reel-fly-left { from { transform: translateX(48vw); } to { transform: translateX(calc(48vw - 100%)); } }
-@keyframes reel-fly-right { from { transform: translateX(calc(52vw - 100%)); } to { transform: translateX(52vw); } }
+@keyframes reel-grow { from { transform: scale(0.92); } }
 @keyframes reel-lift { from { transform: translateY(70px); } }
 
 /* Projects page tiles (WorkArchive.tsx) */

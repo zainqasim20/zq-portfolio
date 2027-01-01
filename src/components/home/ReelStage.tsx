@@ -6,8 +6,8 @@ const GLYPHS = "abcdeghknopqrsuvxyz";
 /** Scroll distances, in stage heights: hold the projects, then close over them. */
 const HOLD = 0.6;
 const CLOSE = 0.55;
-/** Length of the opening (title, strips, title out). Matches .reel in globals.css. */
-const LOAD_MS = 5700;
+/** Length of the opening (title, title out, projects). Matches .reel in globals.css. */
+const LOAD_MS = 5400;
 
 /**
  * Drives the home projects section (SelectedWork.tsx). Page scroll stays
@@ -27,7 +27,7 @@ export default function ReelStage({ children }: { children: ReactNode }) {
     const stage = sec.querySelector<HTMLElement>(".reel-stage")!;
     const letters = [...sec.querySelectorAll<HTMLElement>("[data-letter]")];
     const halves = sec.querySelectorAll<HTMLElement>(".reel-half");
-    const phones = [...sec.querySelectorAll<HTMLImageElement>(".reel-flys img, .reel-strips img")];
+    const phones = [...sec.querySelectorAll<HTMLImageElement>(".reel-strips img")];
     let last = -1;
     let loadTimer = 0;
     let shuffle = 0;

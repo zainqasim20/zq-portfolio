@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 — "Now Live" stands alone
+- Home projects: removed the two strips of moving projects above and below "Now Live". The title now grows slowly by itself and the first project follows 0.3 s sooner. Moving projects appear only when the screen closes into "See more projects".
+
 ## 2027-01-01 — Claude Duet added to the tools
 - Home: Claude Duet has its own cursor in the hero ("managing": it is a proactive agent that keeps the day and the tasks moving), same size as the others. On phones, where only five fit, it takes the place of Next.js.
 - Tools (About page and CV): Claude Duet added after Claude Code, with its official logo as an SVG in our lime. The tools grid is 8 across on wide screens (4 on tablets), so the eight AI tools fill their row.
