@@ -140,7 +140,7 @@ export default function AboutPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {g.group}
               </p>
-              <ul className="flex flex-wrap gap-2 md:grid md:grid-cols-5 md:gap-3 lg:grid-cols-7">
+              <ul className="flex flex-wrap gap-2 md:grid md:grid-cols-4 md:gap-3 xl:grid-cols-8">
                 {g.items.map((t) => (
                   <li key={t} className="group flex items-center gap-2 rounded-[14px] border border-line bg-surface py-1.5 pl-1.5 pr-3 text-center max-md:[&>:first-child]:scale-90 md:h-[108px] md:flex-col md:justify-center md:gap-2.5 md:rounded-[20px] md:px-2 md:py-0 transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.34,1.6,0.5,1)] hover:-translate-y-1.5 hover:rotate-[-2deg] hover:border-lime/60 hover:bg-surface-2">
                     <ToolLogo name={t} tile size={38} />

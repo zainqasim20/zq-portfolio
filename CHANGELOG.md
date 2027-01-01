@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01 — Claude Duet added to the tools
+- Tools (About page and CV): Claude Duet added after Claude Code, with its official logo as an SVG in our lime. The tools grid is 8 across on wide screens (4 on tablets), so the eight AI tools fill their row.
+
 ## 2026-12-31 — No pause after "Now Live"
 - Home projects: two film strips of real projects run past above and below "Now Live" while it is read, and the first project comes 0.4 s sooner, so the screen never stands still. The opening also starts a little earlier while scrolling in.
 

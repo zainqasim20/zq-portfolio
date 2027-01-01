@@ -8,12 +8,15 @@ const CAPCUT = "M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.6
  * Tool logos from Simple Icons (CC0). Brands that Simple Icons doesn't carry
  * (Adobe apps) get a neutral letter badge,
  * the way those apps label themselves. FilmCraft has only a picture logo:
- * its owl was redrawn in lime with depth in ChatGPT, then turned into an SVG (its shades are in the file). Logos are drawn in currentColor so they
+ * its owl was redrawn in lime with depth in ChatGPT, then turned into an SVG (its shades are in the file). Claude Duet is
+ * the official SVG (claude.com) in our lime: the line is dark on the circle and lime outside it.
+ * Logos are drawn in currentColor so they
  * follow the theme (no blue/orange on the site).
  */
 const ICONS: Record<string, { path: string } | { text: string } | { img: string }> = {
   Claude: siClaude,
   "Claude Code": siClaude,
+  "Claude Duet": { img: "/media/logos/claude-duet.svg" },
   Anthropic: siAnthropic,
   ChatGPT: { path: OPENAI },
   Perplexity: siPerplexity,
