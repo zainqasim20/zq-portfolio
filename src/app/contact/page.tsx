@@ -3,7 +3,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import Avatar from "@/components/Avatar";
 import CopyEmail from "@/components/contact/CopyEmail";
 import SplitLines from "@/components/motion/SplitLines";
-import { siBehance } from "simple-icons";
+import { siBehance, siInstagram } from "simple-icons";
 import { getProfile } from "@/lib/content";
 import { WHATSAPP_FILLED } from "@/lib/whatsapp-icon";
 
@@ -20,6 +20,7 @@ const ICONS = {
   phone: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
   in: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
   be: siBehance.path,
+  ig: siInstagram.path,
   cv: "M6 2h7.5v6.5H20V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM15 2.5 19.5 7H15zM11 11h2v4h2.5L12 18.5 8.5 15H11z",
 };
 
@@ -72,10 +73,10 @@ export default function ContactPage() {
               { label: "Phone", value: p.phone, href: `tel:${p.phone.replace(/\s/g, "")}`, icon: ICONS.phone, ext: false },
               ...p.socials
                 .filter((s) => s.label !== "WhatsApp")
-                .map((s) => ({ label: s.label, value: s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], href: s.url, icon: s.label === "LinkedIn" ? ICONS.in : ICONS.be, ext: true })),
+                .map((s) => ({ label: s.label, value: s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], href: s.url, icon: s.label === "LinkedIn" ? ICONS.in : s.label === "Instagram" ? ICONS.ig : ICONS.be, ext: true })),
               { label: "CV", value: "Download PDF", href: p.cv, icon: ICONS.cv, ext: false },
             ].map((c) => (
-              <li key={c.label} className={c.label === "CV" ? "col-span-2" : ""}>
+              <li key={c.label}>
                 <a
                   href={c.href}
                   {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}

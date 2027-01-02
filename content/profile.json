@@ -15,6 +15,7 @@
   "cv": "/documents/zain-qasim-cv.pdf",
   "portrait": "/media/profile/zain-v7.png",
   "socials": [
+    { "label": "Instagram", "url": "https://www.instagram.com/zq_assists/" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/zain-qasim-9zq" },
     { "label": "Behance", "url": "https://behance.net/zainqasim20" },
     { "label": "WhatsApp", "url": "https://wa.me/923055286140" }
